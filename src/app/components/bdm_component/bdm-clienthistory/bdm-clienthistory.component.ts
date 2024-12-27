@@ -27,6 +27,7 @@ export class BdmClienthistoryComponent implements OnInit {
     this.bdmService.fetchDeploymentDataByRole(role).subscribe({
       next: (data) => {
         this.deploymentData = this.transformData(data);
+        console.log(this.deploymentData);
       },
       error: (err) => {
         console.error('Error fetching data:', err);
@@ -34,12 +35,25 @@ export class BdmClienthistoryComponent implements OnInit {
     });
   }
 
+  // transformData(data: any[]): any[] {
+  //   // Transform data if necessary
+  //   return data.map(client => ({
+  //     clientName: client.clientName,
+  //     dateOfJoin: client.dateOfJoin,
+  //     employees: client.employees || [] // Default to empty array if undefined
+  //   }));
+  // }
+
   transformData(data: any[]): any[] {
-    // Transform data if necessary
     return data.map(client => ({
       clientName: client.clientName,
-      dateOfJoin: client.dateOfJoin,
-      employees: client.employees || [] // Default to empty array if undefined
+      employees: (client.employees || []).map((emp: { employeeName: any; interviewStatus: any; interviewDate: any; }) => ({
+        employeeName: emp.employeeName,
+        interviewStatus: emp.interviewStatus || "N/A", // Handle null or undefined interviewStatus
+        interviewDate: emp.interviewDate || "N/A"
+      }))
     }));
   }
+  
+  
 }

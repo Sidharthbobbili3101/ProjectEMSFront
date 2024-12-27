@@ -10,5 +10,7 @@ export class DeploymentStatus {
     noOfRoundsHeld: number; 
     interviewStatus: string;
     dateOfJoin: string | null; 
+    interviewDate?: string | null; 
+    reason?: string | null;
 
   }

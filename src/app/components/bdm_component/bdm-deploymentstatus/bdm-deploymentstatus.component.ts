@@ -19,8 +19,13 @@ export class BdmDeploymentstatusComponent implements OnInit {
   selectedRole: string = '';
   selectedEmployee: any = {}; // To store the employee details for the modal
   errorMessage: string | null = null;
+  today: string;
+
   
-  constructor(private bdmService: BdmService, private cdr: ChangeDetectorRef) { }
+  constructor(private bdmService: BdmService, private cdr: ChangeDetectorRef) {
+    const currentDate = new Date();
+    this.today = currentDate.toISOString().split('T')[0];
+   }
 
   ngOnInit(): void {
     // Optionally load default data here
@@ -159,23 +164,67 @@ export class BdmDeploymentstatusComponent implements OnInit {
 
 
 
+  // onSubmitDeployDetails(): void {
+  //   const deploymentId = this.selectedInterview.deploymentId;
+
+  //   this.bdmService.editDeploymentStatus(deploymentId, this.selectedInterview).subscribe(
+  //     (response) => {
+  //       console.log('Data saved successfully:', response);
+
+  //       const interviewStatus = this.selectedInterview.interviewStatus;
+
+  //       // Find the interview in the 'interviews' array using the deploymentId
+  //       const updatedInterviewIndex = this.interviews.findIndex((interview: { deploymentId: any; }) => interview.deploymentId === deploymentId);
+
+  //       if (updatedInterviewIndex !== -1) {
+  //         // Update the interview with the new data
+  //         this.interviews[updatedInterviewIndex] = response;
+  //       }
+
+  //       // Check if the interview status is 'Deployed'
+  //       if (interviewStatus === 'Deployed') {
+  //         // Save data in the deployed candidates table
+  //         this.saveToDeployedCandidate();
+  //       } else if (interviewStatus === 'Rejected') {
+  //         // Save data in the rejected candidates table
+  //         this.saveToRejectedCandidates();
+  //       } else {
+  //         // Optionally, handle other statuses if necessary
+  //         console.log("Interview status is neither 'Deployed' nor 'Rejected'. No action taken.");
+  //       }
+
+  //       // Optionally close the modal after saving data
+  //       this.showModal = false;
+
+  //       // Manually trigger change detection to ensure UI updates
+  //       this.cdr.detectChanges();
+  //     },
+  //     (error) => {
+  //       console.error('Error saving data:', error);
+  //     }
+  //   );
+  // }
+
+
   onSubmitDeployDetails(): void {
     const deploymentId = this.selectedInterview.deploymentId;
-
+  
     this.bdmService.editDeploymentStatus(deploymentId, this.selectedInterview).subscribe(
       (response) => {
         console.log('Data saved successfully:', response);
-
+  
         const interviewStatus = this.selectedInterview.interviewStatus;
-
+  
         // Find the interview in the 'interviews' array using the deploymentId
-        const updatedInterviewIndex = this.interviews.findIndex((interview: { deploymentId: any; }) => interview.deploymentId === deploymentId);
-
+        const updatedInterviewIndex = this.interviews.findIndex(
+          (interview: { deploymentId: any }) => interview.deploymentId === deploymentId
+        );
+  
         if (updatedInterviewIndex !== -1) {
           // Update the interview with the new data
           this.interviews[updatedInterviewIndex] = response;
         }
-
+  
         // Check if the interview status is 'Deployed'
         if (interviewStatus === 'Deployed') {
           // Save data in the deployed candidates table
@@ -184,21 +233,39 @@ export class BdmDeploymentstatusComponent implements OnInit {
           // Save data in the rejected candidates table
           this.saveToRejectedCandidates();
         } else {
-          // Optionally, handle other statuses if necessary
           console.log("Interview status is neither 'Deployed' nor 'Rejected'. No action taken.");
         }
-
-        // Optionally close the modal after saving data
-        this.showModal = false;
-
-        // Manually trigger change detection to ensure UI updates
-        this.cdr.detectChanges();
+  
+        // Display success alert using SweetAlert2
+        Swal.fire({
+          icon: 'success',
+          title: 'Success',
+          text: 'Interview details updated successfully!',
+          confirmButtonColor: '#3085d6',
+          confirmButtonText: 'OK'
+        }).then(() => {
+          // Optionally close the modal after the user acknowledges the alert
+          this.showModal = false;
+  
+          // Manually trigger change detection to ensure UI updates
+          this.cdr.detectChanges();
+        });
       },
       (error) => {
         console.error('Error saving data:', error);
+  
+        // Display error alert using SweetAlert2
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'Failed to update interview details. Please try again.',
+          confirmButtonColor: '#d33',
+          confirmButtonText: 'OK'
+        });
       }
     );
   }
+  
 
 
   saveToRejectedCandidates(): void {

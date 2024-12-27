@@ -76,8 +76,7 @@
 
 
   <div class="d-flex justify-content-center mb-4" style="margin-top: 70px;">
-    <button class="btn testers-btn" (click)="fetchDeploymentData('Tester')"
-      [ngClass]="{'active': role === 'Tester'}">
+    <button class="btn testers-btn" (click)="fetchDeploymentData('Tester')" [ngClass]="{'active': role === 'Tester'}">
       <i class="fa fa-bug" aria-hidden="true"></i> <!-- Bug icon for Testers -->
       Testers
     </button>
@@ -96,7 +95,7 @@
         <th>Client Name</th>
         <th>Employees</th>
         <th>Interview Status</th>
-        <th>Date of Join</th>
+        <th>Interview Date</th>
       </tr>
     </thead>
     <tbody>
@@ -109,19 +108,24 @@
         </td>
         <td>
           <ul>
-            <li
-              *ngFor="let emp of client.employees"
-              [ngClass]="{
+            <li *ngFor="let emp of client.employees" [ngClass]="{
                 'selected': emp.interviewStatus.toLowerCase() === 'selected',
                 'rejected': emp.interviewStatus.toLowerCase() === 'rejected',
                 'deployed': emp.interviewStatus.toLowerCase() === 'deployed'
-              }"
-            >
+              }">
               {{ emp.interviewStatus }}
             </li>
           </ul>
         </td>
-        <td>{{ client.dateOfJoin }}</td>
+
+        <td>
+          <ul>
+            <li *ngFor="let emp of client.employees">
+              {{ emp.interviewDate ? (emp.interviewDate | date: 'dd-MM-yyyy') : 'N/A' }}
+            </li>
+          </ul>
+        </td>
+
       </tr>
     </tbody>
   </table>

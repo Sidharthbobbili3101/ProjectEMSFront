@@ -1,46 +1,3 @@
-// /* Root element: Center layout */
-// :root {
-//     margin-top: 20% !important;
-//     margin-left: 20% !important;
-// }
-
-// /* Button container for Tester and Developer */
-// .button-container {
-//     padding-top: 120px;
-//     display: flex;
-//     justify-content: center;
-//     margin-bottom: 20px; /* Add space between buttons and table */
-// }
-
-// /* General button styles */
-// button {
-//     padding: 10px 20px;
-//     font-size: 16px;
-//     border: none;
-//     border-radius: 5px;
-//     cursor: pointer;
-//     color: rgb(6, 0, 0);
-//     transition: background-color 0.3s, color 0.3s; /* Smooth hover effect */
-// }
-
-// /* Tester button styles */
-// .tester-btn {
-//     background-color: #ecefec; /* Blue background for Tester button */
-//     margin-right: 10px; /* Add spacing between buttons */
-// }
-
-// .tester-btn:hover {
-//     background-color: #0ee479; /* Green hover for Tester button */
-// }
-
-// /* Developer button styles */
-// .developer-btn {
-//     background-color: #ecefec; /* Orange background for Developer button */
-// }
-
-// .developer-btn:hover {
-//     background-color: #4caf50; /* Green hover for Developer button */
-// }
 
 /* Table container */
 .table-container {
@@ -80,15 +37,17 @@ th {
 
 /* Styling for table rows */
 tr {
-    border-bottom: 1px solid #4caf50; /* Black line after each row */
+    border-bottom: 1px solid  gray; /* Black line after each row */
 }
 
 /* Add horizontal line between <li> elements in Employees and Status columns */
 td:nth-child(2) ul li, /* Employee column list items */
-td:nth-child(3) ul li { /* Status column list items */
+td:nth-child(3) ul li,
+td:nth-child(4) ul li { /* Status column list items */
     border-bottom: 1px solid #4caf50; /* Horizontal line after each element in these columns */
     padding-bottom: 5px; /* Optional: Add spacing between list items and the horizontal line */
 }
+
 
 /* Optional: Add some padding to the list items for better spacing */
 td ul li {
@@ -259,3 +218,5 @@ tr.pending {
       transform: translateX(-50%);
     }
   }
+
+  
