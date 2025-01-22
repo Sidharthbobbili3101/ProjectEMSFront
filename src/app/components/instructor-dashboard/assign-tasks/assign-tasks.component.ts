@@ -41,7 +41,7 @@ export class AssignTasksComponent implements OnInit {
   }
 
   fetchTeams(): void {
-    this.employeeService.getAllTeams(this.employeeId).subscribe((data: any) => {
+    this.employeeService.getAllTeamss(this.employeeId).subscribe((data: any) => {
       this.teams = data;
     });
   }

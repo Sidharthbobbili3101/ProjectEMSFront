@@ -124,6 +124,15 @@ import { RmsSettingsComponent } from './components/rms_component/rms-settings/rm
 import { RmsVerificationComponent } from './components/rms_component/rms-verification/rms-verification.component';
 import { RmsEmployeeListComponent } from './components/rms_component/rms-employee-list/rms-employee-list.component';
 import { BdmDeploymentstatusComponent } from './components/bdm_component/bdm-deploymentstatus/bdm-deploymentstatus.component';
+import { GetTLLeaveComponent } from './components/user-dashboard/get-tl-leave/get-tl-leave.component';
+import { TeamleadDataComponent } from './components/instructor-dashboard/teamlead-data/teamlead-data.component';
+import { AdminInterviewComponent } from './components/admin-dashboard/admin-interview/admin-interview.component';
+import { AdminReportcardComponent } from './components/admin-dashboard/admin-reportcard/admin-reportcard.component';
+import { AdminClientComponent } from './components/admin-dashboard/admin-client/admin-client.component';
+import { TeamleadScrenningComponent } from './components/instructor-dashboard/teamlead-screnning/teamlead-screnning.component';
+import { EmpMyInterviewComponent } from './components/user-dashboard/emp-my-interview/emp-my-interview.component';
+import { EmployeeClientComponent } from './components/user-dashboard/employee-client/employee-client.component';
+import { TeamleadClientComponent } from './components/instructor-dashboard/teamlead-client/teamlead-client.component';
 
 
 
@@ -233,12 +242,7 @@ const routes: Routes = [
     canActivate:[bdmGuard],
     data:{tittle:'CLIENT HISTORY'}
     },
-
-
-
-  
-  
-
+ 
   {
     path: 'chat-bot',
     component: ChatBotComponent,
@@ -351,6 +355,22 @@ const routes: Routes = [
     component: LeavesComponentComponent,
     canActivate: [adminGuard],
   },
+  {
+    path: 'admin-inter',
+    component: AdminInterviewComponent,
+    canActivate: [adminGuard],
+  },
+  {
+    path: 'admin-reportcard',
+    component: AdminReportcardComponent,
+    canActivate: [adminGuard],
+  },
+  {
+    path: 'admin-client',
+    component: AdminClientComponent,
+    canActivate: [adminGuard],
+  },
+
   // User dashboard
 
   {
@@ -453,6 +473,12 @@ const routes: Routes = [
   },
 
   {
+    path: 'tl-leaves',
+    component: GetTLLeaveComponent,
+    canActivate: [DeveloperGuard],
+  },
+
+  {
     path: 'user-leave-request',
     component: UserLeaveRequestComponent,
     canActivate: [DeveloperGuard],
@@ -467,8 +493,35 @@ const routes: Routes = [
     component: UserRelieveComponent,
     canActivate: [DeveloperGuard],
   },
+  {
+    path: 'my-screening',
+    component: EmpMyInterviewComponent,
+    canActivate: [DeveloperGuard],
+  },
+  {
+    path: 'employee-client',
+    component: EmployeeClientComponent,
+    canActivate: [DeveloperGuard],
+  },
 
   // Instructor dashboard
+
+  {
+    path: 'teamlead-client',
+    component: TeamleadClientComponent,
+    canActivate: [TeamLeadGuard],
+  },
+
+  {
+    path: 'teamlead-screnning',
+    component: TeamleadScrenningComponent,
+    canActivate: [TeamLeadGuard],
+  },
+  {
+    path: 'tl-data',
+    component: TeamleadDataComponent,
+    canActivate: [TeamLeadGuard],
+  },
   {
     path: 'instructor-dashboard',
     component: InstructorDashboardComponent,

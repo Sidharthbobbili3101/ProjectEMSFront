@@ -1,0 +1,140 @@
+.attendance-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    padding-left: 190px;
+    padding-top: 70px;
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+    min-height: 100vh;
+  
+    // Header Styling
+    h2 {
+      font-size: 2rem;
+      color: #333;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: bold;
+      text-transform: uppercase;
+  
+      &::after {
+        content: '';
+        display: block;
+        width: 50%;
+        height: 3px;
+        background-color: #4caf50;
+        margin: 8px auto 0;
+      }
+    }
+  
+    // Input Section
+    .button-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+  
+      input {
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        width: 300px;
+        transition: border-color 0.3s;
+  
+        &:focus {
+          border-color: #4caf50;
+          outline: none;
+        }
+      }
+  
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 8px;
+        border: none;
+        background-color: #4caf50;
+        color: white;
+        font-weight: bold;
+        transition: background-color 0.3s, transform 0.3s;
+  
+        &:hover {
+          background-color: #218838;
+          transform: scale(1.05);
+        }
+      }
+    }
+  
+    // Error Message
+    p {
+      color: #d9534f;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  
+    // Table Section
+    .attendance-history {
+      width: 80%;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      margin-top: 20px;
+      overflow-x: auto;
+  
+      h3 {
+        margin: 20px 0;
+        text-align: center;
+        color: #333;
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+  
+      .scrollable-table {
+        max-height: 400px;
+        overflow-y: auto;
+  
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          text-align: left;
+  
+          thead {
+            background-color: #4caf50;
+            color: #fff;
+  
+            th {
+              padding: 12px;
+              font-size: 16px;
+            }
+          }
+  
+          tbody {
+            tr {
+              border-bottom: 1px solid #ddd;
+  
+              &:hover {
+                background-color: #f1f1f1;
+              }
+            }
+  
+            td {
+              padding: 10px;
+              font-size: 14px;
+              color: #555;
+            }
+          }
+        }
+      }
+    }
+  
+    // No Records Message
+    p:last-of-type {
+      font-size: 16px;
+      color: #777;
+      text-align: center;
+      margin-top: 20px;
+    }
+  }
+  

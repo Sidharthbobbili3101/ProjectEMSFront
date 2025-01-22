@@ -1,0 +1,133 @@
+<!-- <app-instructor-navbar></app-instructor-navbar>
+
+<div class="admin-reportcard">
+    <h2>Employee Screening</h2>
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+    <table *ngIf="interviews.length > 0" class="interview-table">
+        <thead>
+            <tr>
+                <th>Interview Id</th>
+                <th>Employee Id</th>
+                <th>Meeting Link</th>
+                <th>Interview Time</th>
+                <th>Interview End Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let interview of interviews">
+                <td>{{ interview.interviewId }}</td>
+                <td>{{ interview.employeeId }}</td>
+                <td><a [href]="interview.meetingLink" target="_blank">Join</a></td>
+                <td>{{ interview.interviewTime }}</td>
+                <td>{{ interview.interviewEndTime }}</td>
+                <td>{{ interview.status }}</td>
+            </tr>
+        </tbody>
+    </table>
+    <p *ngIf="!errorMessage && interviews.length === 0">No interviews found for this employee.</p>
+</div> -->
+
+
+
+<app-instructor-navbar></app-instructor-navbar>
+<div class="container-box">
+    <div class="scrollable-table">
+      <table class="table table-bordered table-striped table-sm">
+        <thead>
+          <tr>
+            <th class="text-center" scope="col">Team ID</th>
+            <th class="text-center" scope="col">Screening Date</th>
+            <th class="text-center" scope="col">Team Lead Name</th>
+            <th class="text-center" scope="col">Status</th>
+            <th class="text-center" scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>TM-101</td>
+            <td>10-12-2024</td>
+            <td>Prabhas</td>
+            <td>Pending</td>
+            <td><button class="view-btn" (click)="viewPerformance('TM-101')">View</button></td>
+          </tr>
+          <tr>
+            <td>TM-104</td>
+            <td>10-12-2024</td>
+            <td>Tarak</td>
+            <td>Completed</td>
+            <td><button class="view-btn" (click)="viewPerformance('TM-104')">View</button></td>
+          </tr>
+          <tr>
+            <td>TM-108</td>
+            <td>10-12-2024</td>
+            <td>Naani</td>
+            <td>Pending</td>
+            <td><button  class="view-btn" (click)="viewPerformance('TM-108')">View</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <!-- Popup Modal -->
+<div class="popup" *ngIf="isPopupVisible">
+    <div class="popup-content">
+      <button class="close-popup-btn" (click)="closePopup()">×</button>
+      <h2>Team Performance Details</h2>
+      <p><strong>Team ID:</strong> {{ selectedTeam?.teamId }}</p>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Employee ID</th>
+            <th>Communication</th>
+            <th>Manual</th>
+            <th>Java</th>
+            <th>Selenium</th>
+            <th>Overall</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let emp of selectedTeam?.employees">
+            <td>{{ emp.id }}</td>
+            <td>
+              <select [(ngModel)]="emp.communication">
+                <option value="Good">Good</option>
+                <option value="Average">Average</option>
+                <option value="Poor">Poor</option>
+              </select>
+            </td>
+            <td>
+              <select [(ngModel)]="emp.manual">
+                <option value="Good">Good</option>
+                <option value="Average">Average</option>
+                <option value="Poor">Poor</option>
+              </select>
+            </td>
+            <td>
+              <select [(ngModel)]="emp.java">
+                <option value="Good">Good</option>
+                <option value="Average">Average</option>
+                <option value="Poor">Poor</option>
+              </select>
+            </td>
+            <td>
+              <select [(ngModel)]="emp.Selenium">
+                <option value="Good">Good</option>
+                <option value="Average">Average</option>
+                <option value="Poor">Poor</option>
+              </select>
+            </td>
+            <td>
+              <select [(ngModel)]="emp.overall">
+                <option value="Good">Good</option>
+                <option value="Average">Average</option>
+                <option value="Poor">Poor</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  

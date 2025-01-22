@@ -22,7 +22,7 @@ export class MeetingsComponent implements OnInit {
 
   ngOnInit(): void {
     this.employeeId = this.auth.getEmployeeId();
-    this.employeeService.getAllTeams(this.employeeId).subscribe((data: Team[]) => {
+    this.employeeService.getAllTeamss(this.employeeId).subscribe((data: Team[]) => {
       this.teams = data;
     });
   }

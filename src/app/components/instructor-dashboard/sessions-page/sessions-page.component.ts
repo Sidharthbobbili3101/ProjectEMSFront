@@ -38,7 +38,7 @@ export class SessionsPageComponent implements OnInit {
   ngOnInit(): void {
     this.employeeId = this.authService.getEmployeeId();
     if (this.employeeId) {
-      this.employeeService.getAllTeams(this.employeeId).subscribe(
+      this.employeeService.getAllTeamss(this.employeeId).subscribe(
         (teams) => {
           this.teams = teams;
         },

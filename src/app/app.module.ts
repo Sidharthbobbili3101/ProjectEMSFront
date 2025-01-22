@@ -174,6 +174,15 @@ import { UserReqComponent } from './components/user-dashboard/user-req/user-req.
 import { BdmClienthistoryComponent } from './components/bdm_component/bdm-clienthistory/bdm-clienthistory.component';
 import { RmsEmployeeListComponent } from './components/rms_component/rms-employee-list/rms-employee-list.component';
 import { BdmDeploymentstatusComponent } from './components/bdm_component/bdm-deploymentstatus/bdm-deploymentstatus.component';
+import { GetTLLeaveComponent } from './components/user-dashboard/get-tl-leave/get-tl-leave.component';
+import { TeamleadDataComponent } from './components/instructor-dashboard/teamlead-data/teamlead-data.component';
+import { AdminInterviewComponent } from './components/admin-dashboard/admin-interview/admin-interview.component';
+import { AdminReportcardComponent } from './components/admin-dashboard/admin-reportcard/admin-reportcard.component';
+import { AdminClientComponent } from './components/admin-dashboard/admin-client/admin-client.component';
+import { TeamleadScrenningComponent } from './components/instructor-dashboard/teamlead-screnning/teamlead-screnning.component';
+import { EmpMyInterviewComponent } from './components/user-dashboard/emp-my-interview/emp-my-interview.component';
+import { EmployeeClientComponent } from './components/user-dashboard/employee-client/employee-client.component';
+import { TeamleadClientComponent } from './components/instructor-dashboard/teamlead-client/teamlead-client.component';
 
 
 
@@ -330,6 +339,16 @@ import { BdmDeploymentstatusComponent } from './components/bdm_component/bdm-dep
           InstrctRelieveComponent,
           UserRelieveComponent,
           RmsEmployeeListComponent,
+          GetTLLeaveComponent,
+          TeamleadDataComponent,
+          AdminInterviewComponent,
+          AdminReportcardComponent,
+          AdminClientComponent,
+          TeamleadScrenningComponent,
+          EmpMyInterviewComponent,
+          EmployeeClientComponent,
+          TeamleadClientComponent,
+     
   ],
   imports: [
     MatDialogModule,

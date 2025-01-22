@@ -1,0 +1,43 @@
+<app-user-navbar></app-user-navbar>
+<div class="admin-reportcard">
+    <h2>Employee Screening</h2>
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+    <table *ngIf="interviews.length > 0" class="interview-table">
+        <thead>
+            <tr>
+                <th>Interview Id</th>
+                <th>Employee Id</th>
+                <th>Meeting Link</th>
+                <th>Interview Time</th>
+                <th>Interview End Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let interview of interviews">
+                <td>{{ interview.interviewId }}</td>
+                <td>{{ interview.employeeId }}</td>
+
+
+                <!-- <td><a [href]="interview.meetingLink" target="_blank">Join</a></td> -->
+                <td><a [href]="interview.meetingLink" target="_blank" class="join-button">Join</a></td>
+
+                <!-- <td>
+                      <a [href]="interview.meetingLink" target="_blank" class="join-button">
+                      <i class="fas fa-video"></i>
+                      </a>
+<               </td> -->
+
+
+                <!-- Only show the "Join" link if the interview is scheduled -->
+                <!-- <a *ngIf="interview.status === 'Scheduled'" [href]="interview.meetingLink" target="_blank">Join</a>
+                 <span *ngIf="interview.status === 'Completed'">Completed</span> -->
+
+                <td>{{ interview.interviewTime }}</td>
+                <td>{{ interview.interviewEndTime }}</td>
+                <td>{{ interview.status }}</td>
+            </tr>
+        </tbody>
+    </table>
+    <p *ngIf="!errorMessage && interviews.length === 0">No interviews found for this employee.</p>
+</div>

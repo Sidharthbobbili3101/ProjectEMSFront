@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Employee } from 'src/app/Models/Employee';
-import { Observable, catchError, of, throwError } from 'rxjs';
+import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { AuthService } from './auth/auth.service';
 import { Course } from './Models/Course';
 import { Team } from './Models/Team';
@@ -19,23 +19,20 @@ import { BdmClient } from './Models/bdmClient';
 import { EmployeeTaskStatus } from './Models/EmployeeTaskStatus';
 import { Deployment } from './Models/deployment';
 import { EmailConfirmationDto } from './Models/email-confirmation-dto';
+import { EmployeeInterview } from './Models/EmplopyeeInterview';
 import { RelievingCandidate } from './Models/RelievingCandidate';
+
 
 @Injectable({
   providedIn: 'root',
 })
 export class EmployeeService {
-
   constructor(private http: HttpClient, private auth: AuthService) {}
-
-
 
   // private baseurl = 'http://localhost:8082';
 
-
   private authToken = localStorage.getItem('authToken');
   private baseurl = 'https://lms-backend-5e890b1bbe26.herokuapp.com';
-
 
   private getHeaders(): HttpHeaders {
     const token = this.auth.getToken(); // Fetch the token from AuthService
@@ -195,7 +192,7 @@ export class EmployeeService {
     return false;
   }
 
-  public getAllTeams(employeeId: string): Observable<Team[]> {
+  public getAllTeamss(employeeId: string): Observable<Team[]> {
     return this.http.get<Team[]>(`${this.baseurl}/getAllTeams/${employeeId}`);
   }
 
@@ -522,9 +519,16 @@ export class EmployeeService {
   //   );
   // }
   // Send email notification after reply
-sendRequestReply(ticketId: number, employeeId: string, replyMsg: string): Observable<any> {
-  return this.http.post(`${this.baseurl}/sendRequestReply/${ticketId}/${employeeId}`, replyMsg);
-}
+  sendRequestReply(
+    ticketId: number,
+    employeeId: string,
+    replyMsg: string
+  ): Observable<any> {
+    return this.http.post(
+      `${this.baseurl}/sendRequestReply/${ticketId}/${employeeId}`,
+      replyMsg
+    );
+  }
 
   public addEvent(event: Event): Observable<AdminEvent> {
     return this.http.post<AdminEvent>(`${this.baseurl}/addEvent`, event);
@@ -801,6 +805,7 @@ sendRequestReply(ticketId: number, employeeId: string, replyMsg: string): Observ
   //   return this.http.put(`${this.baseurl}/processPayslip/${employeeId}/${status}/${replyMsg}/${leaveId}`, {});
   // }
 
+
   processPayslip(employeeId: string, status: string, replyMsg: string, leaveId: number): Observable<any> {
     return this.http.put(
       `${this.baseurl}/processPayslip/${employeeId}/${status}/${replyMsg}/${leaveId}`,
@@ -808,44 +813,51 @@ sendRequestReply(ticketId: number, employeeId: string, replyMsg: string): Observ
       { responseType: 'text' } // Expect plain text response
     );
   }
-  
+
   // Fetch Relieve Requests
   getRelieveRequests(): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseurl}/getRelieveRequests`);
   }
 
-    getLeavesByEmployeeId(employeeId: string) {
-      throw new Error('Method not implemented.');
-    }
-    
-    getRejectedEmployees() {
-      
-    }
+  getLeavesByEmployeeId(employeeId: string) {
+    throw new Error('Method not implemented.');
+  }
 
-    rejectedEmployeesService: any;
-    getEmployeesByTeam(teamName: string) {
-      throw new Error('Method not implemented.');
-    }
-    getRelievingList(): Observable<RelievingCandidate[]> {
-      return this.http.get<RelievingCandidate[]>(`${this.baseurl}/getRelieveRequests`);
-    }
-    getRelievedList(): Observable<RelievingCandidate[]> {
-      return this.http.get<RelievingCandidate[]>(`${this.baseurl}/getRelievedRequests`);
-    }
-    updateRelievingStatus(relieveId: number, status: string): Observable<any> {
-      return this.http.put(
-        `${this.baseurl}/updateRelievingStatus/${relieveId}/${status}`,
-        {}, // Empty body, as the parameters are part of the URL
-        { responseType: 'text' } // Expect plain text response
-      );
-    }
-    relieveEmployee(relievingCandidate: RelievingCandidate): Observable<any> {
-      const employeeId = relievingCandidate.employeeId;
-      return this.http.post<RelievingCandidate>(
-        `${this.baseurl}/relieveEmployee/${employeeId}`,
-        relievingCandidate
-      );
-    }
-    
-    
+  getRejectedEmployees() {}
+
+  rejectedEmployeesService: any;
+  getEmployeesByTeam(teamName: string) {
+    throw new Error('Method not implemented.');
+  }
+  // API call to fetch leaves by Team Lead ID
+  getLeavesByTeamLeadId(teamLeadId: string): Observable<any[]> {
+    return this.http.get<any[]>(
+      `${this.baseurl}/getLeavesByTeamLeadId/${teamLeadId}`
+    );
+  }
+
+ scheduleInterview(
+    teamName: string,
+    employeeId: string,
+    interviewTime: string
+  ): Observable<any> {
+    const url = `${this.baseurl}/scheduleInterview/${teamName}/${employeeId}/${interviewTime}`;
+    return this.http.post(url, null);
+  }
+
+  getInterviewsByEmployeeId(employeeId: string): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseurl}/getInterviewsByEmployeeId/${employeeId}`);
+  }
+
+  getAllInterviewDetails(): Observable<EmployeeInterview[]> {
+    return this.http.get<EmployeeInterview[]>(this.baseurl);
+  }
+  getAllEmployeeInterviews(): Observable<EmployeeInterview[]> {
+    return this.http.get<EmployeeInterview[]>(`${this.baseurl}/getAllEmployeeInterviews`);
+  }
+
+  // Method to get all teams
+  getAllTeams(): Observable<Team[]> {
+    return this.http.get<Team[]>(this.baseurl);
+  }
 }

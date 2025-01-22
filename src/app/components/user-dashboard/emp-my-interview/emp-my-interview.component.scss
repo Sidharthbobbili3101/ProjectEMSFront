@@ -1,0 +1,206 @@
+.admin-reportcard {
+    display: flex;
+    flex-direction: column;
+    padding-left: 120px;
+    align-items: center;
+    padding-top: 100px;
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+    min-height: 100vh;
+
+  
+    h2 {
+      font-size: 1.5rem;
+      color: #333;
+      margin-bottom: 25px;
+      text-align: center; // Center the text
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+  
+      // Adding a subtle underline for the heading
+      position: relative;
+      &::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 3px;
+        background-color: #4CAF50;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+  
+    .error-message {
+      color: #dc3545;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+  
+    .interview-table {
+      width: 70%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  
+      thead {
+        background-color: #4CAF50;
+        color: white;
+        border-radius: 10px;
+
+  
+        th {
+          font-weight: bold;
+          text-align: center;
+          padding: 10px;
+          border-right: 1px solid #ddd;
+  
+          &:last-child {
+            border-right: none;
+          }
+        }
+      }
+  
+      tbody {
+        tr {
+          &:nth-child(even) {
+            background-color: #f9f9f9;
+          }
+  
+          &:hover {
+            background-color: #f1f1f1;
+          }
+  
+          td {
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            color: black;
+  
+            &:last-child {
+              border-right: none;
+            }
+          }
+        }
+      }
+  
+      p {
+        margin-top: 20px;
+        color: #777;
+        text-align: center; /* Center the no records message */
+      }
+    }
+  
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999; /* Ensure the popup is on top of everything else */
+    }
+  
+    .popup-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      max-width: 90%;
+      z-index: 10000; /* Ensure content is above overlay */
+      
+      h3 {
+        margin: 0 0 15px;
+      }
+  
+      p {
+        margin: 5px 0;
+      }
+  
+      button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        border: none;
+        background: #007bff;
+        color: #fff;
+        border-radius: 5px;
+        cursor: pointer;
+  
+        &:hover {
+          background: #0056b3;
+        }
+      }
+    }
+  }
+  
+  .interview-table {
+    width: 70%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  
+    thead {
+      background-color: #4CAF50;
+      color: white;
+      border-radius: 10px;
+  
+      th {
+        font-weight: bold;
+        text-align: center;
+        padding: 10px;
+        border-right: 3px solid #4CAF50; /* Green vertical line */
+        border-bottom: 3px solid #4CAF50; /* Green horizontal line */
+        
+        &:last-child {
+          border-right: none; /* No vertical line for the last column */
+        }
+      }
+    }
+  
+    tbody {
+      tr {
+        &:nth-child(even) {
+          background-color: #f9f9f9;
+        }
+  
+        &:hover {
+          background-color: #f1f1f1;
+        }
+  
+        td {
+          padding: 8px;
+          text-align: center;
+          border-bottom: 3px solid #4CAF50; /* Green horizontal line */
+          color: black;
+          border-right: 3px solid #4CAF50; /* Green vertical line */
+  
+          &:last-child {
+            border-right: none; /* No vertical line for the last column */
+          }
+        }
+      }
+    }
+  
+    p {
+      margin-top: 20px;
+      color: #777;
+      text-align: center; /* Center the no records message */
+    }
+  }
+  .join-button {
+    display: inline-block;
+    padding: 8px 15px;
+    color: rgb(0, 17, 255);
+    border-radius: 5px;
+    text-align: center;
+    cursor: pointer;
+    text-decoration:underline; /* Remove underline */
+
+  }

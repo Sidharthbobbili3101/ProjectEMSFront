@@ -113,13 +113,30 @@
         <!-- <li><a routerLink="/admin-purchase-history" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i class="ri-history-fill"></i> Purchase History</a></li> -->
         <!-- <li><a routerLink="/admin-purchase-history" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i class="ri-money-dollar-box-line"></i> Total Balance</a></li> -->
 
+        <li class="has-submenu">
+            <a class="submenu-toggle" (click)="toggleSubMenu($event)">
+                <i class="bi bi-menu-button" style="color: black;"></i>Screenings
+                <span [ngClass]="{'rotate': submenuOpen}" class="submenu-icon ri-arrow-down-s-line"></span>
+            </a>
+            <ul style=" margin-left: 25px;" class="submenu"
+                [ngClass]="{'active': submenuOpen || isActiveRoute(['/user-leave-request', '/user-req','/user-relieve'])}">
+
+                <li><a routerLink="/admin-inter" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                        <i class="fas fa-calendar-alt"></i> Schedule Screening</a></li>
+
+                <li><a routerLink="/admin-reportcard" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{exact: true}">
+                        <i class="fas fa-calendar-alt"></i> Screening Report</a></li>
+            </ul>
+        </li>
+        <li><a routerLink="/admin-client" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            <i class="fas fa-calendar-alt"></i> Client History </a></li>
         <li><a routerLink="/admin-event-list" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                 <i class="fas fa-calendar-alt"></i> Events</a></li>
         <li><a routerLink="/admin-support-request" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                 <i class="fas fa-headset"></i> Help and Support</a></li>
         <li><a routerLink="/admin-settings" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
                     class="ri-settings-3-line"></i> Settings</a></li>
-        <!-- <li><a routerLink="/" (click)="logout()" type="submit"><i class="ri-logout-circle-r-line"></i> Logout </a></li> -->
         <li>
             <a (click)="openModal()">
                 <i class="ri-logout-circle-r-line" style="color: black;"></i>Logout

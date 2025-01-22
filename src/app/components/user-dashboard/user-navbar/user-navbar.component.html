@@ -85,7 +85,7 @@
 
 <nav class="db-navbar navbar navbar-light bg-light">
   <div class="container-fluid">
-    <a  class="navbar-brand me-0">
+    <a class="navbar-brand me-0">
       <img src="/assets/images/w3-logo.png" alt="Image" />
     </a>
     <div class="row">
@@ -122,34 +122,31 @@
 
       <li class="db-dropdown">
         <div class="db-option" [class.active]="switcherClassApplied">
-            <button class="dropdown-toggle d-flex align-items-center" type="button"
-                (click)="switcherToggleClass()">
+          <button class="dropdown-toggle d-flex align-items-center" type="button" (click)="switcherToggleClass()">
 
-                <img [src]="photoUrl || '/assets/images/user1.jpg'" alt="Profile"
-                    class="profile-photo rounded-circle me-2">
-                <div *ngIf="fullName">
-                    <span [ngClass]="{'active-name': switcherClassApplied, 'font-weight-bold': true, }"
-                        class="me-2">
-                        {{ fullName }}
-                    </span>
+            <img [src]="photoUrl || '/assets/images/user1.jpg'" alt="Profile" class="profile-photo rounded-circle me-2">
+            <div *ngIf="fullName">
+              <span [ngClass]="{'active-name': switcherClassApplied, 'font-weight-bold': true, }" class="me-2">
+                {{ fullName }}
+              </span>
 
-                </div>
-
-            </button>
-
-            <div class="dropdown-menu">
-                <a class="dropdown-item" style="font-weight: bold;">
-                    <i class="fas fa-id-badge me-2"></i> ID : {{ employeeId }}
-                </a>
-
-                <a class="dropdown-item text-danger" href="javascript:void(0);" (click)="openModal()"
-                    style="font-weight: bold;">
-                    <i class="fas fa-sign-out-alt me-2"></i> Logout
-                </a>
             </div>
 
+          </button>
+
+          <div class="dropdown-menu">
+            <a class="dropdown-item" style="font-weight: bold;">
+              <i class="fas fa-id-badge me-2"></i> ID : {{ employeeId }}
+            </a>
+
+            <a class="dropdown-item text-danger" href="javascript:void(0);" (click)="openModal()"
+              style="font-weight: bold;">
+              <i class="fas fa-sign-out-alt me-2"></i> Logout
+            </a>
+          </div>
+
         </div>
-    </li>
+      </li>
 
     </ul>
     <!-- <div class="time-display">
@@ -176,23 +173,49 @@
       <ul style=" margin-left: 25px;" class="submenu"
         [ngClass]="{'active': submenuOpen || isActiveRoute(['/user-leave-request', '/user-req','/user-relieve'])}">
 
-        <li><a routerLink="/user-leave-request" style="font-weight: bold;"  routerLinkActive="active" (click)="$event.stopPropagation()">
+        <li><a routerLink="/user-leave-request" style="font-weight: bold;" routerLinkActive="active"
+            (click)="$event.stopPropagation()">
             <i class="ri-task-line" style="color: black;"></i>
             Leave Request</a></li>
 
-        <li><a routerLink="/user-req" style="font-weight: bold;"  routerLinkActive="active" (click)="$event.stopPropagation()">
+        <li><a routerLink="/user-req" style="font-weight: bold;" routerLinkActive="active"
+            (click)="$event.stopPropagation()">
             <i class="ri-information-line" style="color: black;"></i>
             PaySlip Request</a></li>
 
-        <li><a routerLink="/user-relieve" style="font-weight: bold;" routerLinkActive="active" (click)="$event.stopPropagation()">
+        <li><a routerLink="/user-relieve" style="font-weight: bold;" routerLinkActive="active"
+            (click)="$event.stopPropagation()">
             <i class="ri-forbid-line" style="color: black;;"></i>Relieving Request
           </a></li>
       </ul>
     </li>
 
+    <li class="has-submenu">
+      <a class="submenu-toggle" (click)="toggleSubMenu($event)">
+        <i class="bi bi-menu-button" style="color: black;"></i>My Screening
+        <span [ngClass]="{'rotate': submenuOpen}" class="submenu-icon ri-arrow-down-s-line"></span>
+      </a>
+      <ul style=" margin-left: 25px;" class="submenu" [ngClass]="{'active': submenuOpen || isActiveRoute([])}">
+
+        <li><a routerLink="/my-screening" style="font-weight: bold;" routerLinkActive="active"
+            (click)="$event.stopPropagation()">
+            <i class="ri-task-line" style="color: black;"></i>
+            Employee Screening</a></li>
+        <!-- <li><a routerLink="/employee-client" style="font-weight: bold;" routerLinkActive="active"
+              (click)="$event.stopPropagation()">
+              <i class="ri-task-line" style="color: black;"></i>
+              Employee Screening</a></li> -->
+      </ul>
+    </li>
+
+    <li><a routerLink="/employee-client" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
+          class="bi bi-bootstrap-reboot"></i> Client Details</a></li>
 
     <li><a routerLink="/user-request-list" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-          class="bi bi-bootstrap-reboot"></i> Request & Support</a></li>
+          class="bi bi-bootstrap-reboot"></i>Support Request</a></li>
+
+    <!-- <li><a routerLink="/tl-leaves" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
+          class="bi bi-bootstrap-reboot"></i> TL-Leaves</a></li> -->
     <li><a routerLink="/user-settings" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
           class="ri-settings-3-line"></i> Settings</a></li>
     <li>
