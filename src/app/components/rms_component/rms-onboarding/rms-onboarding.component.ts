@@ -49,7 +49,13 @@ export class RmsOnboardingComponent implements OnInit {
     this.showPopup = true;  // Show the update status popup
     this.showEditPopup = false;  // Close the edit form popup if open
   }
-
+  validateNumberInput(event: KeyboardEvent): void {
+    const charCode = event.which ? event.which : event.keyCode;
+    if (charCode < 48 || charCode > 57) {
+      event.preventDefault(); // Prevents non-numeric input
+    }
+  }
+  
   openEditForm(detail: EmployeeInterviewDetailsDto): void {
     this.selectedInterviewId = detail.interviewId;
     this.selectedAction = 'Edit';
@@ -65,8 +71,39 @@ export class RmsOnboardingComponent implements OnInit {
     this.showEditPopup = false;
   }
 
+  // confirmEdit(): void {
+  //   if (this.selectedInterviewId !== null) {
+  //     this.rmsService.updateInterviewDetails(this.selectedInterviewId, this.emailConfirmation).subscribe(
+  //       (updatedInterview: Rms_Interview) => {
+  //         console.log('Interview details updated successfully:', updatedInterview);
+  //         this.showSuccessPopup = true;
+  //         this.selectedInterviewId = null;
+  //         setTimeout(() => {
+  //           this.showSuccessPopup = false;
+  //         }, 3000);
+  //         this.refreshInterviewList();
+  //         this.showEditPopup = false; // Close the edit popup
+  //       },
+  //       error => {
+  //         console.error('Error updating interview details:', error);
+  //         alert('Failed to update interview details.');
+  //         this.showEditPopup = false;
+  //       }
+  //     );
+  //   } else {
+  //     alert('Interview ID is missing or invalid.');
+  //   }
+  // }
   confirmEdit(): void {
     if (this.selectedInterviewId !== null) {
+      // Improved Email Validation Regex
+      const emailPattern = /^(?!.*\.\.)[a-zA-Z0-9]+([._%+-]?[a-zA-Z0-9]+)*@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  
+      if (!emailPattern.test(this.emailConfirmation.recipientEmail)) {
+        alert('Please enter a valid email address.');
+        return; // Stop further execution if email is invalid
+      }
+  
       this.rmsService.updateInterviewDetails(this.selectedInterviewId, this.emailConfirmation).subscribe(
         (updatedInterview: Rms_Interview) => {
           console.log('Interview details updated successfully:', updatedInterview);
@@ -88,7 +125,9 @@ export class RmsOnboardingComponent implements OnInit {
       alert('Interview ID is missing or invalid.');
     }
   }
-
+  
+  
+  
   confirmUpdate(action: string): void {
     this.selectedAction = action;
     this.showPopup = false;

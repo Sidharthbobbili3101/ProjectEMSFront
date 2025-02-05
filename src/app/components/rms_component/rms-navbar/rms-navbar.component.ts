@@ -1,4 +1,3 @@
-
 import { ChangeDetectorRef, Component, NgZone, OnInit } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { AuthService } from 'src/app/auth/auth.service';
@@ -19,12 +18,16 @@ export class RmsNavbarComponent implements OnInit {
   sidebarSwitcherClassApplied = false;
   photoUrl: string | null = null; // Initialize as null
 
-  
   // Track individual submenu states
   deploymentSubmenuOpen = false; // Default is closed
   employeesSubmenuOpen = false;  // Default is closed
+  detailsSubmenuOpen = false;    // Default is closed (new Details submenu)
 
-  constructor(private auth: AuthService, private employeeService: EmployeeService, private router: Router) { }
+  constructor(
+    private auth: AuthService,
+    private employeeService: EmployeeService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.employeeId = this.auth.getEmployeeId();
@@ -33,9 +36,9 @@ export class RmsNavbarComponent implements OnInit {
     setInterval(() => this.updateTime(), 1000);
 
     this.router.events.subscribe(event => {
-        if (event instanceof NavigationEnd) {
-            this.checkActiveRoute();
-        }
+      if (event instanceof NavigationEnd) {
+        this.checkActiveRoute();
+      }
     });
   }
 
@@ -50,22 +53,6 @@ export class RmsNavbarComponent implements OnInit {
   sidebarSwitcherToggleClass() {
     this.sidebarSwitcherClassApplied = !this.sidebarSwitcherClassApplied;
   }
-
-  // Toggling for Deployment submenu
-  // toggleDeploymentSubMenu(event: MouseEvent) {
-  //   event.preventDefault();
-  //   event.stopPropagation();
-  //   this.deploymentSubmenuOpen = !this.deploymentSubmenuOpen;
-  //   console.log('Deployment submenu toggled:', this.deploymentSubmenuOpen);
-  // }
-
-  // // Toggling for Employees submenu
-  // toggleEmployeesSubMenu(event: MouseEvent) {
-  //   event.preventDefault();
-  //   event.stopPropagation();
-  //   this.employeesSubmenuOpen = !this.employeesSubmenuOpen;
-  //   console.log('Employees submenu toggled:', this.employeesSubmenuOpen);
-  // }
 
   loadPhoto(): void {
     this.employeeService.getPhoto(this.employeeId).subscribe(
@@ -89,34 +76,47 @@ export class RmsNavbarComponent implements OnInit {
     this.currentTime = now.toLocaleTimeString();
   }
 
-  // checkActiveRoute() {
-  //   // Adjust submenu state based on the current active route
-  //   if (this.router.url.includes('/rms-onboarding') || this.router.url.includes('/rms-verification')) {
-  //     this.deploymentSubmenuOpen = true;  // Keep Deployment submenu open on these routes
-  //   } else {
-  //     this.deploymentSubmenuOpen = false; // Close it otherwise
-  //   }
-  // }
-
-
   checkActiveRoute() {
-    // Adjust submenu state based on the current active route
     const url = this.router.url;
-    
+
     // Check for Deployment submenu routes
-    if (url.includes('/rms-onboarding') || url.includes('/rms-verification')|| url.includes('/gen-offer')) {
+    if (
+      url.includes('/rms-onboarding') ||
+      url.includes('/rms-verification') ||
+      url.includes('/gen-offer')
+    ) {
       this.deploymentSubmenuOpen = true;
     } else {
       this.deploymentSubmenuOpen = false;
     }
-  
+
     // Check for Employees submenu routes
-    if (url.includes('/rms-employee-list') || url.includes('/pay-slips')|| url.includes('/app-rms-leaves')|| url.includes('/pay-increment')|| url.includes('/leave-candidate')) {
+    if (
+      url.includes('/rms-employee-list') ||
+      url.includes('/pay-slips') ||
+      url.includes('/app-rms-leaves') ||
+      url.includes('/pay-increment') ||
+      url.includes('/leave-candidate')
+    ) {
       this.employeesSubmenuOpen = true;
     } else {
       this.employeesSubmenuOpen = false;
     }
+
+    // Check for Details submenu routes (new submenu)
+    if (
+      url.includes('/employee-details') ||
+      url.includes('/screenings') ||
+      url.includes('/rms-leaves') ||
+      url.includes('/relieving') ||
+      url.includes('/relieved-candidate')
+    ) {
+      this.detailsSubmenuOpen = true;
+    } else {
+      this.detailsSubmenuOpen = false;
+    }
   }
+
   onFileSelected(event: any) {
     const file: File = event.target.files[0];
     if (file) {
@@ -152,49 +152,46 @@ export class RmsNavbarComponent implements OnInit {
       }
     );
   }
-  // toggleDeploymentSubMenu(event: MouseEvent) {
-  //   event.preventDefault();
-  //   event.stopPropagation();
-  //   this.deploymentSubmenuOpen = !this.deploymentSubmenuOpen; // Toggle manually
-  //   console.log('Deployment submenu toggled:', this.deploymentSubmenuOpen);
-  // }
-  
-  // toggleEmployeesSubMenu(event: MouseEvent) {
-  //   event.preventDefault();
-  //   event.stopPropagation();
-  //   this.employeesSubmenuOpen = !this.employeesSubmenuOpen; // Toggle manually
-  //   console.log('Employees submenu toggled:', this.employeesSubmenuOpen);
-  // }
+
+  // Toggle Deployment submenu
   toggleDeploymentSubMenu(event: MouseEvent) {
-    event.preventDefault(); // Prevent the click from propagating
-    event.stopPropagation(); // Prevent the click from affecting other elements
-  
-    // Toggle the Deployment submenu open/closed
+    event.preventDefault();
+    event.stopPropagation();
     this.deploymentSubmenuOpen = !this.deploymentSubmenuOpen;
-  
-    // If the Deployment submenu is opened, close the Employees submenu
+
     if (this.deploymentSubmenuOpen) {
       this.employeesSubmenuOpen = false;
+      this.detailsSubmenuOpen = false;
     }
-  
+
     console.log('Deployment submenu toggled:', this.deploymentSubmenuOpen);
   }
-  
+
+  // Toggle Employees submenu
   toggleEmployeesSubMenu(event: MouseEvent) {
-    event.preventDefault(); // Prevent the click from propagating
-    event.stopPropagation(); // Prevent the click from affecting other elements
-  
-    // Toggle the Employees submenu open/closed
+    event.preventDefault();
+    event.stopPropagation();
     this.employeesSubmenuOpen = !this.employeesSubmenuOpen;
-  
-    // If the Employees submenu is opened, close the Deployment submenu
+
     if (this.employeesSubmenuOpen) {
       this.deploymentSubmenuOpen = false;
+      this.detailsSubmenuOpen = false;
     }
-  
+
     console.log('Employees submenu toggled:', this.employeesSubmenuOpen);
   }
-  
 
- 
+  // Toggle Details submenu (new functionality)
+  toggleDetailsSubMenu(event: MouseEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+    this.detailsSubmenuOpen = !this.detailsSubmenuOpen;
+
+    if (this.detailsSubmenuOpen) {
+      this.deploymentSubmenuOpen = false;
+      this.employeesSubmenuOpen = false;
+    }
+
+    console.log('Details submenu toggled:', this.detailsSubmenuOpen);
+  }
 }

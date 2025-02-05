@@ -8,7 +8,10 @@
       <button class="btn btn-outline-secondary btn-sm button" (click)="gotoDeveloper()">Developers</button>
       <button class="btn btn-outline-secondary btn-sm button" (click)="gotoTester()">Testers</button> -->
     </div>
-
+    <!-- <div class="chat-box">
+      <input type="text" placeholder="Search Employee..." />
+      <button>Search</button>
+  </div> -->
     <div class="scrollable-table">
       <table class="table table-bordered table-striped table-sm">
         <thead>
@@ -18,6 +21,7 @@
             <th class="text-center" scope="col">Email</th>
             <th class="text-center" scope="col">Role</th>
             <th class="text-center" scope="col">Join Date</th>
+            <!-- <th class="text-center" scope="col">Action</th> -->
           </tr>
         </thead>
         <tbody>
@@ -32,6 +36,7 @@
             <td class="text-center">{{ emp.employeeEmail }}</td>
             <td class="text-center">{{ emp.roles[0].roleName }}</td>
             <td class="text-center">{{ emp.dateOfJoin | date: 'dd/MM/yyyy' }}</td>
+            <!-- <td><button class="btn-view" (click)="navigateToEmployeeData()">View</button></td> -->
           </tr>
         </tbody>
       </table>

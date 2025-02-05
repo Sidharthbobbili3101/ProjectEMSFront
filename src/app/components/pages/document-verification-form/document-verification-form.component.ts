@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, AbstractControl } from '@angular/forms';
 import { RmsServiceService } from '../../rms_component/rms-service.service';
 
 @Component({
@@ -12,39 +12,46 @@ export class DocumentVerificationFormComponent {
 
   constructor(private fb: FormBuilder, private rmsService: RmsServiceService) {
     this.documentForm = this.fb.group({
-      firstName: ['', Validators.required],
-      lastName: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      address: [''],
-      phoneNumber: ['', Validators.required],
-      collegeName: ['', Validators.required],
-      fieldOfStudy: ['', Validators.required],
-      overallCgpa: [null, [Validators.required]],
-      degreeCertificate: [null],
-      twelthCertificate: [null],
-      tenthCertificate: [null],
-      aadhaar: [null],
-      pan: [null],
-      confirmation: ['', Validators.required]
+      firstName: ['', [Validators.required, Validators.pattern(/^[A-Za-z]+$/)]], // Only alphabets
+      lastName: ['', [Validators.required, Validators.pattern(/^[A-Za-z]+$/)]], // Only alphabets
+      email: ['', [Validators.required, Validators.email]], // Email validation
+      address: ['', Validators.required], // Address is required
+      phoneNumber: ['', [Validators.required, Validators.pattern(/^[6-9]\d{9}$/)]], // Indian mobile number validation
+      collegeName: ['', Validators.required], // Required field
+      fieldOfStudy: ['', Validators.required], // Required field
+      overallCgpa: [null, [Validators.required, Validators.min(0), Validators.max(10)]], // CGPA range 0-10
+      degreeCertificate: [null, Validators.required], // Required file upload
+      twelthCertificate: [null, Validators.required], // Required file upload
+      tenthCertificate: [null, Validators.required], // Required file upload
+      aadhaar: [null, [Validators.required, this.fileTypeValidator(/\.pdf$/)]], // Aadhaar must be a PDF
+      pan: [null, [Validators.required, this.fileTypeValidator(/\.pdf$/)]], // PAN must be a PDF
+      confirmation: ['', Validators.required] // Required field
     });
+  }
+
+  // Function to validate file type
+  fileTypeValidator(allowedExtensions: RegExp) {
+    return (control: AbstractControl) => {
+      const file = control.value;
+      if (file && file.name) {
+        return allowedExtensions.test(file.name) ? null : { invalidFileType: true };
+      }
+      return null;
+    };
   }
 
   // Handle form submission
   submitForm() {
     if (!this.documentForm.valid) {
       console.log('Form is not valid');
-      alert('Please fill out all required fields before submitting.');
+      alert('Please fill out all required fields correctly before submitting.');
       this.highlightInvalidControls();
       return;
     }
 
     const formData = new FormData();
-
-    // Loop through form controls and append each to FormData
     Object.keys(this.documentForm.controls).forEach(key => {
       const controlValue = this.documentForm.get(key)?.value;
-      
-      // Check if controlValue is a file or regular input and add to formData
       if (controlValue) {
         if (controlValue instanceof File) {
           formData.append(key, controlValue);
@@ -54,24 +61,21 @@ export class DocumentVerificationFormComponent {
       }
     });
 
-    // Submit the form data using the service
     this.rmsService.submitApplicantForm(formData).subscribe({
       next: (response) => {
         console.log('Form submitted successfully:', response);
         alert('Form submitted successfully');
-        
-        // Reset form after successful submission
         this.documentForm.reset();
-        this.resetFileInputs(); // Reset file inputs explicitly
+        this.resetFileInputs();
       },
       error: (error) => {
         console.error('Error submitting form:', error);
-        alert('There was an error submitting the form. Please try again.');
+        alert('Error submitting the form. Please try again.');
       }
     });
   }
 
-  // Handle file input and set file in form control
+  // Handle file input
   handleFileInput(event: any, fieldName: string): void {
     const file: File = event.target.files[0];
     if (file) {
@@ -90,7 +94,7 @@ export class DocumentVerificationFormComponent {
     });
   }
 
-  // Function to highlight invalid controls for debugging
+  // Function to highlight invalid controls
   private highlightInvalidControls() {
     Object.keys(this.documentForm.controls).forEach(key => {
       const control = this.documentForm.get(key);

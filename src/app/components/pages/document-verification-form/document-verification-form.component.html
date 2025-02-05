@@ -2,52 +2,98 @@
     <img src="assets/images/w3-logo.png" alt="Company Logo">
     <h1 style="color: rgb(255, 255, 255);">Document Verification Form</h1>
     <hr>
-    <p>Please submit all required documents within 7 days from the date of this email to complete the verification process for your job application. Ensure that each document is correctly uploaded to avoid delays. After submitting, check your email regularly for further updates and instructions from our team.</p>
+    <p>
+        Please submit all required documents within 7 days from the date of this email to complete the verification process for your job application.
+        Ensure that each document is correctly uploaded to avoid delays. After submitting, check your email regularly for further updates and instructions from our team.
+    </p>
 </header>
 
 <div class="container">
     <form [formGroup]="documentForm" (ngSubmit)="submitForm()" enctype="multipart/form-data">
+
+        <!-- First Name -->
         <label for="firstName">First Name:</label>
-        <input type="text" id="firstName" formControlName="firstName" name="firstName" required placeholder="*Required">
-    
+        <input type="text" id="firstName" formControlName="firstName" placeholder="*Required">
+        <div *ngIf="documentForm.get('firstName')?.invalid && documentForm.get('firstName')?.touched" class="error-message">
+            Enter a valid first name (only letters).
+        </div>
+
+        <!-- Last Name -->
         <label for="lastName">Last Name:</label>
-        <input type="text" id="lastName" formControlName="lastName" name="lastName" required placeholder="*Required">
-    
+        <input type="text" id="lastName" formControlName="lastName" placeholder="*Required">
+        <div *ngIf="documentForm.get('lastName')?.invalid && documentForm.get('lastName')?.touched" class="error-message">
+            Enter a valid last name (only letters).
+        </div>
+
+        <!-- Email -->
         <label for="email">Email:</label>
-        <input type="email" id="email" formControlName="email" name="email" required placeholder="example@example.com (*Required)">
-    
+        <input type="email" id="email" formControlName="email" placeholder="example@example.com (*Required)">
+        <div *ngIf="documentForm.get('email')?.invalid && documentForm.get('email')?.touched" class="error-message">
+            Enter a valid email address.
+        </div>
+
+        <!-- Address -->
         <label for="address">Address:</label>
-        <input type="text" id="address" formControlName="address" name="address" placeholder="*Required">
-    
+        <input type="text" id="address" formControlName="address" placeholder="*Required">
+        <div *ngIf="documentForm.get('address')?.invalid && documentForm.get('address')?.touched" class="error-message">
+            Address is required.
+        </div>
+
+        <!-- Phone Number -->
         <label for="phoneNumber">Phone Number:</label>
-        <input type="text" id="phoneNumber" formControlName="phoneNumber" name="phoneNumber" required placeholder="valid Phone Number(*Required)">
-    
+        <input type="text" id="phoneNumber" formControlName="phoneNumber" placeholder="Valid Phone Number (*Required)">
+        <div *ngIf="documentForm.get('phoneNumber')?.invalid && documentForm.get('phoneNumber')?.touched" class="error-message">
+            Enter a valid 10-digit phone number.
+        </div>
+
+        <!-- College Name -->
         <label for="collegeName">College Name:</label>
-        <input type="text" id="collegeName" formControlName="collegeName" name="collegeName" required placeholder="*Required">
-    
+        <input type="text" id="collegeName" formControlName="collegeName" placeholder="*Required">
+        
+        <!-- Field Of Study -->
         <label for="fieldOfStudy">Field Of Study:</label>
-        <input type="text" id="fieldOfStudy" formControlName="fieldOfStudy" name="fieldOfStudy" required placeholder="*Required">
-    
+        <input type="text" id="fieldOfStudy" formControlName="fieldOfStudy" placeholder="*Required">
+
+        <!-- Overall CGPA -->
         <label for="overallCgpa">Overall CGPA:</label>
-        <input type="number" step="0.01" id="overallCgpa" formControlName="overallCgpa" name="overallCgpa" required placeholder="Range 0-10 (*Required)">
-    
+        <input type="number" step="0.01" id="overallCgpa" formControlName="overallCgpa" placeholder="Range 0-10 (*Required)">
+        <div *ngIf="documentForm.get('overallCgpa')?.invalid && documentForm.get('overallCgpa')?.touched" class="error-message">
+            Enter a CGPA between 0 and 10.
+        </div>
+
+        <!-- Degree Certificate -->
         <label for="degreeCertificate">Degree Certificate:</label>
-        <input type="file" id="degreeCertificate" (change)="handleFileInput($event, 'degreeCertificate')" name="degreeCertificate" required placeholder="*Required">
-    
+        <input type="file" id="degreeCertificate" (change)="handleFileInput($event, 'degreeCertificate')" name="degreeCertificate" required>
+        
+        <!-- 12th Certificate -->
         <label for="twelthCertificate">12th Certificate:</label>
-        <input type="file" id="twelthCertificate" (change)="handleFileInput($event, 'twelthCertificate')" name="twelthCertificate" required placeholder="*Required">
-    
+        <input type="file" id="twelthCertificate" (change)="handleFileInput($event, 'twelthCertificate')" name="twelthCertificate" required>
+
+        <!-- 10th Certificate -->
         <label for="tenthCertificate">10th Certificate:</label>
-        <input type="file" id="tenthCertificate" (change)="handleFileInput($event, 'tenthCertificate')" name="tenthCertificate" required placeholder="*Required">
-    
-        <label for="aadhaar">Aadhaar:</label>
-        <input type="file" id="aadhaar" (change)="handleFileInput($event, 'aadhaar')" name="aadhaar" required placeholder="*Required">
-    
-        <label for="pan">PAN:</label>
-        <input type="file" id="pan" (change)="handleFileInput($event, 'pan')" name="pan" required placeholder="*Required">
-    
+        <input type="file" id="tenthCertificate" (change)="handleFileInput($event, 'tenthCertificate')" name="tenthCertificate" required>
+
+        <!-- Aadhaar (PDF Only) -->
+        <label for="aadhaar">Aadhaar (PDF only):</label>
+        <input type="file" id="aadhaar" (change)="handleFileInput($event, 'aadhaar')" name="aadhaar" required>
+        <div *ngIf="documentForm.get('aadhaar')?.invalid && documentForm.get('aadhaar')?.touched" class="error-message">
+            Only PDF files are allowed.
+        </div>
+
+        <!-- PAN (PDF Only) -->
+        <label for="pan">PAN (PDF only):</label>
+        <input type="file" id="pan" (change)="handleFileInput($event, 'pan')" name="pan" required>
+        <div *ngIf="documentForm.get('pan')?.invalid && documentForm.get('pan')?.touched" class="error-message">
+            Only PDF files are allowed.
+        </div>
+
+        <!-- Confirmation Section -->
         <div class="confirmation-section">
-            <p>I hereby confirm that all information and documents submitted are accurate and complete to the best of my knowledge. I understand that any incorrect or misleading information may impact my application process. I also grant permission to W3Softech to use my submitted documents and information solely for official company purposes, in compliance with applicable data protection regulations.</p>
+            <p>
+                I hereby confirm that all information and documents submitted are accurate and complete to the best of my knowledge.
+                I understand that any incorrect or misleading information may impact my application process.
+                I also grant permission to W3Softech to use my submitted documents and information solely for official company purposes, in compliance with applicable data protection regulations.
+            </p>
             <div class="radio-group">
                 <input type="radio" id="agree" formControlName="confirmation" value="yes" required>
                 <label for="agree">Yes, I agree & confirm</label><br>
@@ -55,11 +101,11 @@
                 <label for="disagree">I do not agree</label>
             </div>
         </div>
-    
+
+        <!-- Submit Button (Disabled if 'Yes' is not selected) -->
         <button type="submit" [disabled]="documentForm.get('confirmation')?.value !== 'yes'" class="submit-btn">
             Submit
-          </button>
+        </button>
 
     </form>
-    
 </div>

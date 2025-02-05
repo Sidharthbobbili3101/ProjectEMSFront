@@ -1,0 +1,83 @@
+<app-rms-navbar></app-rms-navbar>
+<div class="container-box">
+  <div class="table-container">
+    <div class="d-flex justify-content-center mb-4" style="margin-top: 70px;">
+      <button class="tester-btn" (click)="showTable('tester')">
+        <i class="fa fa-bug" aria-hidden="true"></i> Tester
+      </button>
+      <button class="developer-btn" (click)="showTable('developer')">
+        <i class="fa fa-laptop-code" aria-hidden="true"></i> Developer
+      </button>
+    </div>
+    <div class="chat-box">
+        <input type="date" />
+        <button>Search</button>
+      </div>
+      
+
+    <h2>Daily Status</h2>
+    <!-- Developer Table -->
+    <table *ngIf="selectedTable === 'developer'" class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Task Assigned</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Anu</td>
+          <td>Java</td>
+          <td>Completed</td>
+          <td>12-12-2024</td>
+        </tr>
+        <tr>
+          <td>Prabhas</td>
+          <td>Angular Crud</td>
+          <td>Inprogress</td>
+          <td>12-12-2024</td>
+        </tr>
+        <tr>
+          <td>Ranbir</td>
+          <td>Postman</td>
+          <td>Completed</td>
+          <td>12-12-2024</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Tester Table -->
+    <table *ngIf="selectedTable === 'tester'" class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Task Assigned</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Manu</td>
+          <td>Java</td>
+          <td>Completed</td>
+          <td>12-12-2024</td>
+        </tr>
+        <tr>
+          <td>Mohan</td>
+          <td>Selenium</td>
+          <td>Inprogress</td>
+          <td>12-12-2024</td>
+        </tr>
+        <tr>
+          <td>Rana</td>
+          <td>Apis</td>
+          <td>Completed</td>
+          <td>12-12-2024</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

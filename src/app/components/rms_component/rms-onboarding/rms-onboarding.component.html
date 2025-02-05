@@ -89,15 +89,41 @@
       </select>
     </div>
 
-    <div class="form-group">
+    <!-- <div class="form-group">
       <label for="recipientEmail">Recipient Email</label>
       <input type="email" id="recipientEmail" [(ngModel)]="emailConfirmation.recipientEmail" name="recipientEmail" required>
-    </div>
+    </div> -->
+    <!-- Email Input Field with Validation -->
     <div class="form-group">
+      <label for="recipientEmail">Recipient Email</label>
+      <input type="email"
+             id="recipientEmail"
+             [(ngModel)]="emailConfirmation.recipientEmail"
+             name="recipientEmail"
+             required
+             pattern="^(?!.*\.\.)[a-zA-Z0-9]+([._%+-]?[a-zA-Z0-9]+)*@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+             #recipientEmail="ngModel">
+      <div *ngIf="recipientEmail.invalid && recipientEmail.touched" class="error-message">
+        Please enter a valid email address.
+      </div>
+    </div>
+    
+
+    <!-- <div class="form-group">
       <label for="employeePackage">Recipient Package</label>
       <input type="text" id="employeePackage" [(ngModel)]="emailConfirmation.interviewPackage" name="employeePackage" required>
+    </div> -->
+    <div class="form-group">
+      <label for="employeePackage">Recipient Package</label>
+      <input type="number" 
+             id="employeePackage" 
+             [(ngModel)]="emailConfirmation.interviewPackage" 
+             name="employeePackage" 
+             required 
+             min="0"
+             (keypress)="validateNumberInput($event)">
     </div>
-
+    
     <button class="save-btn" (click)="confirmEdit()">Save Changes</button>
     <button class="cancel-btn" (click)="closePopup()">Cancel</button>
   </div>

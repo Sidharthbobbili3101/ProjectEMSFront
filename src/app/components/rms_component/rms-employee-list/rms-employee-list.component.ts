@@ -19,6 +19,10 @@ export class RmsEmployeeListComponent implements OnInit {
     this.getAllRMSEmployees();
   }
 
+
+  navigateToEmployeeData(): void {
+      this.router.navigate(['/app-rms-employee-data']);
+  }
   getAllRMSEmployees(): void {
     this.isLoading = true;
     this.employeeService.getAllRMSEmployees().subscribe(

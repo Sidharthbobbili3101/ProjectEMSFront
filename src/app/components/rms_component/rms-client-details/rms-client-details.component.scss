@@ -1,0 +1,489 @@
+.container-box{
+    padding-left: 300px;
+    padding-top: 120px;
+}
+.scrollable-table {
+    margin: 20px 0;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.table th {
+    background-color: #4CAF50; /* Green background */
+    color: white; /* White text */
+    padding: 10px;
+    font-weight: bold;
+}
+
+.table td {
+    padding: 8px;
+    border: 1px solid #ddd; /* Add border to cells */
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #f9f9f9; /* Light gray background for alternate rows */
+}
+
+.table tbody tr:hover {
+    background-color: #f1f1f1; /* Highlight row on hover */
+}
+
+.table-bordered {
+    border: 1px solid #ddd; /* Outer border for the table */
+}
+:root {
+    margin-top: 20% !important;
+    margin-left: 20% !important;
+}
+
+.button-container {
+    padding-top: 120px;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: rgb(6, 0, 0);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.tester-btn {
+    background-color: #ecefec;
+    margin-right: 10px;
+}
+
+.tester-btn:hover {
+    background-color: #0ee479;
+}
+
+.developer-btn {
+    background-color: #ecefec;
+}
+
+.developer-btn:hover {
+    background-color: #4caf50;
+}
+
+.table-container {
+    margin: 0 auto;
+    padding: 40px;
+    max-width: 1200px;
+    border-radius: 8px;
+    padding-left: 12%;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+    font-size: 16px;
+    border: 1px solid black;
+}
+
+th {
+    background-color: #4caf50;
+    color: white;
+}
+
+tr {
+    border-bottom: 1px solid #4caf50;
+}
+
+td:nth-child(2) ul li, 
+td:nth-child(3) ul li {
+    border-bottom: 1px solid #4caf50;
+    padding-bottom: 5px;
+}
+
+td ul li {
+    padding: 5px 0;
+}
+
+td ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+td:nth-child(2) {
+    border-right: 1px solid #4caf50;
+}
+
+td:nth-child(3) {
+    border-left: 1px solid #4caf50;
+}
+
+tr:hover {
+    background-color: #d4fdd9;
+}
+
+tr.selected {
+    background-color: #d4fdd9;
+    color: #2e7d32;
+}
+
+tr.rejected {
+    background-color: #ffd6d6;
+    color: #c62828;
+}
+
+tr.pending {
+    background-color: #fff;
+    color: #000;
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid #4caf50;
+    padding: 8px;
+}
+
+.data-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.data-table td:first-child,
+.data-table th:first-child {
+    border-left: none;
+}
+
+.data-table td:last-child,
+.data-table th:last-child {
+    border-right: none;
+}
+
+.selected {
+    color: green;
+    font-weight: bold;
+}
+
+.rejected {
+    color: red;
+    font-weight: bold;
+}
+
+.deployed {
+    color: blue;
+    font-weight: bold;
+}
+
+.btn {
+    font-size: 16px;
+    margin-right: 20px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 10px;
+    border: 1px solid black;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.active {
+    background-color: #4caf50;
+    color: white;
+    border-color: whitesmoke;
+}
+
+.testers-btn {
+    background-color: whitesmoke;
+    color: black;
+}
+
+.developers-btn {
+    background-color: whitesmoke;
+    color: black;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 35px;
+    text-align: center;
+    font-weight: bold;
+    margin-left: -12%;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    width: 21%;
+    height: 3px;
+    background-color: #4CAF50;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.btn{
+    background-color: rgb(31, 167, 31);
+    color: white;
+}
+.btn :hover{
+    background-color: green;
+}
+:root {
+    margin-top: 20% !important;
+    margin-left: 20% !important;
+}
+
+.button-container {
+    padding-top: 120px;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: rgb(6, 0, 0);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.tester-btn {
+    background-color: #ecefec;
+    margin-right: 10px;
+}
+
+.tester-btn:hover {
+    background-color: #0ee479;
+}
+
+.developer-btn {
+    background-color: #ecefec;
+}
+
+.developer-btn:hover {
+    background-color: #4caf50;
+}
+
+.table-container {
+    margin: 0 auto;
+    padding: 40px;
+    max-width: 1200px;
+    border-radius: 8px;
+    padding-left: 12%;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+    font-size: 16px;
+    border: 1px solid black;
+}
+
+th {
+    background-color: #4caf50;
+    color: white;
+}
+
+tr {
+    border-bottom: 1px solid #4caf50;
+}
+
+td:nth-child(2) ul li,
+td:nth-child(3) ul li,
+td:nth-child(4) ul li {
+    border-bottom: 1px solid #4caf50 !important;
+    padding-bottom: 5px !important;
+}
+
+td ul li {
+    padding: 5px 0;
+}
+
+td ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+td:nth-child(2) {
+    border-right: 1px solid  #4caf50;
+}
+
+td:nth-child(3) {
+    border-left: 1px solid #4caf50;
+}
+
+tr:hover {
+    background-color: #d4fdd9;
+}
+
+tr.selected {
+    background-color: #d4fdd9;
+    color: #2e7d32;
+}
+
+tr.rejected {
+    background-color: #ffd6d6;
+    color: #c62828;
+}
+
+tr.pending {
+    background-color: #fff;
+    color: #000;
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid  #4caf50;
+    padding: 8px;
+}
+
+.data-table th {
+    background-color: #4caf50;
+    color: white;
+    text-align: center;
+}
+
+.data-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.data-table td:first-child,
+.data-table th:first-child {
+    border-left: none;
+}
+
+.data-table td:last-child,
+.data-table th:last-child {
+    border-right: none;
+}
+
+.selected {
+    color: green;
+    font-weight: bold;
+}
+
+.rejected {
+    color: red;
+    font-weight: bold;
+}
+
+.deployed {
+    color: blue;
+    font-weight: bold;
+}
+
+.btn {
+    font-size: 16px;
+    margin-right: 20px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 10px;
+    border: 1px solid black;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.active {
+    background-color: #4caf50;
+    color: white;
+    border-color: whitesmoke;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.testers-btn {
+    background-color: whitesmoke;
+    color: black;
+}
+
+.developers-btn {
+    background-color: whitesmoke;
+    color: black;
+}
+
+.active {
+    background-color: #4caf50;
+    color: white;
+    border-color: whitesmoke;
+}
+
+.testers-btn i,
+.developers-btn i {
+    margin-right: 8px;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 35px;
+    text-align: center;
+    font-weight: bold;
+    margin-left: -12%;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    top: 10px;
+    left: 50px;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    width: 21%;
+    height: 3px;
+    background-color: #4CAF50;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}

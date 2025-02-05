@@ -1,0 +1,71 @@
+<app-rms-navbar></app-rms-navbar>
+<div class="container-box">
+  <div class="scrollable-table">
+    <h3>Screening and Performance Data</h3>
+    <table class="table table-bordered table-striped table-sm">
+      <thead>
+        <tr>
+          <th class="text-center" scope="col">Team ID</th>
+          <th class="text-center" scope="col">Screening Date</th>
+          <th class="text-center" scope="col">Team Lead Name</th>
+          <th class="text-center" scope="col">Status</th>
+          <th class="text-center" scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>TM-101</td>
+          <td>10-12-2024</td>
+          <td>Prabhas</td>
+          <td>Pending</td>
+          <td><button class="view-btn" (click)="viewPerformance('TM-101')">View</button></td>
+        </tr>
+        <tr>
+          <td>TM-104</td>
+          <td>10-12-2024</td>
+          <td>Tarak</td>
+          <td>Completed</td>
+          <td><button class="view-btn" (click)="viewPerformance('TM-104')">View</button></td>
+        </tr>
+        <tr>
+          <td>TM-108</td>
+          <td>10-12-2024</td>
+          <td>Naani</td>
+          <td>Pending</td>
+          <td><button  class="view-btn" (click)="viewPerformance('TM-108')">View</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Popup Modal -->
+<div class="popup" *ngIf="isPopupVisible">
+  <div class="popup-content">
+    <button class="close-popup-btn" (click)="closePopup()">×</button>
+    <h2>Team Performance Details</h2>
+    <p><strong>Team ID:</strong> {{ selectedTeam?.teamId }}</p>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Employee ID</th>
+          <th>Communication</th>
+          <th>Manual</th>
+          <th>Java</th>
+          <th>selenium</th>
+          <th>OverAll</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of selectedTeam?.employees">
+          <td>{{ emp.id }}</td>
+          <td>{{ emp.communication }}</td>
+          <td>{{ emp.manual }}</td>
+          <td>{{ emp.java }}</td>
+          <td>{{ emp.Selenium }}</td>
+          <td>{{ emp.overall }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

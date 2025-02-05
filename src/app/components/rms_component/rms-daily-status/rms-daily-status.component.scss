@@ -1,0 +1,147 @@
+.container-box{
+    padding-left: 300px;
+    padding-top: 120px;
+}
+.tester-btn, .developer-btn {
+    padding: 10px 20px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #f0f0f0;
+    transition: background-color 0.3s;
+  }
+  
+  .tester-btn.active, .developer-btn.active {
+    background-color: #4CAF50;
+    color: white;
+  }
+  
+  .tester-btn:hover, .developer-btn:hover {
+    background-color: #d4fdd9;
+  }
+  /* General container styles */
+.container-box {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  /* Table container styles */
+  .table-container {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    margin-left: 250px;
+    margin-top: 150px;
+  }
+  
+  /* Heading styles */
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #333;
+  }
+  
+  /* Button styles */
+  .tester-btn, .developer-btn {
+    padding: 10px 20px;
+    margin: 0 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #e0e0e0;
+    color: #333;
+    transition: background-color 0.3s, transform 0.2s;
+  }
+  
+  .tester-btn:hover, .developer-btn:hover {
+    background-color: #4caf50;
+    color: white;
+    transform: scale(1.05);
+  }
+  
+  .tester-btn.active, .developer-btn.active {
+    background-color: #4caf50;
+    color: white;
+  }
+  
+  /* Table styles */
+  .data-table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background-color: #fff;
+  }
+  
+  .data-table th, .data-table td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #ddd;
+    font-size: 14px;
+  }
+  
+  .data-table th {
+    background-color: #4caf50;
+    color: white;
+    font-weight: bold;
+  }
+  
+  .data-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+  
+  /* Responsive design for smaller screens */
+  @media (max-width: 768px) {
+    .container-box {
+      padding: 10px;
+    }
+  
+    h2 {
+      font-size: 20px;
+    }
+  
+    .tester-btn, .developer-btn {
+      width: 100%;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+  
+    .data-table th, .data-table td {
+      font-size: 12px;
+      padding: 8px;
+    }
+  }
+  .chat-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+  }
+  
+  .chat-box input[type="date"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  
+  .chat-box button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background-color: #4caf50;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+  }
+  
+  .chat-box button:hover {
+    background-color: #45a049;
+  }
+  

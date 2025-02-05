@@ -174,15 +174,12 @@ import { UserReqComponent } from './components/user-dashboard/user-req/user-req.
 import { BdmClienthistoryComponent } from './components/bdm_component/bdm-clienthistory/bdm-clienthistory.component';
 import { RmsEmployeeListComponent } from './components/rms_component/rms-employee-list/rms-employee-list.component';
 import { BdmDeploymentstatusComponent } from './components/bdm_component/bdm-deploymentstatus/bdm-deploymentstatus.component';
-import { GetTLLeaveComponent } from './components/user-dashboard/get-tl-leave/get-tl-leave.component';
-import { TeamleadDataComponent } from './components/instructor-dashboard/teamlead-data/teamlead-data.component';
-import { AdminInterviewComponent } from './components/admin-dashboard/admin-interview/admin-interview.component';
-import { AdminReportcardComponent } from './components/admin-dashboard/admin-reportcard/admin-reportcard.component';
-import { AdminClientComponent } from './components/admin-dashboard/admin-client/admin-client.component';
-import { TeamleadScrenningComponent } from './components/instructor-dashboard/teamlead-screnning/teamlead-screnning.component';
-import { EmpMyInterviewComponent } from './components/user-dashboard/emp-my-interview/emp-my-interview.component';
-import { EmployeeClientComponent } from './components/user-dashboard/employee-client/employee-client.component';
-import { TeamleadClientComponent } from './components/instructor-dashboard/teamlead-client/teamlead-client.component';
+import { RmsEmployeeDataComponent } from './components/rms_component/rms-employee-data/rms-employee-data.component';
+import { RmsScreeningsComponent } from './components/rms_component/rms-screenings/rms-screenings.component';
+import { RmsBDMTappingsComponent } from './components/rms_component/rms-bdm-tappings/rms-bdm-tappings.component';
+import { RmsTrainingDetailsComponent } from './components/rms_component/rms-training-details/rms-training-details.component';
+import { RmsDailyStatusComponent } from './components/rms_component/rms-daily-status/rms-daily-status.component';
+import { RmsClientDetailsComponent } from './components/rms_component/rms-client-details/rms-client-details.component';
 
 
 
@@ -339,16 +336,12 @@ import { TeamleadClientComponent } from './components/instructor-dashboard/teaml
           InstrctRelieveComponent,
           UserRelieveComponent,
           RmsEmployeeListComponent,
-          GetTLLeaveComponent,
-          TeamleadDataComponent,
-          AdminInterviewComponent,
-          AdminReportcardComponent,
-          AdminClientComponent,
-          TeamleadScrenningComponent,
-          EmpMyInterviewComponent,
-          EmployeeClientComponent,
-          TeamleadClientComponent,
-     
+          RmsEmployeeDataComponent,
+          RmsScreeningsComponent,
+          RmsBDMTappingsComponent,
+          RmsTrainingDetailsComponent,
+          RmsDailyStatusComponent,
+          RmsClientDetailsComponent,
   ],
   imports: [
     MatDialogModule,
