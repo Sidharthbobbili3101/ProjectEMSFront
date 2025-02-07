@@ -56,12 +56,19 @@
 </div>
 
 <!-- Interview Date & Time -->
-<div class="form-group">
+<!-- <div class="form-group">
     <label for="interviewDateTime" class="form-label">Interview Date & Time</label>
     <input id="interviewDateTime" type="datetime-local" formControlName="interviewDateTime" class="form-control" placeholder="enter valid date and time"/>
     <div *ngIf="scheduleInterviewForm.get('interviewDateTime')?.touched && scheduleInterviewForm.get('interviewDateTime')?.hasError('invalidDate')" class="error">
         Please select a valid date and time in the future.
     </div>
+</div> -->
+<div class="form-group">
+    <label for="interviewDateTime" class="form-label">Interview Date & Time</label>
+    <input id="interviewDateTime" type="datetime-local" formControlName="interviewDateTime" class="form-control" placeholder="Enter valid date and time"/>
+    <span id="interviewDateTimeError" *ngIf="scheduleInterviewForm.get('interviewDateTime')?.touched && scheduleInterviewForm.get('interviewDateTime')?.hasError('invalidDate')" class="error">
+        Please select a valid date and time in the future.
+    </span>
 </div>
                
 
