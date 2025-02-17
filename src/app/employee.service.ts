@@ -27,6 +27,7 @@ import { RelievingCandidate } from './Models/RelievingCandidate';
   providedIn: 'root',
 })
 export class EmployeeService {
+  getRelievedList: any;
   constructor(private http: HttpClient, private auth: AuthService) {}
 
   // private baseurl = 'http://localhost:8082';
