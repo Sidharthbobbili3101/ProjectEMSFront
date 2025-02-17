@@ -46,15 +46,15 @@ export class IncrementEmpComponent implements OnInit {
   }
 
   fetchRelievingList(): void {
-    this.leaveService.getRelievingList().subscribe(
-      (data: RelievingCandidate[]) => {
-        console.log(data);
-        this.relieve = data;
-      },
-      (error: any) => {
-        console.error('Error fetching Leaves:', error);
-      }
-    );
+    // this.leaveService.getRelievingList().subscribe(
+    //   (data: RelievingCandidate[]) => {
+    //     console.log(data);
+    //     this.relieve = data;
+    //   },
+    //   (error: any) => {
+    //     console.error('Error fetching Leaves:', error);
+    //   }
+    // );
   }
 
   openRelievingForm(detail?: any): void {
