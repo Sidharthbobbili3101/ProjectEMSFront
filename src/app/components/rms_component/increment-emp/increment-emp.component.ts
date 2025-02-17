@@ -75,20 +75,20 @@ export class IncrementEmpComponent implements OnInit {
       this.isLoading = true;
 
       const formData = this.leaveForm.value;
-      this.leaveService.relieveEmployee(formData).subscribe(
-        (response: any) => {
-          console.log('Relieving form submitted successfully:', response);
-          this.showPopup = false; // Close the form popup
-          this.showSuccessPopup = true; // Show success popup
-          this.isLoading = false; // Hide loading indicator
-          this.fetchRelievingList(); // Refresh the list of relieving employees
-        },
-        (error: any) => {
-          console.error('Error submitting relieving form:', error);
-          alert('Failed to submit relieving form. Please try again.');
-          this.isLoading = false; // Hide loading indicator
-        }
-      );
+      // this.leaveService.relieveEmployee(formData).subscribe(
+      //   (response: any) => {
+      //     console.log('Relieving form submitted successfully:', response);
+      //     this.showPopup = false; // Close the form popup
+      //     this.showSuccessPopup = true; // Show success popup
+      //     this.isLoading = false; // Hide loading indicator
+      //     this.fetchRelievingList(); // Refresh the list of relieving employees
+      //   },
+      //   (error: any) => {
+      //     console.error('Error submitting relieving form:', error);
+      //     alert('Failed to submit relieving form. Please try again.');
+      //     this.isLoading = false; // Hide loading indicator
+      //   }
+      // );
     } else {
       console.log("Invalid form", this.leaveForm);
     }
