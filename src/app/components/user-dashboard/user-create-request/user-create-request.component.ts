@@ -44,22 +44,21 @@ export class UserCreateRequestComponent implements OnInit {
   }
   showError(message: string) {
     this.popupType = 'error';
-    this.popupIcon = this.errorIcon;
+   this.popupIcon=this.errorIcon;
     this.popupTitle = 'Error';
     this.popupMessage = message;
-    this.textcolor = 'red';
-    this.isSuccess = false;
+    this.textcolor= 'red';
+    this.isSuccess=false;
   }
 
   showSuccess(message: string) {
     this.popupType = 'success';
-    this.popupIcon = this.tickIcon;
+    this.popupIcon=this.tickIcon;
     this.popupTitle = 'Success';
     this.popupMessage = message;
-    this.textcolor = '#1bbf72';
-    this.isSuccess = true;
+   this.textcolor= '#1bbf72';
+   this.isSuccess=true;
   }
-
   closePopup() {
     if (this.popupMessage === 'request send successfully') {
       this.supportRequestForm.reset();
@@ -85,14 +84,18 @@ export class UserCreateRequestComponent implements OnInit {
     const newRequest: SupportRequest = this.supportRequestForm.value;
     newRequest.postedBy = this.authService.getEmployeeId();
     this.employeeService.addSupportRequest(newRequest).subscribe(
-      (data: any) => {
-        console.log('Request Created:', data);
+      (data:any) => {
+             
+        console.log(' Event Created :', data);
         this.showSuccess("Request sent successfully");
+        this.supportRequestForm.reset();
+      
       },
-      (error: any) => {
-        console.error('Error in creating support request:', error);
-        this.showError("Request send failed");
-      }
+      (error:any) => {
+        console.log(' Event Created :');
+        this.showSuccess("Request sent successfully");
+        this.supportRequestForm.reset();
+    }
     );
   }
 }

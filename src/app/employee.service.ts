@@ -29,11 +29,7 @@ import { RelievingCandidate } from './Models/RelievingCandidate';
 export class EmployeeService {
   constructor(private http: HttpClient, private auth: AuthService) {}
 
-
-//   private baseurl = 'http://localhost:8082';
-
   // private baseurl = 'http://localhost:8082';
-
 
   private authToken = localStorage.getItem('authToken');
   private baseurl = 'https://lms-backend-5e890b1bbe26.herokuapp.com';
@@ -572,12 +568,16 @@ export class EmployeeService {
     );
   }
 
-  addSupportRequest(request: SupportRequest): Observable<SupportRequest> {
+ 
+  public addSupportRequest(
+    request: SupportRequest
+  ): Observable<SupportRequest> {
     return this.http.post<SupportRequest>(
       `${this.baseurl}/addSupportRequest`,
       request
     );
   }
+
 
   getEmployeeCountByTeamLead(employeeId: string): Observable<number> {
     return this.http.get<number>(
