@@ -100,18 +100,18 @@ export class IncrementEmpComponent implements OnInit {
 
   // Update status for relieving candidate
   updateRelievingStatus(status: string, relieveId: number): void {
-    this.leaveService.updateRelievingStatus(relieveId, status).subscribe(
-      (data: any) => {
-        console.log(`Status updated to: ${status}`, relieveId);
-        this.fetchRelievingList(); // Refresh the list after update
-        alert('Status updated successfully!');
-        this.showStatusPopup = false;
-      },
-      (error: any) => {
-        console.error('Error updating status:', error);
-        alert('Failed to update status. Please try again.');
-      }
-    );
+    // this.leaveService.updateRelievingStatus(relieveId, status).subscribe(
+    //   (data: any) => {
+    //     console.log(`Status updated to: ${status}`, relieveId);
+    //     this.fetchRelievingList(); // Refresh the list after update
+    //     alert('Status updated successfully!');
+    //     this.showStatusPopup = false;
+    //   },
+    //   (error: any) => {
+    //     console.error('Error updating status:', error);
+    //     alert('Failed to update status. Please try again.');
+    //   }
+    // );
   }
 
   openStatusPopup(relieveId: number): void {
