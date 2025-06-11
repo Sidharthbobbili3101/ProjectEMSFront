@@ -114,53 +114,44 @@
 
 
 
+<!-- <app-admin-navbar></app-admin-navbar> -->
 
-
-
-
-
-<app-admin-navbar></app-admin-navbar>
-
-<div class="db-main-content-area">
-  <div class="container-fluid shadow-box">
-    <div class="button-container" style="justify-content: flex-start;">
-      <button class="button" routerLink="/admin-support-request">All Requests</button>
-    </div>
+<div class="popup-container">
+  <div class="popup-box">
+    <!-- <div class="button-container">
+      <button class="button" (click)="close.emit()">Close</button>
+    </div> -->
 
     <div class="db-my-profile-content" *ngIf="supportRequest">
       <h1 class="title">Request Details</h1>
       <ul>
-        <li><span>Ticket Id</span> : {{ supportRequest.ticketId }}</li>
-        <li><span>Subject</span> : {{ supportRequest.subject }}</li>
-        <li><span>Description</span> : {{ supportRequest.description }}</li>
-        <li><span>DateTime</span> : {{ supportRequest.dateTime }}</li>
-        <li><span>Posted By</span> : {{ supportRequest.postedBy }}</li>
-        <li><span>Status</span> : {{ supportRequest.status ? 'Not Solved' : 'Solved' }}</li>
+        <li><span>Ticket Id</span>: {{ supportRequest.ticketId }}</li>
+        <li><span>Subject</span>: {{ supportRequest.subject }}</li>
+        <li><span>Description</span>: {{ supportRequest.description }}</li>
+        <li><span>DateTime</span>: {{ supportRequest.dateTime }}</li>
+        <li><span>Posted By</span>: {{ supportRequest.postedBy }}</li>
+        <li><span>Status</span>: {{ supportRequest.status ? 'Not Solved' : 'Solved' }}</li>
       </ul>
     </div>
 
     <form [formGroup]="myForm" class="reply-message-form">
-      <div class="form-group">
-        <label for="message" class="form-label-inline">Reply Message:</label>
-        <input formControlName="message" id="message" placeholder="Enter text here" class="form-control" />
-      </div>
-      <div *ngIf="myForm.controls['message'].invalid && (myForm.controls['message'].dirty || myForm.controls['message'].touched)">
-        <small class="text-danger" *ngIf="myForm.controls['message'].errors?.required">
-          Message is required.
-        </small>
+      <label for="message">Reply Message:</label>
+      <input id="message" formControlName="message" placeholder="Enter your message" class="form-control" />
+      <div *ngIf="myForm.controls.message.invalid && (myForm.controls.message.dirty || myForm.controls.message.touched)">
+        <small class="text-danger" *ngIf="myForm.controls.message.errors?.required">Message is required.</small>
       </div>
     </form>
 
-    <div class="text-center">
-      <button class="button" (click)="sendMsg()">Send</button>
+    <div class="text-center" style="margin-top: 20px;">
+        <button class="button" (click)="sendMsg()">Send</button>
     </div>
 
-    <!-- Popup Message -->
+
     <div class="popup" *ngIf="popupMessage" [ngClass]="popupType">
       <div class="popup-content">
         <div [class]="isSuccess ? 'icon' : 'icon1'" [innerHtml]="popupIcon"></div>
         <h2 [style.color]="textColor">{{ popupTitle }}</h2>
-        <p [style.color]="textColor" [style.fontSize.px]="20">{{ popupMessage }}</p>
+        <p [style.color]="textColor" style="font-size: 20px">{{ popupMessage }}</p>
         <button [style.background-color]="textColor" type="button" (click)="closePopup()">OK</button>
       </div>
     </div>

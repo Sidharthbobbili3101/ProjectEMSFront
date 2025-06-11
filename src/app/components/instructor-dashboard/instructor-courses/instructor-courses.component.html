@@ -1,52 +1,46 @@
-<!-- instructor-courses.component.html -->
-
 <app-instructor-navbar></app-instructor-navbar>
 
 <div class="db-main-content-area">
-  <div class="container-fluid">
+  <div class="container-fluid shadow-box">
+    <div style="text-align: center;">
+      <h1 class="title" style="font-size: x-large;">Courses</h1>
+    </div>
 
-    <!-- My Courses -->
-    <div class="my-courses-tabs">
-      <ul class="nav nav-tabs d-block border-0">
-        <li class="nav-item">
-
-          <div class="row1">
-            <!-- <h5 class="centered"></h5> -->
-          </div>
-
-        </li>
-      </ul>
-      <div class="tab-content">
-        <div class="tab-pane fade show active">
-          <div class="row">
-            <div class="col-xl-3 col-sm-6" *ngFor="let course of courses">
-              <div class="single-course-item">
-                <a routerLink="/courses-details">
-                  <img src="\assets\images\java image.jpg" alt="Course Image">
-                  <!-- <span class="levels">All Levels</span> -->
+    <div class="container">
+      <div class="row">
+        <div
+          class="col-xl-3 col-lg-3 col-md-6 col-sm-6 mb-4"
+          *ngFor="let course of courses"
+        >
+          <div class="single-course-item">
+            <div class="courses-img" (click)="goToCourseDetail(course.courseName)" style="cursor: pointer;">
+              <img src="/assets/images/java image.jpg" alt="Course Image" />
+            </div>
+            <div class="courses-content">
+              <h3>
+                <a (click)="goToCourseDetail(course.courseName)" style="cursor: pointer;">
+                  {{ course.courseName }}
                 </a>
-                <div class="courses-content">
-                  <h3>
-                    <a routerLink="/courses-details">{{ course.courseName }}</a>
-                  </h3>
-                  <!-- <ul class="action d-flex justify-content-between align-items-center">
-                    <li>
-                      <button class="default-btn">Edit</button>
-                    </li>
-                    <li>
-                      <button class="default-btn delete">Delete</button>
-                    </li>
-                  </ul> -->
-                </div>
-              </div>
+              </h3>
+              <ul class="status d-flex justify-content-between align-items-center">
+                <li>
+                  <i class="ri-time-line"></i>
+                  <span class="course-duration">{{ course.courseDuration }}</span>
+                  <label>days</label>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
-        <div *ngIf="error" class="alert alert-danger">
-          {{ error }}
+
+        <div *ngIf="courses?.length === 0" class="text-center w-100">
+          <p class="alert alert-warning">No Courses Available.....!</p>
         </div>
       </div>
-    </div>
 
+      <div *ngIf="error" class="alert alert-danger mt-3">
+        {{ error }}
+      </div>
+    </div>
   </div>
 </div>

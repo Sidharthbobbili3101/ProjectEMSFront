@@ -1,62 +1,33 @@
 <app-instructor-navbar></app-instructor-navbar>
+
 <div class="table-container">
   <div class="d-flex justify-content-center mb-4" style="margin-top: 70px;">
-    <button class="tester-btn"><i class="fa fa-bug" aria-hidden="true"></i>  Tester</button>
-    <button class="developer-btn"><i class="fa fa-laptop-code" aria-hidden="true"></i> Developer</button>
+    <button class="tester-btn"><i class="fa fa-bug"></i> Tester</button>
+    <button class="developer-btn"><i class="fa fa-laptop-code"></i> Developer</button>
   </div>
 
-  <h2>Clients History</h2>
-  <!-- Table -->
-  <table class="data-table">
-    <thead>
+  <h2 class="text-center">Clients History</h2>
+
+  <table class="table table-bordered table-striped mt-3">
+    <thead class="table-dark">
       <tr>
-        <th>Employee Id</th>
         <th>Client Name</th>
-        <th>Employees</th>
         <th>Interview Status</th>
+        <th>Employees</th>
+        <th>Date</th>
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td>infosys</td>
+      <tr *ngFor="let client of clients">
+        <td>{{ client.companyName }}</td>
+        <td>{{ client.interviewStatus }}</td>
         <td>
-          <ul>
-            <li>W3S1001</li>
-            <li>John</li>
-            <li>doe</li>
+          <ul *ngIf="client.employeeNames?.length">
+            <li *ngFor="let emp of client.employeeNames">{{ emp }}</li>
           </ul>
+          <span *ngIf="!client.employeeNames?.length">No Employees</span>
         </td>
-        <td>
-          <ul>
-            <li>
-             Selected
-            </li>
-            <li>Rejected</li>
-          </ul>
-        </td>
-        <td>12-12-2024</td>
-      </tr>
-
-      <tr>
-        <td>infosys</td>
-        <td>
-          <ul>
-            <li>W3S1002</li>
-            <li>Kumar</li>
-            <li>anjali</li>
-            <li>anu</li>
-          </ul>
-        </td>
-        <td>
-          <ul>
-            <li>
-             Selected
-            </li>
-            <li>Rejected</li>
-            <li>pending</li>
-          </ul>
-        </td>
-        <td>12-12-2024</td>
+        <td>{{ client.date | date: 'dd-MM-yyyy HH:mm' }}</td>
       </tr>
     </tbody>
   </table>

@@ -1,18 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { ActivatedRoute, Router } from '@angular/router';
-import { catchError, Observable, of, tap } from 'rxjs';
-import { Employee } from 'src/app/Models/Employee';
 import { AuthService } from 'src/app/auth/auth.service';
 import { EmployeeService } from 'src/app/employee.service';
+import { Employee } from 'src/app/Models/Employee';
 
 @Component({
-  selector: 'app-admin-settings',
-  templateUrl: './admin-settings.component.html',
-  styleUrls: ['./admin-settings.component.scss']
+  selector: 'app-admin-reset-password',
+  templateUrl: './admin-reset-password.component.html',
+  styleUrls: ['./admin-reset-password.component.scss']
 })
-export class AdminSettingsComponent implements OnInit {
+export class AdminResetPasswordComponent implements OnInit {
   employeeForm: FormGroup;
   phoneNumberStatus: boolean = false;  
   resetPasswordForm: FormGroup;
@@ -66,7 +64,7 @@ export class AdminSettingsComponent implements OnInit {
 
     this.resetPasswordForm = this.fb.group(
       {
-        currentPassword: ['', [Validators.required, Validators.minLength(8)]],
+        currentPassword: [''],
         newPassword: ['',
           [Validators.required,
           Validators.minLength(8),
@@ -335,5 +333,6 @@ export class AdminSettingsComponent implements OnInit {
       });
   }
 }
+
 
 

@@ -56,7 +56,8 @@ import { AdminNavbarComponent } from './components/admin-dashboard/admin-navbar/
 import { AdminProfileComponent } from './components/admin-dashboard/admin-profile/admin-profile.component';
 import { AdminCoursesComponent } from './components/admin-dashboard/admin-courses/admin-courses.component';
 import { AdminPurchaseHistoryComponent } from './components/admin-dashboard/admin-purchase-history/admin-purchase-history.component';
-import { AdminSettingsComponent } from './components/admin-dashboard/admin-settings/admin-settings.component';
+
+// import { AdminSettingsComponent } from './components/admin-dashboard/admin-settings/admin-settings.component';
 import { UserDashboardComponent } from './components/user-dashboard/user-dashboard/user-dashboard.component';
 import { UserNavbarComponent } from './components/user-dashboard/user-navbar/user-navbar.component';
 import { UserCoursesComponent } from './components/user-dashboard/user-courses/user-courses.component';
@@ -189,6 +190,9 @@ import { RmsBDMTappingsComponent } from './components/rms_component/rms-bdm-tapp
 import { RmsTrainingDetailsComponent } from './components/rms_component/rms-training-details/rms-training-details.component';
 import { RmsDailyStatusComponent } from './components/rms_component/rms-daily-status/rms-daily-status.component';
 import { RmsClientDetailsComponent } from './components/rms_component/rms-client-details/rms-client-details.component';
+import { InstructorSubCoursesComponent } from './components/instructor-dashboard/instructor-sub-courses/instructor-sub-courses.component';
+import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
+import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
 
 
 
@@ -247,7 +251,8 @@ import { RmsClientDetailsComponent } from './components/rms_component/rms-client
     AdminProfileComponent,
     AdminCoursesComponent,
     AdminPurchaseHistoryComponent,
-    AdminSettingsComponent,
+    AdminUpdateprofileComponent,
+    AdminResetPasswordComponent,
     UserDashboardComponent,
     UserNavbarComponent,
     UserCoursesComponent,
@@ -360,6 +365,9 @@ import { RmsClientDetailsComponent } from './components/rms_component/rms-client
           RmsTrainingDetailsComponent,
           RmsDailyStatusComponent,
           RmsClientDetailsComponent,
+          InstructorSubCoursesComponent,
+          AdminResetPasswordComponent,
+          AdminUpdateprofileComponent,
   ],
   imports: [
     MatDialogModule,

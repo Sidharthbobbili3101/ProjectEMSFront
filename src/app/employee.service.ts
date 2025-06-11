@@ -4,7 +4,7 @@ import { Employee } from 'src/app/Models/Employee';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { AuthService } from './auth/auth.service';
 import { Course } from './Models/Course';
-import { Team } from './Models/Team';
+import { Team, TeamScreeningDto } from './Models/Team';
 import { SubCourse } from './Models/SubCourse';
 import { Task } from './Models/Task';
 import { Session } from './Models/Session';
@@ -21,6 +21,7 @@ import { Deployment } from './Models/deployment';
 import { EmailConfirmationDto } from './Models/email-confirmation-dto';
 import { EmployeeInterview } from './Models/EmplopyeeInterview';
 import { RelievingCandidate } from './Models/RelievingCandidate';
+import { ClientHistory } from './Models/ClientHistory';
 
 
 @Injectable({
@@ -30,10 +31,10 @@ export class EmployeeService {
   getRelievedList: any;
   constructor(private http: HttpClient, private auth: AuthService) {}
 
-  // private baseurl = 'http://localhost:8082';
+  private baseurl = 'http://localhost:8082';
 
   private authToken = localStorage.getItem('authToken');
-  private baseurl = 'https://lms-backend-5e890b1bbe26.herokuapp.com';
+  // private baseurl = 'https://lms-backend-5e890b1bbe26.herokuapp.com';
 
   private getHeaders(): HttpHeaders {
     const token = this.auth.getToken(); // Fetch the token from AuthService
@@ -76,6 +77,11 @@ export class EmployeeService {
     return this.http.get<Course[]>(`${this.baseurl}/getCourselist`);
   }
 
+   getAllCourseLists() {
+    return this.http.get<Course[]>(`${this.baseurl}/getallCourselist`);
+  }
+
+
   // Update details of employee
   public updateEmployeeDetails(
     employeeId: string,
@@ -98,7 +104,7 @@ export class EmployeeService {
     });
   }
 
-  getEmployeesNotAdmin(): Observable<any[]> {
+  getEmployeesNotAdmin(): Observable<Employee[]> {
     return this.http.get<Employee[]>(`${this.baseurl}/employees/notAdmin`);
   }
   getAllRMSEmployees(): Observable<Employee[]> {
@@ -236,8 +242,19 @@ export class EmployeeService {
     );
   }
 
+ updateTeams(teamName: string, updatedTeam: Team): Observable<Team> {
+    return this.http.put<Team>(
+      `${this.baseurl}/updateTeams/${teamName}`,
+      updatedTeam
+    );
+  }
+
   deleteTeam(teamName: string): Observable<void> {
     return this.http.delete<void>(`${this.baseurl}/deleteTeam/${teamName}`);
+  }
+
+  deleteTeams(teamName: string): Observable<void> {
+    return this.http.delete<void>(`${this.baseurl}/deleteTeams/${teamName}`);
   }
 
   public getCourseByName(courseName: string): Observable<Course> {
@@ -272,6 +289,12 @@ export class EmployeeService {
   getCourseByCourseName(courseName: string): Observable<Course> {
     return this.http.get<Course>(
       `${this.baseurl}/getCourseByCourseName/${courseName}`
+    );
+  }
+
+   getSubCourseByCourseName(courseName: string): Observable<Course> {
+    return this.http.get<Course>(
+      `${this.baseurl}/getSubCourseByCourseName/${courseName}`
     );
   }
 
@@ -339,6 +362,14 @@ export class EmployeeService {
 
   public getTotalTeams(): Observable<Number> {
     return this.http.get<Number>(`${this.baseurl}/getTotalTeams`);
+  }
+
+ public getAllTeamScreeningDetails(): Observable<TeamScreeningDto[]> {
+    return this.http.get<TeamScreeningDto[]>(`${this.baseurl}/teamscreening-details`);
+  }
+
+  public getTeamScreeningDetails(employeeId: string): Observable<TeamScreeningDto[]> {
+    return this.http.get<TeamScreeningDto[]>(`${this.baseurl}/teamscreeningdetails/${employeeId}`);
   }
 
   getEmployeesNotAdminAfterStatus(): Observable<any[]> {
@@ -520,6 +551,7 @@ export class EmployeeService {
   //   );
   // }
   // Send email notification after reply
+
   sendRequestReply(
     ticketId: number,
     employeeId: string,
@@ -541,12 +573,13 @@ export class EmployeeService {
   public getAllEvents(): Observable<AdminEvent[]> {
     return this.http.get<AdminEvent[]>(`${this.baseurl}/getAllEvents`);
   }
-  public updateEvent(eventId: number, event: AdminEvent) {
-    return this.http.put<AdminEvent>(
-      `${this.baseurl}/updateEvent/${eventId}`,
-      event
-    );
-  }
+
+updateEvent(eventId: number, event: any): Observable<any> {
+  return this.http.put<any>(
+    `${this.baseurl}/updateEvent/${eventId}`,
+    event
+  );
+}
 
   // get complete or incomplete status
   getTaskStatusCountByEmployeeId(
@@ -745,7 +778,7 @@ export class EmployeeService {
     status: string
   ): Observable<void> {
     return this.http.put<void>(
-      `${this.baseurl}/status?deploymentId=${deploymentId}&status=${status}`,
+      `${this.baseurl}/updateDeploymentStatus?deploymentId=${deploymentId}&status=${status}`,
       {}
     );
   }
@@ -850,6 +883,15 @@ export class EmployeeService {
     return this.http.post(url, null);
   }
 
+
+// getAllTeam(): Observable<Team[]> {
+//   return this.http.get<Team[]>(`${this.baseurl}/teams`);
+// }
+
+// getAllTeamLeads(): Observable<Team[]> {
+//   return this.http.get<Team[]>(`${this.baseurl}/teamleads`);
+// }
+
   getInterviewsByEmployeeId(employeeId: string): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseurl}/getInterviewsByEmployeeId/${employeeId}`);
   }
@@ -863,6 +905,24 @@ export class EmployeeService {
 
   // Method to get all teams
   getAllTeams(): Observable<Team[]> {
-    return this.http.get<Team[]>(this.baseurl);
+    return this.http.get<Team[]>(`${this.baseurl}/getAllTeam`);
   }
+
+    getAllClients(): Observable<ClientHistory[]> {
+    return this.http.get<ClientHistory[]>(`${this.baseurl}/AllClientHistory`);
+  }
+
+   getAllClientsbyTeamlead(employeeId:string): Observable<ClientHistory[]> {
+    return this.http.get<ClientHistory[]>(`${this.baseurl}/clienthistory/${employeeId}`);
+  }
+
+  getAllSubCourses(): Observable<SubCourse[]> {
+  return this.http.get<SubCourse[]>(`${this.baseurl}/allSubCourses`);
+}
+
+
+addSubCoursesToCourse(courseName: string, subCourses: SubCourse[]): Observable<SubCourse[]> {
+  return this.http.post<SubCourse[]>(`${this.baseurl}/addSubCourses/${courseName}`, subCourses);
+}
+
 }

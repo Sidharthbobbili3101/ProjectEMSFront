@@ -30,6 +30,10 @@ export class LeavesComponentComponent implements OnInit {
   tickIcon: SafeHtml;
   errorIcon: SafeHtml;
   isSuccess: boolean;
+
+allLeaves: Leave[] = [];
+
+
   constructor(
     private leaveService: EmployeeService,
     private sanitizer: DomSanitizer
@@ -194,8 +198,8 @@ export class LeavesComponentComponent implements OnInit {
   loadAllLeaves(): void {
     this.leaveService.getAllLeaves().subscribe(
       (data: Leave[]) => {
-        this.leaves = data;
-        this.filterLeaves(); // Apply default filter
+        this.allLeaves = data;
+      this.filteredLeaves = data;  // Apply default filter
       },
       (error: any) => {
         console.log('error in fetching leaves ', error);
@@ -259,21 +263,26 @@ export class LeavesComponentComponent implements OnInit {
     this.loadAllLeaves(); // Reapply the filter
   }
 
-  filterLeaves(): void {
-    if (this.statusFilter === 'APPROVED') {
-      this.filteredLeaves = this.leaves.filter(
-        (leave) => leave.status === 'APPROVED'
-      );
-    } else if (this.statusFilter === 'REJECTED') {
-      this.filteredLeaves = this.leaves.filter(
-        (leave) => leave.status === 'REJECTED'
-      );
-    } else if (this.statusFilter === 'NOT RESPONDED') {
-      this.filteredLeaves = this.leaves.filter(
-        (leave) => leave.status === 'NOT RESPONDED'
-      );
-    } else {
-      this.filteredLeaves = [...this.leaves]; // Show all leaves if no filter
-    }
+setStatusFilter(status: string): void {
+  this.statusFilter = status;
+  this.filterLeaves(); // Call your filtering logic
+}
+
+
+  filterLeaves() {
+  if (this.statusFilter === 'ALL') {
+    this.filteredLeaves = this.allLeaves;
+  }  else if (this.statusFilter === 'PENDING') {
+    this.filteredLeaves = this.allLeaves.filter(leave => leave.status === 'Pending');
+  } else if (this.statusFilter === 'APPROVED') {
+    this.filteredLeaves = this.allLeaves.filter(leave => leave.status === 'Granted');
+  } else if (this.statusFilter === 'REJECTED') {
+    this.filteredLeaves = this.allLeaves.filter(leave => leave.status === 'Rejected');
+  } else if (this.statusFilter === 'NOT RESPONDED') {
+    this.filteredLeaves = this.allLeaves.filter(leave => leave.status === 'Generated');
+  }else {
+    this.filteredLeaves = this.allLeaves;
   }
+}
+
 }

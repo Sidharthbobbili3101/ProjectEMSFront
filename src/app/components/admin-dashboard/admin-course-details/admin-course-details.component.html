@@ -8,12 +8,12 @@
                     <ul class="list-unstyled">
                         <li>
                             <strong>Course Name :</strong>
-                            {{ course.courseName }}
+                            {{ course?.courseName }}
                         </li>
                         <li>
                             <strong>Course Duration :</strong>
                             <i class="ri-time-line"></i>
-                            <span>{{ course.courseDuration }} days</span>
+                            <span>{{ course?.courseDuration }} days</span>
                         </li>
                     </ul>
                 </div>
@@ -34,7 +34,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let subcourse of course.subCourses">
+                            <tr *ngFor="let subcourse of course?.subCourses">
                                 <td class="text-center">{{ subcourse.subCourseName }}</td>
                                 <td class="text-center">{{ subcourse.subCourseDuration }}</td>
                             </tr>
@@ -42,7 +42,7 @@
                     </table>
                 </div>
 
-                    <div *ngIf="course.subCourses.length === 0" class="no-subcourses text-center">
+                    <div *ngIf="course?.subCourses?.length === 0" class="no-subcourses text-center">
                         No SubCourses Available.....!
                     </div>
                 </div>

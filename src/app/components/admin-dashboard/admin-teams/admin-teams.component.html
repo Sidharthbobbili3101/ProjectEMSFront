@@ -26,7 +26,7 @@
                     <i class="fas fa-edit"></i>
                 </button>
 
-                <button (click)="deleteTeam(team.teamName)" class="icon-button delete-button">
+                <button (click)="deleteTeams(team.teamName)" class="icon-button delete-button">
                     <i class="fas fa-trash"></i>
                 </button>
             </div>
@@ -45,7 +45,7 @@
                 <button (click)="closePopup1()" class="close-button">
                     <i class="fas fa-times" style="color: #e91818;"></i>
                 </button>
-                <form [formGroup]="updatingTeamForm" (ngSubmit)="updateTeam()">
+                <form [formGroup]="updatingTeamForm" (ngSubmit)="updateTeams()">
 
                     <div class="form-group">
                         <label for="teamName">Team Name:</label>

@@ -28,106 +28,60 @@
     <p *ngIf="!errorMessage && interviews.length === 0">No interviews found for this employee.</p>
 </div> -->
 
-
-
 <app-instructor-navbar></app-instructor-navbar>
+
 <div class="container-box">
-    <div class="scrollable-table">
-      <table class="table table-bordered table-striped table-sm">
-        <thead>
-          <tr>
-            <th class="text-center" scope="col">Team ID</th>
-            <th class="text-center" scope="col">Screening Date</th>
-            <th class="text-center" scope="col">Team Lead Name</th>
-            <th class="text-center" scope="col">Status</th>
-            <th class="text-center" scope="col">Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>TM-101</td>
-            <td>10-12-2024</td>
-            <td>Prabhas</td>
-            <td>Pending</td>
-            <td><button class="view-btn" (click)="viewPerformance('TM-101')">View</button></td>
-          </tr>
-          <tr>
-            <td>TM-104</td>
-            <td>10-12-2024</td>
-            <td>Tarak</td>
-            <td>Completed</td>
-            <td><button class="view-btn" (click)="viewPerformance('TM-104')">View</button></td>
-          </tr>
-          <tr>
-            <td>TM-108</td>
-            <td>10-12-2024</td>
-            <td>Naani</td>
-            <td>Pending</td>
-            <td><button  class="view-btn" (click)="viewPerformance('TM-108')">View</button></td>
-          </tr>
-        </tbody>
-      </table>
+  <div class="scrollable-table">
+    <h3>Screening and Performance Data</h3>
+
+    <!-- Error message -->
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Team data table -->
+    <table class="table table-bordered table-striped table-sm" *ngIf="teams.length > 0">
+      <thead>
+        <tr>
+          <th>Team Name</th>
+          <th>Screening Date</th>
+          <th>Team Lead</th>
+          <th>Status</th>
+          <th>Performance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let team of teams">
+          <td>{{ team.teamName }}</td>
+          <td>{{ team.screeningDate }}</td>
+          <td>{{ team.teamLeadName }}</td>
+          <td>
+            <span [ngClass]="{
+              'text-success': team.status === 'Completed',
+              'text-warning': team.status === 'Pending'
+            }">
+              {{ team.status }}
+            </span>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-info" (click)="viewPerformance(team)">View</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- No data message -->
+    <p *ngIf="!errorMessage && teams.length === 0">No teams found.</p>
+
+    <!-- Modal popup -->
+    <div *ngIf="isPopupVisible && selectedTeam" class="modal-backdrop">
+      <div class="modal-content p-3">
+        <h4>Performance for {{ selectedTeam.teamName }}</h4>
+        <p><strong>Screening Date:</strong> {{ selectedTeam.screeningDate }}</p>
+        <p><strong>Team Lead:</strong> {{ selectedTeam.teamLeadName }}</p>
+        <p><strong>Status:</strong> {{ selectedTeam.status }}</p>
+        <button class="btn btn-secondary mt-3" (click)="closePopup()">Close</button>
+      </div>
     </div>
   </div>
-  
-  <!-- Popup Modal -->
-<div class="popup" *ngIf="isPopupVisible">
-    <div class="popup-content">
-      <button class="close-popup-btn" (click)="closePopup()">×</button>
-      <h2>Team Performance Details</h2>
-      <p><strong>Team ID:</strong> {{ selectedTeam?.teamId }}</p>
-      <table class="table table-bordered">
-        <thead>
-          <tr>
-            <th>Employee ID</th>
-            <th>Communication</th>
-            <th>Manual</th>
-            <th>Java</th>
-            <th>Selenium</th>
-            <th>Overall</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let emp of selectedTeam?.employees">
-            <td>{{ emp.id }}</td>
-            <td>
-              <select [(ngModel)]="emp.communication">
-                <option value="Good">Good</option>
-                <option value="Average">Average</option>
-                <option value="Poor">Poor</option>
-              </select>
-            </td>
-            <td>
-              <select [(ngModel)]="emp.manual">
-                <option value="Good">Good</option>
-                <option value="Average">Average</option>
-                <option value="Poor">Poor</option>
-              </select>
-            </td>
-            <td>
-              <select [(ngModel)]="emp.java">
-                <option value="Good">Good</option>
-                <option value="Average">Average</option>
-                <option value="Poor">Poor</option>
-              </select>
-            </td>
-            <td>
-              <select [(ngModel)]="emp.Selenium">
-                <option value="Good">Good</option>
-                <option value="Average">Average</option>
-                <option value="Poor">Poor</option>
-              </select>
-            </td>
-            <td>
-              <select [(ngModel)]="emp.overall">
-                <option value="Good">Good</option>
-                <option value="Average">Average</option>
-                <option value="Poor">Poor</option>
-              </select>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-  
+</div>

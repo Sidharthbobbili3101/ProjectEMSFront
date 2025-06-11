@@ -1,14 +1,56 @@
-<div class="modal-backdrop" *ngIf="isOpen" (click)="closeModal()"></div>
-<div class="modal" *ngIf="isOpen">
-  <div class="modal-content">
-    <span class="close" (click)="closeModal()">&times;</span>
-    <h2>{{ course?.courseName }}</h2>
-    <p>Duration: {{ course?.courseDuration }} hours</p>
-    <h3>Sub Courses</h3>
-    <ul>
-      <li *ngFor="let subCourse of course?.subCourses">
-        {{ subCourse.subCourseName }} - {{ subCourse.subCourseDuration }} hours
-      </li>
-    </ul>
+<app-instructor-navbar></app-instructor-navbar>
+
+<form>
+  <h1 class="title text-center">Course Details</h1>
+  <div class="container">
+    <div class="courses-content box-container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <ul class="list-unstyled">
+            <li><strong>Course Name :</strong> {{ course?.courseName }}</li>
+            <li>
+              <strong>Course Duration :</strong>
+              <i class="ri-time-line"></i>
+              <span>{{ course?.courseDuration }} days</span>
+            </li>
+          </ul>
+        </div>
+        <div class="d-flex justify-content-between mb-3">
+            <button class="btn btn-primary" type="button" (click)="openAddSubCourseModal()">Add Subcourses</button>
+            <button class="button" type="button" routerLink="/instructor-courses">All Courses</button>
+        </div>
+
+      </div>
+
+      <div class="box">
+        <div class="scrollable-table">
+          <table class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th scope="col">SubCourse Name</th>
+                <th scope="col">Duration</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let subcourse of course?.subCourses">
+                <td class="text-center">{{ subcourse.subCourseName }}</td>
+                <td class="text-center">{{ subcourse.subCourseDuration }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div *ngIf="course?.subCourses?.length === 0" class="no-subcourses text-center">
+          No SubCourses Available.....!
+        </div>
+      </div>
+    </div>
   </div>
-</div>
+</form>
+
+<app-instructor-sub-courses
+  *ngIf="showAddModal && course?.courseName"
+  [courseName]="course!.courseName"
+  (close)="closeAddModal()"
+  (subCoursesAdded)="handleSubCoursesAdded($event)">
+</app-instructor-sub-courses>
+

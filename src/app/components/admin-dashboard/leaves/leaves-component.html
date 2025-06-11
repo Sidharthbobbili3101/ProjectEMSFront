@@ -8,16 +8,35 @@
     <div class="title">Manage Leaves</div>
     <div class="content">
 
-      <div class="select-container">
-        <i class="fas fa-search select-icon"></i>
-        <select class="custom-select" [(ngModel)]="statusFilter" (change)="filterLeaves()">
+     <div class="btn-group mb-6" role="group" aria-label="Leave Status Filter">
+       
+  <button 
+    type="button" 
+    class="button spaced-button" 
+    (click)="setStatusFilter('ALL')">
+    All Leaves
+  </button>
+  <button 
+    type="button" 
+    class="button spaced-button" 
+    (click)="setStatusFilter('PENDING')">
+    Pending Leaves
+  </button>
+  <button 
+    type="button" 
+    class="button spaced-button" 
+    (click)="setStatusFilter('APPROVED')">
+    Approve
+  </button>
+  <button 
+    type="button" 
+    class="button spaced-button" 
+    (click)="setStatusFilter('REJECTED')">
+    Reject
+  </button>
+</div>
 
-          <option value="ALL">All Leaves</option>
-          <option value="APPROVED">Approve</option>
-          <option value="REJECTED">Reject</option>
-          <option value="NOT RESPONDED">Not Respond</option>
-        </select>
-      </div>
+
 
       <div class="box">
 
@@ -60,11 +79,11 @@
           </table>
         </div>
 
-        <div style="justify-content: center; margin-top: 10px;" class="button-container">
-
-          <button class="button" (click)="approveLeaves()">Approve</button>
-          <button class="button" (click)="rejectLeaves()">Reject</button>
+        <div *ngIf="statusFilter === 'PENDING'" style="justify-content: center; margin-top: 10px;" class="button-container">
+              <button class="button" (click)="approveLeaves()">Approve</button>
+              <button class="button" (click)="rejectLeaves()">Reject</button>
         </div>
+
 
       </div>
     </div>

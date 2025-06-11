@@ -3,5 +3,5 @@ export class AdminEvent {
     subject:string;
     description:string;
     dateTime:Date;
-    
+    status:string;
       }

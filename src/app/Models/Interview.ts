@@ -8,4 +8,5 @@ export interface Interview {
     numberOfRounds: number;
     numberOfRoundsHeld: number;
     status: string;
+    
 }

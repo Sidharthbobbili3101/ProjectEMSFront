@@ -2,9 +2,9 @@ import { Role } from "./Role";
 
 export class Employee{
     
-        employeeId :string;
-        firstName  : string;
-        lastName : string;
+        employeeId : string;
+        firstName : string;
+        lastName: string;
         address : string;
         webMail : string;
         webMailPassword : string;

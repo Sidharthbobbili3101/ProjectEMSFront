@@ -18,6 +18,15 @@
   padding-left: 80px;
 
 }
+.spaced-button {
+  margin: 10px;
+}
+
+/* Optional: Remove right margin from last button */
+.spaced-button:last-child {
+  margin-right: 0;
+}
+
 
 
 .button-container {

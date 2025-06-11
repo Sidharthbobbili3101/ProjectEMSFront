@@ -142,7 +142,7 @@ export class AdminTeamsComponent implements OnInit {
     this.employees.removeAt(index);
       }
 
-  updateTeam(): void {
+  updateTeams(): void {
     // Assuming you have access to the current team and its courses
     const currentCourse = this.currentTeam.course[0]; // Get the current course details
   
@@ -158,17 +158,20 @@ export class AdminTeamsComponent implements OnInit {
       employee: this.employees.value.map((id: any) => ({ employeeId: id })), // Mapping employee IDs
       meetingLink: this.updatingTeamForm.value.meetingLink,
       tasks: this.currentTeam.tasks || [] // Preserve tasks
-
       ,
+
+
+
+
       getEmployeeCount: function (): number {
         throw new Error('Function not implemented.');
-      }
-
+      },
+      interview: []
     };
   
     console.log("Updating team:", updatedTeam);
   
-    this.employeeService.updateTeam(this.currentTeam.teamName, updatedTeam).subscribe(
+    this.employeeService.updateTeams(this.currentTeam.teamName, updatedTeam).subscribe(
       (response) => {
         console.log('Team updated successfully', response);
         this.showSuccess("Team successfully updated");
@@ -181,9 +184,9 @@ export class AdminTeamsComponent implements OnInit {
     );
   }
   
-  deleteTeam(teamName: string): void {
+  deleteTeams(teamName: string): void {
     if (confirm('Are you sure you want to delete this team?')) {
-      this.employeeService.deleteTeam(teamName).subscribe(
+      this.employeeService.deleteTeams(teamName).subscribe(
         () => {
           this.getAllTeams();
           console.log('Team deleted successfully');

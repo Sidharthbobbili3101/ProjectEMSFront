@@ -4,7 +4,7 @@ import { AdminCoursesComponent } from './components/admin-dashboard/admin-course
 import { AdminDashboardComponent } from './components/admin-dashboard/admin-dashboard/admin-dashboard.component';
 import { AdminProfileComponent } from './components/admin-dashboard/admin-profile/admin-profile.component';
 import { AdminPurchaseHistoryComponent } from './components/admin-dashboard/admin-purchase-history/admin-purchase-history.component';
-import { AdminSettingsComponent } from './components/admin-dashboard/admin-settings/admin-settings.component';
+// import { AdminSettingsComponent } from './components/admin-dashboard/admin-settings/admin-settings.component';
 import { NotFoundComponent } from './components/common/not-found/not-found.component';
 import { InstructorAddCoursesComponent } from './components/admin-dashboard/instructor-add-courses/instructor-add-courses.component';
 import { InstructorCoursesComponent } from './components/instructor-dashboard/instructor-courses/instructor-courses.component';
@@ -139,6 +139,9 @@ import { RmsDailyStatusComponent } from './components/rms_component/rms-daily-st
 import { RmsEmployeeDataComponent } from './components/rms_component/rms-employee-data/rms-employee-data.component';
 import { RmsScreeningsComponent } from './components/rms_component/rms-screenings/rms-screenings.component';
 import { RmsTrainingDetailsComponent } from './components/rms_component/rms-training-details/rms-training-details.component';
+import { CourseDetailModalComponent } from './components/instructor-dashboard/course-detail-modal/course-detail-modal.component';
+import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
+import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
 
 
 
@@ -322,8 +325,13 @@ const routes: Routes = [
     component: AdminPurchaseHistoryComponent,
   },
   {
-    path: 'admin-settings',
-    component: AdminSettingsComponent,
+    path: 'admin-update-profile',
+    component: AdminUpdateprofileComponent,
+    canActivate: [adminGuard],
+  },
+  {
+    path: 'admin-reset-password',
+    component: AdminResetPasswordComponent,
     canActivate: [adminGuard],
   },
   {
@@ -568,6 +576,11 @@ const routes: Routes = [
     path: 'add-courses',
     component: InstructorAddCoursesComponent,
     canActivate: [adminGuard],
+  },
+  {
+    path: 'instructor-course-details/:courseName',
+    component: CourseDetailModalComponent,
+    canActivate: [TeamLeadGuard],
   },
   {
     path: 'add-team',

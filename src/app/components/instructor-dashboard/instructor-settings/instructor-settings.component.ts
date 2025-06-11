@@ -64,7 +64,7 @@ export class InstructorSettingsComponent implements OnInit {
 
     this.resetPasswordForm = this.fb.group(
       {
-        currentPassword: ['', [Validators.required, Validators.minLength(8)]],
+        currentPassword: [''],
         newPassword: ['',
           [Validators.required,
           Validators.minLength(8),

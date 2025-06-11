@@ -16,15 +16,11 @@
         <div class="form-group">
             <label for="teamName">Team Name:</label>
             <select id="teamName" class="form-control" [(ngModel)]="teamName" name="teamName" required #teamNameCtrl="ngModel">
-                <option value="" disabled selected>Select a Team</option>
-                <option value="Team Alpha">Team 1</option>
-                <option value="Team Beta">Team 2</option>
-                <option value="Team Gamma">Team 3</option>
-                <option value="Team Delta">Team 4</option>
-                <option value="Team Epsilon">Team 5</option>
+              <option value="" disabled selected>Select a Team</option>
+              <option *ngFor="let team of teams" [value]="team.teamName">{{ team.teamName }}</option>
             </select>
             <div *ngIf="teamNameCtrl.invalid && teamNameCtrl.touched" class="error">
-                Team Name is required.
+              Team Name is required.
             </div>
         </div>
 
@@ -38,18 +34,17 @@
             </div>
         </div> -->
         <div class="form-group">
-            <label for="teamName">TeamLead Id:</label>
-            <select id="teamName" class="form-control" [(ngModel)]="teamName" name="teamName" required #teamNameCtrl="ngModel">
-                <option value="" disabled selected>Select a Team</option>
-                <option value="Team Alpha">W3S1000</option>
-                <!-- <option value="Team Beta">W3S1002</option>
-                <option value="Team Gamma">W3S1003</option>
-                <option value="Team Delta">W3S1004</option>
-                <option value="Team Epsilon">W3S1005</option> -->
+            <label for="teamLeadId">TeamLead ID:</label>
+            <select id="employeeId" class="form-select" required name="employeeId" [(ngModel)]="employeeId" #employeeIdCtrl="ngModel">
+                <option value="" disabled selected>Select a Team Lead</option>
+                <option *ngFor="let lead of teamLeads" [value]="lead.employeeId">
+                  {{ lead.firstName }} {{ lead.lastName }}
+                </option>
             </select>
-            <div *ngIf="teamNameCtrl.invalid && teamNameCtrl.touched" class="error">
-                TeamLead Id is required.
-            </div>
+            <div *ngIf="employeeIdCtrl.invalid && employeeIdCtrl.touched" class="error">
+              TeamLead is required.
+        </div>
+
         </div>
 
         <div class="form-group">
