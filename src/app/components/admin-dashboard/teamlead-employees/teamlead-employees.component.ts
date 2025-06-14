@@ -106,6 +106,7 @@ export class TeamleadEmployeesComponent {
           .join(', ') || 'N/A'
         }
           </p>
+          <p><strong>Team:</strong>${emp.team?.teamName}</p>
           <p><strong>Employee Status:</strong> ${emp.status}</p>
         </div>
       `,

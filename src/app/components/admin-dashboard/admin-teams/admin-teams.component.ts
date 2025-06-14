@@ -176,6 +176,8 @@ export class AdminTeamsComponent implements OnInit {
         console.log('Team updated successfully', response);
         this.showSuccess("Team successfully updated");
         this.getAllTeams();
+
+         this.updatingTeam = false;
       },
       (error) => {
         console.error('Error updating team', error);

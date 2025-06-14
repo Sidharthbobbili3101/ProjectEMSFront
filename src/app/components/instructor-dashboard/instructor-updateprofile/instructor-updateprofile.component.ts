@@ -1,16 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormBuilder, Validators, AbstractControl, ValidatorFn } from '@angular/forms';
-import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
-import { Employee } from 'src/app/Models/Employee';
+import { AbstractControl, FormBuilder, FormGroup, ValidatorFn, Validators } from '@angular/forms';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { AuthService } from 'src/app/auth/auth.service';
 import { EmployeeService } from 'src/app/employee.service';
+import { Employee } from 'src/app/Models/Employee';
 
 @Component({
-  selector: 'app-instructor-settings',
-  templateUrl: './instructor-settings.component.html',
-  styleUrls: ['./instructor-settings.component.scss']
+  selector: 'app-instructor-updateprofile',
+  templateUrl: './instructor-updateprofile.component.html',
+  styleUrls: ['./instructor-updateprofile.component.scss']
 })
-export class InstructorSettingsComponent implements OnInit {
+export class InstructorUpdateprofileComponent implements OnInit {
   employeeForm: FormGroup;
   phoneNumberStatus: boolean = false;  
   resetPasswordForm: FormGroup;

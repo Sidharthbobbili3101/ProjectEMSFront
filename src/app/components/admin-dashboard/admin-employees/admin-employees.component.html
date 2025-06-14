@@ -90,6 +90,7 @@
                         <th class="text-center" style="color: white;" scope="col">Name</th>
                         <th class="text-center" style="color: white;" scope="col">Email</th>
                         <th class="text-center" style="color: white;" scope="col">Role</th>
+                        <th class="text-center" style="color: white;" scope="col">Team</th>
                         <th class="text-center" style="color: white;" scope="col">Join Date</th>
                     </tr>
                 </thead>
@@ -117,7 +118,7 @@
                         <td class="text-center">{{ emp.firstName }} {{ emp.lastName }}</td>
                         <td class="text-center">{{ emp.employeeEmail }}</td>
                         <td class="text-center">{{ emp.roles[0].roleName }}</td>
-
+                        <td class="text-center">{{ emp.team?.teamName || 'N/A' }}</td>
                         <td class="text-center">{{ emp.dateOfJoin | date: 'dd/MM/yyyy' }}</td>
                     </tr>
                 </tbody>
@@ -137,6 +138,7 @@
                 <p><strong>Role:</strong> {{ selectedEmployee.roles[0].roleName }}</p>
                 <p><strong>Address:</strong>{{ selectedEmployee.address }}</p>
                 <p><strong>WebMail:</strong>{{ selectedEmployee.webMail }}</p>
+                <p><strong>Team:</strong>{{ selectedEmployee.team?.teamName }}</p>
                 <p><strong>Date of Join:</strong> {{ selectedEmployee.dateOfJoin | date: 'dd/MM/yyyy' }}</p>
             </div>
         </div>

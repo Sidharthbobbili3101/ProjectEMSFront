@@ -35,4 +35,18 @@ export interface TeamScreeningDto {
   screeningDate: string;
   teamLeadName: string;
   status: string;
+  screeningCount: number;
+  employees: EmployeePerformanceDto[];
+}
+
+export interface EmployeePerformanceDto {
+  name: string;
+  performanceStatus: 'Good' | 'Average' | 'Bad';
+}
+
+export interface EmployeeScreeningReport {
+  performanceStatus: 'Good' | 'Average' | 'Bad';
+  screeningDate: string;
+  status: string;
+  teamLeadName: string;
 }

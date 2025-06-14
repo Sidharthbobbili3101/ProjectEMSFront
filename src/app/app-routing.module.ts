@@ -12,7 +12,6 @@ import { InstructorDashboardComponent } from './components/instructor-dashboard/
 import { InstructorEarningsComponent } from './components/instructor-dashboard/instructor-earnings/instructor-earnings.component';
 import { InstructorProfileComponent } from './components/instructor-dashboard/instructor-profile/instructor-profile.component';
 import { InstructorPurchaseHistoryComponent } from './components/instructor-dashboard/instructor-purchase-history/instructor-purchase-history.component';
-import { InstructorSettingsComponent } from './components/instructor-dashboard/instructor-settings/instructor-settings.component';
 import { InstructorWithdrawComponent } from './components/instructor-dashboard/instructor-withdraw/instructor-withdraw.component';
 import { AboutPageComponent } from './components/pages/about-page/about-page.component';
 import { BecomeAnInstrutorPageComponent as BecomeAnInstructorPageComponent } from './components/pages/become-an-instrutor-page/become-an-instrutor-page.component';
@@ -139,9 +138,11 @@ import { RmsDailyStatusComponent } from './components/rms_component/rms-daily-st
 import { RmsEmployeeDataComponent } from './components/rms_component/rms-employee-data/rms-employee-data.component';
 import { RmsScreeningsComponent } from './components/rms_component/rms-screenings/rms-screenings.component';
 import { RmsTrainingDetailsComponent } from './components/rms_component/rms-training-details/rms-training-details.component';
-import { CourseDetailModalComponent } from './components/instructor-dashboard/course-detail-modal/course-detail-modal.component';
-import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
 import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
+import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
+import { CourseDetailModalComponent } from './components/instructor-dashboard/course-detail-modal/course-detail-modal.component';
+import { InstructorUpdateprofileComponent } from './components/instructor-dashboard/instructor-updateprofile/instructor-updateprofile.component';
+import { InstructorResetpasswordComponent } from './components/instructor-dashboard/instructor-resetpassword/instructor-resetpassword.component';
 
 
 
@@ -618,8 +619,13 @@ const routes: Routes = [
     canActivate: [TeamLeadGuard],
   },
   {
-    path: 'instructor-settings',
-    component: InstructorSettingsComponent,
+    path: 'instructor-updateprofile',
+    component: InstructorUpdateprofileComponent,
+    canActivate: [TeamLeadGuard],
+  },
+  {
+    path: 'instructor-resetpassword',
+    component: InstructorResetpasswordComponent,
     canActivate: [TeamLeadGuard],
   },
   {

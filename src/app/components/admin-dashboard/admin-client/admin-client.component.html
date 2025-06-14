@@ -1,4 +1,5 @@
 <app-admin-navbar></app-admin-navbar>
+
 <div class="table-container">
   <div class="d-flex justify-content-center mb-4" style="margin-top: 70px;">
     <button class="tester-btn"><i class="fa fa-bug"></i> Tester</button>
@@ -21,8 +22,12 @@
         <td>{{ client.companyName }}</td>
         <td>{{ client.interviewStatus }}</td>
         <td>
-          <ul *ngIf="client.employeeNames?.length">
-            <li *ngFor="let emp of client.employeeNames">{{ emp }}</li>
+          <ul *ngIf="client.employeeNames?.length" class="employee-list">
+            <li *ngFor="let emp of client.employeeNames">
+              <span class="employee-name" (click)="onEmployeeClick(emp, $event)">
+                {{ emp }}
+              </span>
+            </li>
           </ul>
           <span *ngIf="!client.employeeNames?.length">No Employees</span>
         </td>
@@ -30,4 +35,66 @@
       </tr>
     </tbody>
   </table>
+
+  <!-- Employee details tooltip -->
+  <div *ngIf="hoveredEmployee || isLoadingEmployee" 
+       class="employee-tooltip" 
+       [style.left.px]="hoverPosition.x + 20" 
+       [style.top.px]="hoverPosition.y + 20">
+       
+    <div *ngIf="isLoadingEmployee" class="loading-spinner">
+      <i class="fa fa-spinner fa-spin"></i> Loading...
+    </div>
+
+    <div *ngIf="hoveredEmployee && !isLoadingEmployee" class="employee-details">
+      <button class="btn-close float-end" (click)="hoveredEmployee = null"></button>
+
+      <div class="employee-header">
+        <img *ngIf="hoveredEmployee.imagePath" 
+             [src]="hoveredEmployee.imagePath" 
+             alt="Employee Photo" 
+             class="employee-photo" />
+        <div class="employee-name-role">
+          <h5>{{ hoveredEmployee.firstName }} {{ hoveredEmployee.lastName }}</h5>
+          <p class="role">{{ hoveredEmployee.jobRole }}</p>
+        </div>
+      </div>
+
+      <div class="employee-info">
+        <div class="info-row">
+          <span class="label">Employee ID:</span>
+          <span class="value">{{ hoveredEmployee.employeeId }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Email:</span>
+          <span class="value">{{ hoveredEmployee.employeeEmail }}</span>
+        </div>
+        <div class="info-row" *ngIf="hoveredEmployee.phoneNumber">
+          <span class="label">Phone:</span>
+          <span class="value">{{ formatPhoneNumber(hoveredEmployee.phoneNumber) }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Experience:</span>
+          <span class="value">{{ hoveredEmployee.experience }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Status:</span>
+          <span class="value" [ngClass]="{
+              'text-success': hoveredEmployee.status === 'Active',
+              'text-danger': hoveredEmployee.status === 'Inactive'
+            }">
+            {{ hoveredEmployee.status }}
+          </span>
+        </div>
+        <div class="info-row">
+          <span class="label">Team:</span>
+          <span class="value">{{ hoveredEmployee.teamName || 'Not assigned' }}</span>
+        </div>
+      </div>
+
+      <p *ngIf="hoveredEmployee.error" class="text-danger error-message">
+        {{ hoveredEmployee.error }}
+      </p>
+    </div>
+  </div>
 </div>

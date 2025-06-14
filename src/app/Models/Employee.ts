@@ -1,4 +1,5 @@
 import { Role } from "./Role";
+import { Team } from "./Team";
 
 export class Employee{
     
@@ -18,4 +19,23 @@ export class Employee{
         dateOfJoin:string;
         roles : Role[];
 
+        team?: Team;
+
+        performanceStatus: string;
+        screeningDate: string;
+}
+
+// src/app/models/EmployeeDto.ts
+export interface EmployeeDto {
+  employeeId: string;
+  firstName: string;
+  lastName: string;
+  employeeEmail: string;
+  phoneNumber: number;
+  jobRole: string;
+  experience: string;
+  status: string;
+  teamName: string;
+  deploymentStatus: string;
+  interviewTime: string; // ISO date string
 }

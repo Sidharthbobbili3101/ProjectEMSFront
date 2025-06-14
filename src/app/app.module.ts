@@ -73,7 +73,6 @@ import { InstructorProfileComponent } from './components/instructor-dashboard/in
 import { InstructorPurchaseHistoryComponent } from './components/instructor-dashboard/instructor-purchase-history/instructor-purchase-history.component';
 import { InstructorEarningsComponent } from './components/instructor-dashboard/instructor-earnings/instructor-earnings.component';
 import { InstructorWithdrawComponent } from './components/instructor-dashboard/instructor-withdraw/instructor-withdraw.component';
-import { InstructorSettingsComponent } from './components/instructor-dashboard/instructor-settings/instructor-settings.component';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 
 import { AuthInterceptor } from './auth/interceptor/auth-interceptor.interceptor';
@@ -193,8 +192,9 @@ import { RmsClientDetailsComponent } from './components/rms_component/rms-client
 import { InstructorSubCoursesComponent } from './components/instructor-dashboard/instructor-sub-courses/instructor-sub-courses.component';
 import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
 import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
-
-
+import { InstructorUpdateprofileComponent } from './components/instructor-dashboard/instructor-updateprofile/instructor-updateprofile.component';
+import { InstructorResetpasswordComponent } from './components/instructor-dashboard/instructor-resetpassword/instructor-resetpassword.component';
+import { AdminSubCoursesComponent } from './components/admin-dashboard/admin-sub-courses/admin-sub-courses.component';
 
 
 //import { DialogContentComponent } from '../dialog-content/dialog-content.component'; // Only keep this if you actually use it.
@@ -268,7 +268,6 @@ import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-
     InstructorPurchaseHistoryComponent,
     InstructorEarningsComponent,
     InstructorWithdrawComponent,
-    InstructorSettingsComponent,
     TeamDetailsComponent,
     AdminEmployeesComponent,
     TeamleadEmployeesComponent,
@@ -368,6 +367,10 @@ import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-
           InstructorSubCoursesComponent,
           AdminResetPasswordComponent,
           AdminUpdateprofileComponent,
+
+          InstructorUpdateprofileComponent,
+          InstructorResetpasswordComponent,
+          AdminSubCoursesComponent,
   ],
   imports: [
     MatDialogModule,

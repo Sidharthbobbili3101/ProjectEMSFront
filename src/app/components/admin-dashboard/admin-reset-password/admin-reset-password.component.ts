@@ -334,5 +334,3 @@ export class AdminResetPasswordComponent implements OnInit {
   }
 }
 
-
-

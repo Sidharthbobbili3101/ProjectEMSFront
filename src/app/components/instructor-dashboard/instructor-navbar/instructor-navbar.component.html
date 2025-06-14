@@ -45,61 +45,79 @@
 <!-- Sidebar Menu -->
 <div class="db-left-sidebar-area" [class.active]="sidebarSwitcherClassApplied">
   <ul>
-    <li><a routerLink="/instructor-dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-          class="ri-dashboard-line"></i> Dashboard</a></li>
-    <li><a routerLink="/instructor-dashboard-profile" routerLinkActive="active"
-        [routerLinkActiveOptions]="{exact: true}"><i class="ri-user-line"></i> My Profile</a></li>
-    <li><a routerLink="/instructor-courses" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-          class="ri-book-open-line"></i> My Courses</a></li>
-    <!-- <li><a routerLink="/add-courses" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-                  class="ri-add-circle-line"></i> Add Courses</a></li> -->
-    <!-- <li><a routerLink="/add-team" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-          class="ri-add-circle-line"></i> Add Teams</a></li> -->
-    <li>
-      <a routerLink="/sessions-page" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-        <i class="ri-add-circle-line"></i>Add Sessions</a>
+    <li><a routerLink="/instructor-dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="ri-dashboard-line"></i> Dashboard</a>
     </li>
-    <li><a routerLink="/assign-tasks" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-          class="ri-add-circle-line"></i> Add Tasks</a></li>
 
-    <!-- <li><a routerLink="/instructor-purchase-history" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i class="ri-history-fill"></i> Purchase History</a></li> -->
-    <!-- <li><a routerLink="/instructor-earnings" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i class="ri-money-dollar-box-line"></i> Earnings</a></li> -->
-    <!-- <li><a routerLink="/instructor-withdraw" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i class="ri-file-download-line"></i> Withdraw</a></li> -->
-    <li><a routerLink="/instructor-employees" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-          class="ri-group-2-line"></i> My Teams</a></li>
-    <li><a routerLink="/meetings" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-          class="ri-group-2-line"></i> Sessions</a></li>
+    <li><a routerLink="/instructor-dashboard-profile" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="ri-user-line"></i> My Profile</a>
+    </li>
 
-    <li><a routerLink="/employee-review" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-          class="ri-group-2-line"></i> Employee Review</a></li>
+    <!-- Group: Teams & Courses -->
+    <li class="has-submenu">
+      <a class="submenu-toggle" (click)="toggleTeamsCourses()">
+        <i class="ri-team-line"></i> Teams & Courses
+        <span [ngClass]="{ 'rotate': teamsCoursesOpen }" class="submenu-icon ri-arrow-down-s-line"></span>
+      </a>
+      <ul class="submenu" [ngClass]="{ 'active': teamsCoursesOpen }" style="margin-left: 25px;">
+        <li><a routerLink="/instructor-courses" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="ri-book-open-line"></i> My Courses</a></li>
+        <li><a routerLink="/sessions-page" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="ri-calendar-event-line"></i> Add Sessions</a></li>
+        <li><a routerLink="/assign-tasks" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="ri-task-line"></i> Add Tasks</a></li>
+        <li><a routerLink="/instructor-employees" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="ri-group-2-line"></i> My Teams</a></li>
+        <li><a routerLink="/meetings" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="ri-group-line"></i> Sessions</a></li>
+      </ul>
+    </li>
 
-    <li><a routerLink="/teamlead-attendance-track" routerLinkActive="active"
-        [routerLinkActiveOptions]="{exact: true}"><i class="ri-group-2-line"></i>Attendance</a></li>
+    <!-- Group: Requests -->
+    <li class="has-submenu">
+      <a class="submenu-toggle" (click)="toggleRequests()">
+        <i class="ri-file-list-line"></i> Requests
+        <span [ngClass]="{ 'rotate': requestsOpen }" class="submenu-icon ri-arrow-down-s-line"></span>
+      </a>
+      <ul class="submenu" [ngClass]="{ 'active': requestsOpen }" style="margin-left: 25px;">
+        <li><a routerLink="/teamlead-attendance-track" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="ri-calendar-check-line"></i> Attendance</a></li>
+        <li><a routerLink="/leave-request" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="ri-file-list-2-line"></i> Leave Request</a></li>
+        <li><a routerLink="/instr-req" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="ri-currency-line"></i> Payslip Request</a></li>
+        <li><a routerLink="/instr-payslip" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="ri-file-info-line"></i> Relieving Request</a></li>
+        <li><a routerLink="/teamlead-screnning" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="ri-search-eye-line"></i> Screening Report</a></li>
+      </ul>
+    </li>
 
-    <li><a routerLink="/leave-request" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-          class="ri-group-2-line"></i> Leave Request</a></li>
+    <li><a routerLink="/teamlead-client" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="ri-settings-3-line"></i> Client Detail</a></li>
 
-    <li><a routerLink="/instr-req" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-          class="ri-group-2-line"></i>PaySlip Request</a></li>
+    <li><a routerLink="/tl-data" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="ri-settings-3-line"></i> Employee Leaves</a></li>
 
-    <li><a routerLink="/instr-payslip" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-          class="ri-group-2-line"></i>Relieving Request</a></li>
+    <!-- Settings Group -->
+    <li class="has-submenu">
+      <a class="submenu-toggle" (click)="toggleSubMenu($event)">
+        <i class="bi bi-menu-button" style="color: black;"></i> Settings
+        <span [ngClass]="{ 'rotate': submenuOpen }" class="submenu-icon ri-arrow-down-s-line"></span>
+      </a>
+      <ul class="submenu" [ngClass]="{ 'active': submenuOpen || isActiveRoute(['/instructor-updateprofile', '/instructor-resetpassword']) }" style="margin-left: 25px;">
+        <li><a routerLink="/instructor-updateprofile" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="fa-solid fa-circle-user"></i> Update Profile</a></li>
+        <li><a routerLink="/instructor-resetpassword" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <i class="fa-solid fa-lock"></i> Reset Password</a></li>
+      </ul>
+    </li>
 
-    <!-- <li><a routerLink="/pay-comp" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-                class="ri-group-2-line"></i>PaySlip</a></li> -->
-    <li><a routerLink="/teamlead-screnning" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-          class="ri-settings-3-line"></i>Screening Report</a></li>
-
-          <li><a routerLink="/teamlead-client" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-            class="ri-settings-3-line"></i>Client Detail</a></li>
-
-    <li><a routerLink="/tl-data" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-          class="ri-settings-3-line"></i>Employee Leaves</a></li>
-    <li><a routerLink="/instructor-settings" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-          class="ri-settings-3-line"></i> Settings</a></li>
-    <li><a routerLink="/" (click)="logout()" type="submit"><i class="ri-logout-circle-r-line"></i> Logout </a></li>
+    <!-- Logout -->
+    <li><a routerLink="/" (click)="logout()" type="submit"><i class="ri-logout-circle-r-line"></i> Logout</a></li>
   </ul>
 
+  <!-- Collapse Button for small screens -->
   <button class="navbar-toggler" type="button" (click)="sidebarSwitcherClassApplied = !sidebarSwitcherClassApplied">
     <span class="burger-menu">
       <span class="top-bar"></span>

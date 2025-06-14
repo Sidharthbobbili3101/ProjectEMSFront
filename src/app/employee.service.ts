@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Employee } from 'src/app/Models/Employee';
+import { Employee, EmployeeDto } from 'src/app/Models/Employee';
 import { Observable, catchError, map, of, throwError } from 'rxjs';
 import { AuthService } from './auth/auth.service';
 import { Course } from './Models/Course';
@@ -8,7 +8,6 @@ import { Team, TeamScreeningDto } from './Models/Team';
 import { SubCourse } from './Models/SubCourse';
 import { Task } from './Models/Task';
 import { Session } from './Models/Session';
-
 import { SupportRequest } from './Models/SupportRequest';
 import { AdminEvent } from './Models/AdminEvent';
 
@@ -906,6 +905,35 @@ updateEvent(eventId: number, event: any): Observable<any> {
   // Method to get all teams
   getAllTeams(): Observable<Team[]> {
     return this.http.get<Team[]>(`${this.baseurl}/getAllTeam`);
+  }
+
+  //   getAllClients(): Observable<ClientHistory[]> {
+  //   return this.http.get<ClientHistory[]>(`${this.baseurl}/AllClientHistory`);
+  // }
+
+  getEmployeeByName(firstName: string, lastName: string): Observable<any> {
+    return this.http.get(`${this.baseurl}/employee/by-name`, {
+      params: { firstName, lastName }
+    });
+  }
+
+getLatestEmployeePerformances(employeeId: string): Observable<EmployeeDto[]> {
+  return this.http.get<EmployeeDto[]>(`${this.baseurl}/performance-latest/${employeeId}`);
+}
+
+getAllSubcourses(): Observable<SubCourse[]> {
+  return this.http.get<SubCourse[]>(`${this.baseurl}/allSubcourses`);
+}
+
+
+addSubcoursesToCourse(courseName: string, subCourses: SubCourse[]): Observable<SubCourse[]> {
+  return this.http.post<SubCourse[]>(`${this.baseurl}/addSubcourses/${courseName}`, subCourses);
+}
+
+ getSubcourseByCourseName(courseName: string): Observable<Course> {
+    return this.http.get<Course>(
+      `${this.baseurl}/getSubcourseByCourseName/${courseName}`
+    );
   }
 
     getAllClients(): Observable<ClientHistory[]> {

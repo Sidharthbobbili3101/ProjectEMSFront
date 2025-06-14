@@ -37,7 +37,7 @@
         </div>
     </div>
    
-    <!-- Update Team Popup -->
+    <!-- Update Team Popup
     <div *ngIf="updatingTeam" class="popup-overlay">
         <div class="popup">
             <div class="popup-content">
@@ -91,6 +91,63 @@
             </div>
         </div>
     </div>
+ -->
+
+
+ <div class="modal" tabindex="-1" [ngClass]="{ show: updatingTeam }" *ngIf="updatingTeam">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color: #4caf50; color: white;">
+        <h3 class="modal-title"  style="color: white;">Update Team</h3>
+        <button type="button" class="btn-close" style="color: white;" (click)="closePopup1()" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <form [formGroup]="updatingTeamForm" (ngSubmit)="updateTeams()">
+          <div class="mb-3">
+            <label for="teamName" class="form-label fw-bold">Team Name:</label>
+            <input type="text" id="teamName" formControlName="teamName" class="form-control" />
+          </div>
+
+          <div class="mb-3">
+            <label for="courseName" class="form-label fw-bold">Course Name:</label>
+            <input type="text" id="courseName" formControlName="courseName" class="form-control" />
+          </div>
+
+          <div class="mb-3">
+            <label for="teamLeadId" class="form-label fw-bold">Team Lead ID:</label>
+            <input type="text" id="teamLeadId" formControlName="teamLeadId" class="form-control" />
+          </div>
+
+          <div class="mb-3">
+            <label for="meetingLink" class="form-label fw-bold">Meeting Link:</label>
+            <input type="text" id="meetingLink" formControlName="meetingLink" class="form-control" />
+          </div>
+
+          <div *ngIf="currentTeam.employee.length > 0">
+            <h6 class="fw-bold">Current Employees:</h6>
+          </div>
+          <p *ngIf="currentTeam.employee.length === 0" class="text-muted">No employees are currently assigned to this team.</p>
+
+          <div formArrayName="employees">
+            <div *ngFor="let control of employees.controls; let i = index" class="d-flex align-items-center mb-2">
+              <input [formControlName]="i" class="form-control me-2" placeholder="Enter Employee ID" (input)="validateEmployeeId()" />
+              <button type="button" class="btn btn-danger btn-sm" (click)="removeEmployee(i)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+            <div *ngIf="!employeeIdStatus" class="text-danger">Employee ID not found</div>
+          </div>
+
+          <div class="d-flex justify-content-center mb-3">
+            <button type="button" class="btn btn-outline-primary me-2" (click)="addEmployee()">Add Employee</button>
+            <button type="submit" class="btn btn-primary" [disabled]="updatingTeamForm.invalid">Update Team</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
 
     <div class="popup-overlay" *ngIf="popupMessage">
         <div class="popup" [ngClass]="popupType">

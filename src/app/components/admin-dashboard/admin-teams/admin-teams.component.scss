@@ -88,12 +88,12 @@
 .teams-container {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px; /* Space between team boxes */
-    justify-content: space-between; /* Space out the items evenly */
-    max-height: 420px; /* Adjust height to fit 3 rows */
-    overflow-y: auto;  /* Enables vertical scrollbar after 3 rows */
+    gap: 20px;
+    justify-content: space-between;
     padding: 10px;
-    box-sizing: border-box; /* Include padding in width/height calculations */
+    box-sizing: border-box;
+    max-height: fit-content;
+    overflow-y: auto;
 }
 
 // .team-box {
@@ -337,7 +337,7 @@
     border-radius: 10px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
     padding: 20px;
-    width: 400px;
+    width: 300px;
     text-align: center;
     z-index: 1000;
   }
@@ -609,6 +609,52 @@
   right: 10px; /* Distance from right */
 }
 
+.modal-content{
+width: 650px;
+}
 
-  
 
+.modal.show {
+  display: block;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-dialog {
+  margin-top: 10vh;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white !important;
+}
+
+.btn-close {
+  background-color:transparent;
+  border: none;
+  font-size: 1.4rem;
+  color: white !important;
+}
+
+.form-label {
+  font-weight: bold;
+}
+
+.employee-id {
+  width: 80%;
+}
+
+.text-danger {
+  font-size: 0.85rem;
+}
+
+.btn-outline-primary {
+  border-radius: 5px;
+}
+
+.btn-primary,
+.btn-danger,
+.btn-secondary {
+  border-radius: 5px;
+}
