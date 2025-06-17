@@ -53,7 +53,11 @@ export class BdmClientComponent implements OnInit {
     contactNumber: '', 
     location: '',
     countryCode: '+91',
+    clientstatus:'',
   };
+
+  statusList: string[] = ['Accepted', 'Rejected'];
+
 
   locations: string[] = [
     'Mumbai, Maharashtra',
@@ -276,6 +280,7 @@ export class BdmClientComponent implements OnInit {
       contactNumber: this.selectedItem.contactNumber,
       jobDescription: this.selectedItem.jobDescription,
       countryCode: this.selectedItem.countryCode,
+      clientstatus:this.selectedItem.clientstatus,
     };
   
     this.bdmService.updateItem(companyId, updatedItem).subscribe(

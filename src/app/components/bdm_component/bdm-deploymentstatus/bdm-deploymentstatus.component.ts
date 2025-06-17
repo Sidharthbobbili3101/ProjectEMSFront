@@ -20,6 +20,8 @@ export class BdmDeploymentstatusComponent implements OnInit {
   selectedEmployee: any = {}; // To store the employee details for the modal
   errorMessage: string | null = null;
   today: string;
+  employees: any[] = [];
+
 
   
   constructor(private bdmService: BdmService, private cdr: ChangeDetectorRef) {
@@ -30,6 +32,8 @@ export class BdmDeploymentstatusComponent implements OnInit {
   ngOnInit(): void {
     // Optionally load default data here
     this.filterByRole('Tester'); // Load data for Testers by default
+    this.filterByRole('Developer');// Load data for Developers by default
+
   }
 
 
@@ -349,6 +353,9 @@ export class BdmDeploymentstatusComponent implements OnInit {
       }
     });
   }
+  
+
+  
   
 
 

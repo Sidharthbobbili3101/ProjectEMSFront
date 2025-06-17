@@ -189,6 +189,8 @@ import { RmsBDMTappingsComponent } from './components/rms_component/rms-bdm-tapp
 import { RmsTrainingDetailsComponent } from './components/rms_component/rms-training-details/rms-training-details.component';
 import { RmsDailyStatusComponent } from './components/rms_component/rms-daily-status/rms-daily-status.component';
 import { RmsClientDetailsComponent } from './components/rms_component/rms-client-details/rms-client-details.component';
+import { BdmUpdateprofileComponent } from './components/bdm_component/bdm-updateprofile/bdm-updateprofile.component';
+import { BdmResetpasswordComponent } from './components/bdm_component/bdm-resetpassword/bdm-resetpassword.component';
 
 
 
@@ -360,6 +362,8 @@ import { RmsClientDetailsComponent } from './components/rms_component/rms-client
           RmsTrainingDetailsComponent,
           RmsDailyStatusComponent,
           RmsClientDetailsComponent,
+          BdmUpdateprofileComponent,
+          BdmResetpasswordComponent,
   ],
   imports: [
     MatDialogModule,

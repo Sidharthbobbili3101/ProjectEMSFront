@@ -14,16 +14,7 @@
 // }
 
 
-/* .body - Main Container */
-.body {
-    padding-top: 120px;
-    padding-left: 120px;
-    display: flex;
-    justify-content: flex-start; /* Align content to the left */
-    align-items: flex-start; /* Align content at the top */
-    flex-direction: column; /* Stack content vertically */
-    width: 100%; /* Full width */
-}
+
 
 /* .body1 - Secondary Content */
 .body1 {
@@ -41,11 +32,7 @@
 
 /* Medium Screens (max-width: 1200px) */
 @media (max-width: 1200px) {
-    .body {
-        padding-left: 80px; /* Reduce left padding on medium screens */
-        padding-top: 100px; /* Adjust padding on medium screens */
-    }
-
+    
     .body1 {
         padding-top: 40px; /* Adjust padding for .body1 */
         margin-left: 30px; /* Adjust left margin */
@@ -54,10 +41,7 @@
 
 /* Small Screens (max-width: 768px) */
 @media (max-width: 768px) {
-    .body {
-        padding-left: 40px; /* Reduce left padding on small screens */
-        padding-top: 80px; /* Adjust padding on small screens */
-    }
+    
 
     .body1 {
         padding-top: 30px; /* Adjust padding for .body1 */
@@ -67,10 +51,7 @@
 
 /* Extra Small Screens (max-width: 480px) */
 @media (max-width: 480px) {
-    .body {
-        padding-left: 20px; /* Further reduce left padding */
-        padding-top: 60px; /* Further adjust padding */
-    }
+    
 
     .body1 {
         padding-top: 20px; /* Adjust padding for .body1 */
@@ -80,42 +61,6 @@
 
 
 
-.container {
-    max-width: 750px;
-    width: 70%;
-    background-color: #fff;
-    padding: 20px;
-    border-radius: 10px;
-    // box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
-    box-shadow: 0 -10px 15px rgba(0, 0, 0, 0.1), 0 10px 15px rgba(0, 0, 0, 0.1);
-
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-}
-
-
-.title1 {
-    font-size: 24px;
-    font-weight: 600;
-    margin-bottom: 20px;
-    text-align: center;
-    position: relative;
-    color: #4caf50;
-}
-
-.title1::before {
-    content: "";
-    position: absolute;
-    left: -2PX;
-    bottom: 0;
-    height: 3px;
-    width: 217px;
-    border-radius: 5px;
-    // background: linear-gradient(135deg, #68ee0f, #89e018);
-    background-color: #4caf50;
-}
 
 
 .form-group {
@@ -124,71 +69,9 @@
     margin-bottom: 20px;
 }
 
-.row1 {
-    display: flex;
-    gap: 20px;
-    width: 100%;
-    margin-bottom: 20px;
-}
 
-.row1 .third-width {
-    width: 32%;
-}
 
-.full-width {
-    width: 100%;
-}
 
-.form-label {
-    font-weight: bold;
-    margin-bottom: 0.5rem;
-    font-size: 16px;
-    color: #333;
-}
-
-.form-control {
-    height: 40px;
-    width: 100%;
-    outline: none;
-    font-size: 16px;
-    border-radius: 5px;
-    padding-left: 10px;
-    border: 1px solid #ccc;
-    transition: all 0.3s ease;
-}
-
-.form-control:focus {
-    border-color: #68ee0f;
-    box-shadow: 0 0 0 3px rgba(104, 238, 15, 0.2);
-}
-
-.address-box {
-    height: 100px;
-    resize: none;
-    padding-top: 10px;
-}
-
-.button {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    margin-top: 20px;
-}
-
-.button[_ngcontent-ng-c1087447577] .btn[_ngcontent-ng-c1087447577] {
-    width: 40%;
-    height: 45px;
-    border-radius: 5px;
-    font-size: 20px;
-    font-weight: bold;
-    transition: all 0.3s ease;
-}
-
-.btn-primary {
-    // background: linear-gradient(135deg,  #426e09, #426e09);
-    background-color: #4caf50;
-    color: #fff;
-}
 
 /* Responsive Styles */
 @media (max-width: 768px) {

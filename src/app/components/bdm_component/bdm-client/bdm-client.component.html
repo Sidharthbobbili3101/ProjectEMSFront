@@ -226,6 +226,7 @@
               <th style=" text-align: center;padding: 12px; background-color: #4caf50;color: white;">Job Role</th>
               <th style="text-align: center;padding: 12px; background-color: #4caf50;color: white;">Contact Number</th>
               <th style="text-align: center;padding: 12px; background-color: #4caf50;color: white;">Location</th>
+              <th style="text-align: center;padding: 12px; background-color: #4caf50;color: white;">Status</th>
               <th
                 style="text-align: center;padding: 12px; background-color: #4caf50;color: white; border-radius: 0 10px 0 0;">
                 Actions</th>
@@ -251,7 +252,9 @@
               <td style=" text-align: center;padding: 13px; white-space: nowrap; border-left: 0.5px solid #4caf50;"
                 data-label="Location">{{ item.location
                 }}</td>
-
+               <td style=" text-align: center;padding: 13px; white-space: nowrap; border-left: 0.5px solid #4caf50;"
+                data-label="Status">{{ item.clientstatus
+                }}</td>
 
               <td style=" text-align: center;padding: 13px; border-left: 0.5px solid #4caf50;" class="actions"
                 data-label="Actions">
@@ -280,6 +283,8 @@
                                   [href]="selectedCompany?.link" target="_blank"
                                   class="text-success text-decoration-underline">{{ selectedCompany?.link }}</a></span>
                             </p>
+
+                            
                             <!-- <p class="detail-item"><strong>Reference Person: </strong> <span><a
                                   [href]="'mailto:' + selectedCompany?.referenceperson"
                                   class="text-success text-decoration-underline">{{ selectedCompany?.referenceperson
@@ -407,6 +412,19 @@
                                       </datalist>
                                     </div>
                                   </div>
+
+                                   <div class="col-md-4">
+                                     <div class="mb-1">
+                                      <label for="status" class="form-label"
+                                        style="text-align: left; font-weight: bold;">Status</label>
+                                      <select class="form-select small-select" style=" border-radius: 0px"
+                                        id="status" [(ngModel)]="selectedItem.clientstatus" name="status"
+                                        required>
+                                        <option *ngFor="let status of statusList" [value]="status">{{ status }}</option>
+                                      </select>
+                                     </div>
+                                   </div>
+                                  
 
                                 </div>
 

@@ -107,7 +107,7 @@ export class BdmSettingComponent implements OnInit {
           '',
           [
             Validators.required,
-            Validators.minLength(8)
+            Validators.minLength(1)
           ]
         ],
         newPassword: [

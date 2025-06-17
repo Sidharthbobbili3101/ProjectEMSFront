@@ -15,6 +15,10 @@ export class AppComponent implements OnInit {
   ngOnInit() 
   {
     this.checkAuth();
+    const token =this.authService.getToken();
+    if(token){
+      console.log('Session restored from token:',token);
+    }
   }
 
   checkAuth() {
