@@ -1,15 +1,95 @@
 
 <app-admin-navbar></app-admin-navbar>
 
+<!-- <div class="container-box">
+  <div class="scrollable-table">
+    <h3 class="text-center mb-4">Screening and Performance Data</h3> -->
+
+    <!-- Error message -->
+    <!-- <div *ngIf="errorMessage" class="alert alert-danger text-center">
+      {{ errorMessage }}
+    </div> -->
+
+    <!-- Team data table -->
+    <!-- <table class="table table-bordered table-striped table-sm" *ngIf="teams.length > 0">
+      <thead>
+        <tr>
+          <th class="text-center">Team Name</th>
+          <th class="text-center">Screening Date</th>
+          <th class="text-center">Team Lead Name</th>
+          <th class="text-center">Status</th>
+          <th class="text-center">No. of Screenings</th>
+          <th class="text-center">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let team of teams">
+          <td class="text-center">{{ team.teamName }}</td>
+          <td class="text-center">{{ team.screeningDate }}</td>
+          <td class="text-center">{{ team.teamLeadName }}</td>
+          <td class="text-center">
+            <span [ngClass]="{
+              'text-success': team.status === 'Completed',
+              'text-warning': team.status === 'Pending'
+            }">{{ team.status }}</span>
+          </td> -->
+          <!-- <td class="text-center">{{ team.screeningCount }}</td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-info view-btn" (click)="viewPerformance(team)">View</button>
+          </td>
+        </tr>
+      </tbody>
+    </table> -->
+
+    <!-- No data fallback -->
+    <!-- <p *ngIf="!errorMessage && teams.length === 0" class="text-center">No teams found.</p> -->
+
+    <!-- Modal popup -->
+    <!-- <div *ngIf="isPopupVisible && selectedTeam" class="modal-backdrop">
+      <div class="modal-content p-3">
+        <h4 class="mb-3">Performance for {{ selectedTeam.teamName }}</h4>
+        <p><strong>Screening Date:</strong> {{ selectedTeam.screeningDate }}</p>
+        <p><strong>Team Lead:</strong> {{ selectedTeam.teamLeadName }}</p>
+        <p><strong>Status:</strong> {{ selectedTeam.status }}</p>
+
+        <h5 class="mt-4">Employee Performance</h5>
+        <table class="table table-bordered table-sm mt-2" *ngIf="selectedTeam?.employees?.length">
+          <thead>
+            <tr>
+              <th>Employee Name</th>
+              <th>Performance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let emp of selectedTeam.employees">
+              <td>{{ emp.name }}</td>
+              <td [ngClass]="{
+                'text-success': emp.performanceStatus === 'Good',
+                'text-warning': emp.performanceStatus === 'Average',
+                'text-danger': emp.performanceStatus === 'Bad'
+              }"> -->
+                <!-- {{ emp.performanceStatus }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p *ngIf="!selectedTeam.employees?.length">No employee performance data available.</p>
+
+        <button class="btn btn-secondary mt-3" (click)="closePopup()">Close</button>
+      </div>
+    </div>
+  </div>
+</div> -->
+ 
 <div class="container-box">
   <div class="scrollable-table">
     <h3 class="text-center mb-4">Screening and Performance Data</h3>
-
+ 
     <!-- Error message -->
     <div *ngIf="errorMessage" class="alert alert-danger text-center">
       {{ errorMessage }}
     </div>
-
+ 
     <!-- Team data table -->
     <table class="table table-bordered table-striped table-sm" *ngIf="teams.length > 0">
       <thead>
@@ -40,10 +120,10 @@
         </tr>
       </tbody>
     </table>
-
+ 
     <!-- No data fallback -->
     <p *ngIf="!errorMessage && teams.length === 0" class="text-center">No teams found.</p>
-
+ 
     <!-- Modal popup -->
     <div *ngIf="isPopupVisible && selectedTeam" class="modal-backdrop">
       <div class="modal-content p-3">
@@ -51,7 +131,7 @@
         <p><strong>Screening Date:</strong> {{ selectedTeam.screeningDate }}</p>
         <p><strong>Team Lead:</strong> {{ selectedTeam.teamLeadName }}</p>
         <p><strong>Status:</strong> {{ selectedTeam.status }}</p>
-
+ 
         <h5 class="mt-4">Employee Performance</h5>
         <table class="table table-bordered table-sm mt-2" *ngIf="selectedTeam?.employees?.length">
           <thead>
@@ -74,10 +154,11 @@
           </tbody>
         </table>
         <p *ngIf="!selectedTeam.employees?.length">No employee performance data available.</p>
-
+ 
         <button class="btn btn-secondary mt-3" (click)="closePopup()">Close</button>
       </div>
     </div>
   </div>
 </div>
-
+ 
+ 

@@ -6,7 +6,6 @@ import { BrowserModule } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import Swal from 'sweetalert2';
 import { EmployeeScreeningReport } from 'src/app/Models/Team';
-import { TeamScreeningDto } from '../admin-reportcard/admin-reportcard.component';
 @Component({
   selector: 'app-admin-employees',
   templateUrl: './admin-employees.component.html',
