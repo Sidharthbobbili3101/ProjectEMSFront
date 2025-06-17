@@ -13,6 +13,10 @@ export class AdminCourseDetailsComponent implements OnInit {
   course: Course | null = null;
   courseName: string = '';
   showAddModal: boolean = false;
+// <<<<<<< HEAD
+  totalSubCourseDuration: number = 0; // ADD THIS
+// =======
+// >>>>>>> 36abd1b798fde905289a15073290cfe09243b1d2
 
   constructor(
     private employeeService: EmployeeService,
@@ -29,7 +33,11 @@ export class AdminCourseDetailsComponent implements OnInit {
     this.employeeService.getSubcourseByCourseName(courseName).subscribe(
       (data: Course) => {
         this.course = data;
-        console.log(this.course);
+// <<<<<<< HEAD
+        this.calculateTotalSubCourseDuration(); // CALCULATE AFTER FETCH
+// =======
+        // console.log(this.course);
+// >>>>>>> 36abd1b798fde905289a15073290cfe09243b1d2
       },
       (error) => {
         console.error('Error in fetching course details', error);
@@ -37,6 +45,17 @@ export class AdminCourseDetailsComponent implements OnInit {
     );
   }
 
+// <<<<<<< HEAD
+  calculateTotalSubCourseDuration(): void {
+    if (this.course?.subCourses) {
+      this.totalSubCourseDuration = this.course.subCourses.reduce((total, sub) => total + sub.subCourseDuration, 0);
+    } else {
+      this.totalSubCourseDuration = 0;
+    }
+  }
+
+// =======
+// >>>>>>> 36abd1b798fde905289a15073290cfe09243b1d2
   openAddSubCourseModal(): void {
     this.showAddModal = true;
   }
@@ -48,6 +67,10 @@ export class AdminCourseDetailsComponent implements OnInit {
   handleSubCoursesAdded(newSubCourses: SubCourse[]): void {
     if (this.course) {
       this.course.subCourses = [...(this.course.subCourses || []), ...newSubCourses];
+// <<<<<<< HEAD
+      this.calculateTotalSubCourseDuration(); // Recalculate on add
+// =======
+// >>>>>>> 36abd1b798fde905289a15073290cfe09243b1d2
     }
   }
 }

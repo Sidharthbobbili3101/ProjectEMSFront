@@ -31,39 +31,77 @@ export class AdminClientComponent implements OnInit {
   }
 
   onEmployeeClick(employeeName: string, event: MouseEvent): void {
-    // Toggle off if same employee clicked again
-    if (this.hoveredEmployee?.fullName === employeeName) {
-      this.hoveredEmployee = null;
-      return;
+// <<<<<<< HEAD
+  if (this.hoveredEmployee?.fullName === employeeName) {
+    this.hoveredEmployee = null;
+    return;
+  }
+
+  this.hoverPosition = { x: event.clientX, y: event.clientY };
+  this.isLoadingEmployee = true;
+
+  const nameParts = employeeName.split(' ');
+  const firstName = nameParts[0];
+  const lastName = nameParts.slice(1).join(' ');
+
+  this.employeeService.getEmployeeByName(firstName, lastName).subscribe({
+    next: (employee) => {
+      const roleFromArray = employee.roles?.length ? employee.roles[0].roleName : null;
+
+      this.hoveredEmployee = {
+        ...employee,
+        role: roleFromArray || employee.role || 'Not assigned',
+        fullName: employeeName
+      };
+      this.isLoadingEmployee = false;
+    },
+    error: (err) => {
+      console.error('Error fetching employee details:', err);
+      this.hoveredEmployee = {
+        fullName: employeeName,
+        firstName,
+        lastName,
+        error: 'Details not available'
+      };
+      this.isLoadingEmployee = false;
     }
+  });
+// =======
+    // Toggle off if same employee clicked again
+  //   if (this.hoveredEmployee?.fullName === employeeName) {
+  //     this.hoveredEmployee = null;
+  //     return;
+  //   }
 
-    this.hoverPosition = { x: event.clientX, y: event.clientY };
-    this.isLoadingEmployee = true;
+  //   this.hoverPosition = { x: event.clientX, y: event.clientY };
+  //   this.isLoadingEmployee = true;
 
-    const nameParts = employeeName.split(' ');
-    const firstName = nameParts[0];
-    const lastName = nameParts.slice(1).join(' ');
+  //   const nameParts = employeeName.split(' ');
+  //   const firstName = nameParts[0];
+  //   const lastName = nameParts.slice(1).join(' ');
 
-    this.employeeService.getEmployeeByName(firstName, lastName).subscribe({
-      next: (employee) => {
-        this.hoveredEmployee = { ...employee, fullName: employeeName };
-        this.isLoadingEmployee = false;
-      },
-      error: (err) => {
-        console.error('Error fetching employee details:', err);
-        this.hoveredEmployee = {
-          fullName: employeeName,
-          firstName,
-          lastName,
-          error: 'Details not available'
-        };
-        this.isLoadingEmployee = false;
-      }
-    });
-  }
+  //   this.employeeService.getEmployeeByName(firstName, lastName).subscribe({
+  //     next: (employee) => {
+  //       this.hoveredEmployee = { ...employee, fullName: employeeName };
+  //       this.isLoadingEmployee = false;
+  //     },
+  //     error: (err) => {
+  //       console.error('Error fetching employee details:', err);
+  //       this.hoveredEmployee = {
+  //         fullName: employeeName,
+  //         firstName,
+  //         lastName,
+  //         error: 'Details not available'
+  //       };
+  //       this.isLoadingEmployee = false;
+  //     }
+  //   });
+  // }
 
-  formatPhoneNumber(phone: string | number): string {
-    const num = phone.toString();
-    return num.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
-  }
+  // formatPhoneNumber(phone: string | number): string {
+  //   const num = phone.toString();
+  //   return num.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+  // }
+// >>>>>>> 36abd1b798fde905289a15073290cfe09243b1d2
+}
 }

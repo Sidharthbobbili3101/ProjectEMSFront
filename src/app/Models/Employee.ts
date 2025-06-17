@@ -38,4 +38,7 @@ export interface EmployeeDto {
   teamName: string;
   deploymentStatus: string;
   interviewTime: string; // ISO date string
+// <<<<<<< HEAD
+
+  team?: Team;
 }

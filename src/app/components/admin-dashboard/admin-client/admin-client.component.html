@@ -71,7 +71,11 @@
         </div>
         <div class="info-row" *ngIf="hoveredEmployee.phoneNumber">
           <span class="label">Phone:</span>
+<!-- <<<<<<< HEAD -->
+          <span class="value">{{ hoveredEmployee.phoneNumber }}</span>
+<!-- =======
           <span class="value">{{ formatPhoneNumber(hoveredEmployee.phoneNumber) }}</span>
+>>>>>>> 36abd1b798fde905289a15073290cfe09243b1d2 -->
         </div>
         <div class="info-row">
           <span class="label">Experience:</span>
@@ -90,6 +94,12 @@
           <span class="label">Team:</span>
           <span class="value">{{ hoveredEmployee.teamName || 'Not assigned' }}</span>
         </div>
+        <div class="info-row">
+          <span class="label">Role:</span>
+          <span class="value">{{ hoveredEmployee.role || 'Not assigned' }}</span>
+        </div>
+
+<!-- >>>>>>> 36abd1b798fde905289a15073290cfe09243b1d2 -->
       </div>
 
       <p *ngIf="hoveredEmployee.error" class="text-danger error-message">
