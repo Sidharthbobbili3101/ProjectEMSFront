@@ -96,8 +96,8 @@
         <li><a routerLink="/admin-courses" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
                     class="ri-book-open-line"></i>Courses</a></li>
 
-        <li><a routerLink="/register" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-                    class="ri-add-circle-line"></i>Add Employee</a></li>
+        <!-- <li><a routerLink="/register" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
+                    class="ri-add-circle-line"></i>Add Employee</a></li> -->
 
         <li><a routerLink="/add-courses" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                 <i class="fas fa-plus-circle"></i> Add Course</a></li>
@@ -135,8 +135,23 @@
                 <i class="fas fa-calendar-alt"></i> Events</a></li>
         <li><a routerLink="/admin-support-request" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
                 <i class="fas fa-headset"></i> Help and Support</a></li>
-        <li><a routerLink="/admin-settings" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-                    class="ri-settings-3-line"></i> Settings</a></li>
+
+        <li class="has-submenu">
+            <a class="submenu-toggle" (click)="toggleSubMenu($event)">
+                <i class="bi bi-menu-button" style="color: black;"></i>Settings
+                <span [ngClass]="{'rotate': submenuOpen}" class="submenu-icon ri-arrow-down-s-line"></span>
+            </a>
+            <ul style=" margin-left: 25px;" class="submenu"
+                [ngClass]="{'active': submenuOpen || isActiveRoute(['/admin-update-profile', '/admin-reset-password'])}">
+
+                <li><a routerLink="/admin-update-profile" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                        <i class="fa-solid fa-circle-user"></i> Update Profile</a></li>
+
+                <li><a routerLink="/admin-reset-password" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{exact: true}">
+                        <i class="fa-solid fa-lock"></i> Reset Password</a></li>
+            </ul>
+        </li>
         <li>
             <a (click)="openModal()">
                 <i class="ri-logout-circle-r-line" style="color: black;"></i>Logout

@@ -1,138 +1,83 @@
-<!-- For Perticular EmployeeId -->
-
-<!-- <app-admin-navbar></app-admin-navbar>
-
-<div class="admin-reportcard">
-  <h2>Employee Interviews</h2>
-  <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
-  <table *ngIf="interviews.length > 0" class="interview-table">
-    <thead>
-      <tr>
-        <th>Interview ID</th>
-        <th>Date</th>
-        <th>Interviewer</th>
-        <th>Status</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let interview of interviews">
-        <td>{{ interview.id }}</td>
-        <td>{{ interview.date }}</td>
-        <td>{{ interview.interviewer }}</td>
-        <td>{{ interview.status }}</td>
-      </tr>
-    </tbody>
-  </table>
-  <p *ngIf="!errorMessage && interviews.length === 0">No interviews found for this employee.</p>
-</div> -->
-
-
-
 
 <app-admin-navbar></app-admin-navbar>
 
-<!-- <div class="attendance-container">
-  <h2>Employee Screening</h2>
-  <div class="attendance-history">
-    <div class="scrollable-table">
-      <table class="styled-table">
-        <thead>
-          <tr>
-            <th>Interview ID</th>
-            <th>Employee Id</th>
-            <th>Meeting Link</th>
-            <th>Interview Time</th>
-            <th>Interview End Time</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let interview of employeeInterviews">
-            <td>{{ interview.interviewId }}</td>
-            <td>{{ interview.employeeId }}</td>
-            <td><a [href]="interview.meetingLink" target="_blank">Join</a></td>
-            <td>{{ interview.interviewTime }}</td>
-            <td>{{ interview.interviewEndTime }}</td>
-            <td>{{ interview.status }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p *ngIf="employeeInterviews.length === 0">No interviews found.</p>
-  </div>
-</div> -->
-
-
-<!-- <app-rms-navbar></app-rms-navbar> -->
 <div class="container-box">
   <div class="scrollable-table">
-    <h3>Screening and Performance Data</h3>
-    <table class="table table-bordered table-striped table-sm">
+    <h3 class="text-center mb-4">Screening and Performance Data</h3>
+
+    <!-- Error message -->
+    <div *ngIf="errorMessage" class="alert alert-danger text-center">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Team data table -->
+    <table class="table table-bordered table-striped table-sm" *ngIf="teams.length > 0">
       <thead>
         <tr>
-          <th class="text-center" scope="col">Team ID</th>
-          <th class="text-center" scope="col">Screening Date</th>
-          <th class="text-center" scope="col">Team Lead Name</th>
-          <th class="text-center" scope="col">Status</th>
-          <th class="text-center" scope="col">Action</th>
+          <th class="text-center">Team Name</th>
+          <th class="text-center">Screening Date</th>
+          <th class="text-center">Team Lead Name</th>
+          <th class="text-center">Status</th>
+          <th class="text-center">No. of Screenings</th>
+          <th class="text-center">Action</th>
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>TM-101</td>
-          <td>10-12-2024</td>
-          <td>Prabhas</td>
-          <td>Pending</td>
-          <td><button class="view-btn" (click)="viewPerformance('TM-101')">View</button></td>
-        </tr>
-        <tr>
-          <td>TM-104</td>
-          <td>10-12-2024</td>
-          <td>Tarak</td>
-          <td>Completed</td>
-          <td><button class="view-btn" (click)="viewPerformance('TM-104')">View</button></td>
-        </tr>
-        <tr>
-          <td>TM-108</td>
-          <td>10-12-2024</td>
-          <td>Naani</td>
-          <td>Pending</td>
-          <td><button  class="view-btn" (click)="viewPerformance('TM-108')">View</button></td>
+        <tr *ngFor="let team of teams">
+          <td class="text-center">{{ team.teamName }}</td>
+          <td class="text-center">{{ team.screeningDate }}</td>
+          <td class="text-center">{{ team.teamLeadName }}</td>
+          <td class="text-center">
+            <span [ngClass]="{
+              'text-success': team.status === 'Completed',
+              'text-warning': team.status === 'Pending'
+            }">{{ team.status }}</span>
+          </td>
+          <td class="text-center">{{ team.screeningCount }}</td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-info view-btn" (click)="viewPerformance(team)">View</button>
+          </td>
         </tr>
       </tbody>
     </table>
+
+    <!-- No data fallback -->
+    <p *ngIf="!errorMessage && teams.length === 0" class="text-center">No teams found.</p>
+
+    <!-- Modal popup -->
+    <div *ngIf="isPopupVisible && selectedTeam" class="modal-backdrop">
+      <div class="modal-content p-3">
+        <h4 class="mb-3">Performance for {{ selectedTeam.teamName }}</h4>
+        <p><strong>Screening Date:</strong> {{ selectedTeam.screeningDate }}</p>
+        <p><strong>Team Lead:</strong> {{ selectedTeam.teamLeadName }}</p>
+        <p><strong>Status:</strong> {{ selectedTeam.status }}</p>
+
+        <h5 class="mt-4">Employee Performance</h5>
+        <table class="table table-bordered table-sm mt-2" *ngIf="selectedTeam?.employees?.length">
+          <thead>
+            <tr>
+              <th>Employee Name</th>
+              <th>Performance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let emp of selectedTeam.employees">
+              <td>{{ emp.name }}</td>
+              <td [ngClass]="{
+                'text-success': emp.performanceStatus === 'Good',
+                'text-warning': emp.performanceStatus === 'Average',
+                'text-danger': emp.performanceStatus === 'Bad'
+              }">
+                {{ emp.performanceStatus }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p *ngIf="!selectedTeam.employees?.length">No employee performance data available.</p>
+
+        <button class="btn btn-secondary mt-3" (click)="closePopup()">Close</button>
+      </div>
+    </div>
   </div>
 </div>
-
-<!-- Popup Modal -->
-<div class="popup" *ngIf="isPopupVisible">
-  <div class="popup-content">
-    <button class="close-popup-btn" (click)="closePopup()">×</button>
-    <h2>Team Performance Details</h2>
-    <p><strong>Team ID:</strong> {{ selectedTeam?.teamId }}</p>
-    <table class="table table-bordered">
-      <thead>
-        <tr>
-          <th>Employee ID</th>
-          <th>Communication</th>
-          <th>Manual</th>
-          <th>Java</th>
-          <th>selenium</th>
-          <th>OverAll</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let emp of selectedTeam?.employees">
-          <td>{{ emp.id }}</td>
-          <td>{{ emp.communication }}</td>
-          <td>{{ emp.manual }}</td>
-          <td>{{ emp.java }}</td>
-          <td>{{ emp.Selenium }}</td>
-          <td>{{ emp.overall }}</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
 

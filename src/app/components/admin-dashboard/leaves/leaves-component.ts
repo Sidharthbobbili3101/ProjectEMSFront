@@ -30,6 +30,10 @@ export class LeavesComponentComponent implements OnInit {
   tickIcon: SafeHtml;
   errorIcon: SafeHtml;
   isSuccess: boolean;
+
+allLeaves: Leave[] = [];
+
+
   constructor(
     private leaveService: EmployeeService,
     private sanitizer: DomSanitizer
@@ -194,8 +198,8 @@ export class LeavesComponentComponent implements OnInit {
   loadAllLeaves(): void {
     this.leaveService.getAllLeaves().subscribe(
       (data: Leave[]) => {
-        this.leaves = data;
-        this.filterLeaves(); // Apply default filter
+        this.allLeaves = data;
+      this.filteredLeaves = data;  // Apply default filter
       },
       (error: any) => {
         console.log('error in fetching leaves ', error);

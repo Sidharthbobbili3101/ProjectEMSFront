@@ -4,7 +4,7 @@ import { AdminCoursesComponent } from './components/admin-dashboard/admin-course
 import { AdminDashboardComponent } from './components/admin-dashboard/admin-dashboard/admin-dashboard.component';
 import { AdminProfileComponent } from './components/admin-dashboard/admin-profile/admin-profile.component';
 import { AdminPurchaseHistoryComponent } from './components/admin-dashboard/admin-purchase-history/admin-purchase-history.component';
-import { AdminSettingsComponent } from './components/admin-dashboard/admin-settings/admin-settings.component';
+// import { AdminSettingsComponent } from './components/admin-dashboard/admin-settings/admin-settings.component';
 import { NotFoundComponent } from './components/common/not-found/not-found.component';
 import { InstructorAddCoursesComponent } from './components/admin-dashboard/instructor-add-courses/instructor-add-courses.component';
 import { InstructorCoursesComponent } from './components/instructor-dashboard/instructor-courses/instructor-courses.component';
@@ -12,7 +12,6 @@ import { InstructorDashboardComponent } from './components/instructor-dashboard/
 import { InstructorEarningsComponent } from './components/instructor-dashboard/instructor-earnings/instructor-earnings.component';
 import { InstructorProfileComponent } from './components/instructor-dashboard/instructor-profile/instructor-profile.component';
 import { InstructorPurchaseHistoryComponent } from './components/instructor-dashboard/instructor-purchase-history/instructor-purchase-history.component';
-import { InstructorSettingsComponent } from './components/instructor-dashboard/instructor-settings/instructor-settings.component';
 import { InstructorWithdrawComponent } from './components/instructor-dashboard/instructor-withdraw/instructor-withdraw.component';
 import { AboutPageComponent } from './components/pages/about-page/about-page.component';
 import { BecomeAnInstrutorPageComponent as BecomeAnInstructorPageComponent } from './components/pages/become-an-instrutor-page/become-an-instrutor-page.component';
@@ -138,9 +137,7 @@ import { RmsDailyStatusComponent } from './components/rms_component/rms-daily-st
 import { RmsEmployeeDataComponent } from './components/rms_component/rms-employee-data/rms-employee-data.component';
 import { RmsScreeningsComponent } from './components/rms_component/rms-screenings/rms-screenings.component';
 import { RmsTrainingDetailsComponent } from './components/rms_component/rms-training-details/rms-training-details.component';
-import { BdmResetpasswordComponent} from './components/bdm_component/bdm-resetpassword/bdm-resetpassword.component';
-import { BdmUpdateprofileComponent } from './components/bdm_component/bdm-updateprofile/bdm-updateprofile.component';
-import { Title } from '@angular/platform-browser';
+
 
 
 
@@ -329,8 +326,13 @@ const routes: Routes = [
     component: AdminPurchaseHistoryComponent,
   },
   {
-    path: 'admin-settings',
-    component: AdminSettingsComponent,
+    path: 'admin-update-profile',
+    component: AdminUpdateprofileComponent,
+    canActivate: [adminGuard],
+  },
+  {
+    path: 'admin-reset-password',
+    component: AdminResetPasswordComponent,
     canActivate: [adminGuard],
   },
   {
@@ -577,6 +579,11 @@ const routes: Routes = [
     canActivate: [adminGuard],
   },
   {
+    path: 'instructor-course-details/:courseName',
+    component: CourseDetailModalComponent,
+    canActivate: [TeamLeadGuard],
+  },
+  {
     path: 'add-team',
     component: AddTeamComponent,
     canActivate: [adminGuard],
@@ -612,8 +619,13 @@ const routes: Routes = [
     canActivate: [TeamLeadGuard],
   },
   {
-    path: 'instructor-settings',
-    component: InstructorSettingsComponent,
+    path: 'instructor-updateprofile',
+    component: InstructorUpdateprofileComponent,
+    canActivate: [TeamLeadGuard],
+  },
+  {
+    path: 'instructor-resetpassword',
+    component: InstructorResetpasswordComponent,
     canActivate: [TeamLeadGuard],
   },
   {

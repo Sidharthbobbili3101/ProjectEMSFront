@@ -191,4 +191,16 @@ getEmployeeDetails() {
   );
 }
 
+settingsSubmenuOpen = false;
+
+toggleSettingsSubMenu(event: Event) {
+  event.preventDefault();
+  this.settingsSubmenuOpen = !this.settingsSubmenuOpen;
+}
+
+// // Optional helper to keep submenu open on reload if route is active
+// isActiveRoute(routes: string[]): boolean {
+//   return routes.some(route => this.router.url.includes(route));
+// }
+
 }

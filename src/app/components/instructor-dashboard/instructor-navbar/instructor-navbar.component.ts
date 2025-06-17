@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AuthService } from 'src/app/auth/auth.service';
 import { EmployeeService } from 'src/app/employee.service';
 
@@ -10,60 +11,78 @@ import { EmployeeService } from 'src/app/employee.service';
 export class InstructorNavbarComponent implements OnInit {
   employeeId: string;
   error!: string;
-  photoUrl: string | null = null; // Initialize as null
+  photoUrl: string | null = null;
   isLoading: boolean = false;
   currentTime: string = '';
-
-
+  submenuOpen = false;
   switcherClassApplied = false;
   sidebarSwitcherClassApplied = false;
-  activeSubMenu: string | null = null;
+
+  teamsCoursesOpen = false;
+  requestsOpen = false;
 
   constructor(
     private auth: AuthService,
-    private employeeService: EmployeeService
+    private employeeService: EmployeeService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
     this.employeeId = this.auth.getEmployeeId();
-    this.updateTime(); // Initialize the time display
-    setInterval(() => this.updateTime(), 1000); // Update time every second
+    this.updateTime();
+    setInterval(() => this.updateTime(), 1000);
 
-
-    // Attempt to retrieve the photo URL from local storage
     const cachedPhotoUrl = localStorage.getItem('photoUrl');
     if (cachedPhotoUrl) {
       this.photoUrl = cachedPhotoUrl;
     } else {
-      this.loadPhoto(); // Load the photo if not cached
+      this.loadPhoto();
     }
   }
 
-  toggleSubMenu(menuName: string) {
-    this.activeSubMenu = this.activeSubMenu === menuName ? null : menuName;
+  updateTime(): void {
+    const now = new Date();
+    this.currentTime = now.toLocaleTimeString();
   }
+
+  toggleSubMenu(event: Event): void {
+    event.preventDefault();
+    this.submenuOpen = !this.submenuOpen;
+  }
+
+  toggleTeamsCourses(): void {
+    this.teamsCoursesOpen = !this.teamsCoursesOpen;
+  }
+
+  toggleRequests(): void {
+    this.requestsOpen = !this.requestsOpen;
+  }
+
+  isActiveRoute(routes: string[]): boolean {
+    return routes.some(route => this.router.isActive(route, false));
+  }
+
   logout(): void {
     this.auth.userLogout();
-    localStorage.removeItem('photoUrl'); // Clear photo URL from cache on logout
+    localStorage.removeItem('photoUrl');
   }
 
-
-  switcherToggleClass() {
+  switcherToggleClass(): void {
     this.switcherClassApplied = !this.switcherClassApplied;
   }
 
-  sidebarSwitcherToggleClass() {
+  sidebarSwitcherToggleClass(): void {
     this.sidebarSwitcherClassApplied = !this.sidebarSwitcherClassApplied;
   }
 
-  onFileSelected(event: any) {
+  onFileSelected(event: any): void {
     const file: File = event.target.files[0];
     if (file) {
       if (file.type === 'image/jpeg' || file.type === 'image/png') {
         const reader = new FileReader();
         reader.onload = () => {
           this.photoUrl = reader.result as string;
-          localStorage.setItem('photoUrl', this.photoUrl); // Update cache with new photo URL
+          localStorage.setItem('photoUrl', this.photoUrl);
         };
         reader.readAsDataURL(file);
         this.uploadFile(file);
@@ -71,22 +90,20 @@ export class InstructorNavbarComponent implements OnInit {
         alert('Only JPEG and PNG files are allowed.');
       }
     } else {
-      console.error('No file selected.');
-      this.photoUrl = null; // Clear photo URL if no file is selected
+      this.photoUrl = null;
       alert('No file selected.');
     }
   }
 
-
-  uploadFile(file: File) {
+  uploadFile(file: File): void {
     this.isLoading = true;
     this.employeeService.uploadFile(this.employeeId, file).subscribe(
       (response) => {
-        console.log('Upload successful: ', response);
+        console.log('Upload successful:', response);
         this.isLoading = false;
       },
       (error) => {
-        console.error('Upload failed: ', error);
+        console.error('Upload failed:', error);
         alert('Upload failed!');
         this.isLoading = false;
       }
@@ -100,20 +117,16 @@ export class InstructorNavbarComponent implements OnInit {
         const reader = new FileReader();
         reader.onload = () => {
           this.photoUrl = reader.result as string;
-          localStorage.setItem('photoUrl', this.photoUrl); // Cache the photo URL
+          localStorage.setItem('photoUrl', this.photoUrl);
           this.isLoading = false;
         };
         reader.readAsDataURL(data);
       },
       (error: any) => {
         console.error('Error loading photo:', error);
-        this.photoUrl = null; // Clear photo URL on error
+        this.photoUrl = null;
         this.isLoading = false;
       }
     );
   }
-  private updateTime(): void {
-    const now = new Date();
-    this.currentTime = now.toLocaleTimeString();
-}
 }

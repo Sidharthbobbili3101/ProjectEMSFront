@@ -56,7 +56,8 @@ import { AdminNavbarComponent } from './components/admin-dashboard/admin-navbar/
 import { AdminProfileComponent } from './components/admin-dashboard/admin-profile/admin-profile.component';
 import { AdminCoursesComponent } from './components/admin-dashboard/admin-courses/admin-courses.component';
 import { AdminPurchaseHistoryComponent } from './components/admin-dashboard/admin-purchase-history/admin-purchase-history.component';
-import { AdminSettingsComponent } from './components/admin-dashboard/admin-settings/admin-settings.component';
+
+// import { AdminSettingsComponent } from './components/admin-dashboard/admin-settings/admin-settings.component';
 import { UserDashboardComponent } from './components/user-dashboard/user-dashboard/user-dashboard.component';
 import { UserNavbarComponent } from './components/user-dashboard/user-navbar/user-navbar.component';
 import { UserCoursesComponent } from './components/user-dashboard/user-courses/user-courses.component';
@@ -72,7 +73,6 @@ import { InstructorProfileComponent } from './components/instructor-dashboard/in
 import { InstructorPurchaseHistoryComponent } from './components/instructor-dashboard/instructor-purchase-history/instructor-purchase-history.component';
 import { InstructorEarningsComponent } from './components/instructor-dashboard/instructor-earnings/instructor-earnings.component';
 import { InstructorWithdrawComponent } from './components/instructor-dashboard/instructor-withdraw/instructor-withdraw.component';
-import { InstructorSettingsComponent } from './components/instructor-dashboard/instructor-settings/instructor-settings.component';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 
 import { AuthInterceptor } from './auth/interceptor/auth-interceptor.interceptor';
@@ -189,10 +189,21 @@ import { RmsBDMTappingsComponent } from './components/rms_component/rms-bdm-tapp
 import { RmsTrainingDetailsComponent } from './components/rms_component/rms-training-details/rms-training-details.component';
 import { RmsDailyStatusComponent } from './components/rms_component/rms-daily-status/rms-daily-status.component';
 import { RmsClientDetailsComponent } from './components/rms_component/rms-client-details/rms-client-details.component';
+// <<<<<<< HEAD
 import { BdmUpdateprofileComponent } from './components/bdm_component/bdm-updateprofile/bdm-updateprofile.component';
 import { BdmResetpasswordComponent } from './components/bdm_component/bdm-resetpassword/bdm-resetpassword.component';
+// import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
+// import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
 
 
+// =======
+import { InstructorSubCoursesComponent } from './components/instructor-dashboard/instructor-sub-courses/instructor-sub-courses.component';
+import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
+import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
+import { InstructorUpdateprofileComponent } from './components/instructor-dashboard/instructor-updateprofile/instructor-updateprofile.component';
+import { InstructorResetpasswordComponent } from './components/instructor-dashboard/instructor-resetpassword/instructor-resetpassword.component';
+import { AdminSubCoursesComponent } from './components/admin-dashboard/admin-sub-courses/admin-sub-courses.component';
+// >>>>>>> 4d2de7b36b69ae533be06ec9537d8689e8d53b85
 
 
 //import { DialogContentComponent } from '../dialog-content/dialog-content.component'; // Only keep this if you actually use it.
@@ -249,7 +260,8 @@ import { BdmResetpasswordComponent } from './components/bdm_component/bdm-resetp
     AdminProfileComponent,
     AdminCoursesComponent,
     AdminPurchaseHistoryComponent,
-    AdminSettingsComponent,
+    AdminUpdateprofileComponent,
+    AdminResetPasswordComponent,
     UserDashboardComponent,
     UserNavbarComponent,
     UserCoursesComponent,
@@ -265,7 +277,6 @@ import { BdmResetpasswordComponent } from './components/bdm_component/bdm-resetp
     InstructorPurchaseHistoryComponent,
     InstructorEarningsComponent,
     InstructorWithdrawComponent,
-    InstructorSettingsComponent,
     TeamDetailsComponent,
     AdminEmployeesComponent,
     TeamleadEmployeesComponent,
@@ -362,8 +373,18 @@ import { BdmResetpasswordComponent } from './components/bdm_component/bdm-resetp
           RmsTrainingDetailsComponent,
           RmsDailyStatusComponent,
           RmsClientDetailsComponent,
+// <<<<<<< HEAD
           BdmUpdateprofileComponent,
           BdmResetpasswordComponent,
+// =======
+          InstructorSubCoursesComponent,
+          AdminResetPasswordComponent,
+          AdminUpdateprofileComponent,
+
+          InstructorUpdateprofileComponent,
+          InstructorResetpasswordComponent,
+          AdminSubCoursesComponent,
+// >>>>>>> 4d2de7b36b69ae533be06ec9537d8689e8d53b85
   ],
   imports: [
     MatDialogModule,

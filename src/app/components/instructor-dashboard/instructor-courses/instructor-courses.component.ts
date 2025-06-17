@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { Course } from 'src/app/Models/Course'; // Ensure Course model import path is correct
+import { Course } from 'src/app/Models/Course';
 import { EmployeeService } from 'src/app/employee.service';
 import { AuthService } from 'src/app/auth/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-instructor-courses',
@@ -11,23 +12,33 @@ import { AuthService } from 'src/app/auth/auth.service';
 export class InstructorCoursesComponent implements OnInit {
   employeeId: string = '';
   courses: Course[] = [];
-  error: string;
-  
-  constructor(private employeeService: EmployeeService, private auth: AuthService) { }
+  error: string = '';
+
+  constructor(
+    private employeeService: EmployeeService,
+    private auth: AuthService,
+    private router: Router
+  ) {}
+
   ngOnInit(): void {
     this.employeeId = this.auth.getEmployeeId();
     this.getCourses();
-    this.employeeId= this.auth.getEmployeeId();
   }
 
-  getCourses(): void {
-    this.employeeService.getCourses(this.employeeId).subscribe(
-      (data: Set<Course>) => {
-        this.courses = Array.from(data);
-      },
-      (error) => {
-        this.error = error.message;
-      }
-    );
+ getCourses(): void {
+  this.employeeService.getCourses(this.employeeId).subscribe(
+    (res: Set<Course>) => {
+      this.courses = Array.from(res);  // convert Set to array
+    },
+    (error: any) => {
+      this.error = 'Error fetching courses';
+      console.error(error);
+    }
+  );
+}
+
+
+  goToCourseDetail(courseName: string): void {
+    this.router.navigate(['/instructor-course-details', courseName]);
   }
 }

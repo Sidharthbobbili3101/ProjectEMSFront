@@ -9,4 +9,5 @@ export interface Rms_Interview {
   interviewStatus: string;  // This will be "Pending" or another status
   teamLeadId: string;  // teamLeadId is used as a foreign key reference
   employeePackage?: string;
+  companyId: number;
 }

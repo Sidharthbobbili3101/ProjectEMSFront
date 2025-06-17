@@ -14,4 +14,9 @@ export class BdmClient {
   referencePerson: string;
   clientName: any;
   clientLocation: any;
+  countryCode: any;
+
+  employees?: string[] = [];
+  interviewStatus?: string[] = [];
+  date?: string = '';
 }

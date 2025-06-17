@@ -95,49 +95,48 @@
       <div class="scrollable-table ">
         <table class="table table-bordered table-striped table-sm">
           <thead>
-            <tr>
-              <th class="text-center" style="color: white;" scope="col">Subject</th>
-              <th class="text-center" style="color: white;" scope="col">Date and Time</th>
-              <th class="text-center" style="color: white;" scope="col">Highlights</th>
-              <th class="text-center" style="color: white;" scope="col">Actions</th>
+  <tr>
+    <th class="text-center" style="color: white;" scope="col">Subject</th>
+    <th class="text-center" style="color: white;" scope="col">Date and Time</th>
+    <th class="text-center" style="color: white;" scope="col">Highlights</th>
+    <th class="text-center" style="color: white;" scope="col">Status</th>
+    <th class="text-center" style="color: white;" scope="col">Actions</th>
+  </tr>
+</thead>
+<tbody>
+  <tr *ngFor="let event of events">
+    <td class="text-center">{{ event.subject }}</td>
+    <td class="text-center">{{ event.dateTime }}</td>
+    <td class="text-center">
+      <span *ngIf="isHighlighting(event.dateTime)" class="stars-container">
+        <span class="blinking-star">&#9733;</span>
+        <span class="blinking-star">&#9733;</span>
+        <span class="blinking-star">&#9733;</span>
+        <span class="blinking-star">&#9733;</span>
+        <span class="blinking-star">&#9733;</span>
+      </span>
+    </td>
+    <td class="text-center">
+      <span [ngClass]="{
+        'text-success': event.status === 'COMPLETED',
+        'text-primary': event.status === 'INPROGRESS',
+        'text-danger': event.status === 'CANCELLED',
+        'text-warning': event.status === 'YET_TO_BE'
+      }">
+        {{ event.status }}
+      </span>
+    </td>
+    <td class="text-center">
+      <a (click)="fetchAndShowEvent(event.eventId)" title="View More" style="padding: 6px 12px;" class="btn-primary me-2">
+        <i class="fas fa-eye"></i>
+      </a>
+      <a (click)="openEditModal(event.eventId)" title="Edit" style="padding: 6px 12px;" class="btn-warning">
+        <i class="fas fa-edit"></i>
+      </a>
+    </td>
+  </tr>
+</tbody>
 
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let event of events">
-
-
-              <!-- <td class="text-center" (mousemove)="showTooltip(event, $event)" (mouseleave)="hideTooltip()">
-                {{ event.subject }}
-              </td> -->
-              <td class="text-center">
-                {{ event.subject }}
-              </td>
-              <td class="text-center">{{ event.dateTime }}</td>
-              <td class="text-center">
-                <span *ngIf="isHighlighting(event.dateTime)" class="stars-container">
-                  <span class="blinking-star">&#9733;</span>
-                  <span class="blinking-star">&#9733;</span>
-                  <span class="blinking-star">&#9733;</span>
-                  <span class="blinking-star">&#9733;</span>
-                  <span class="blinking-star">&#9733;</span>
-                </span>
-              </td>
-              <td class="text-center">
-                <a (click)="fetchAndShowEvent(event.eventId)" title="View More" style="padding: 6px 12px;" class="btn-primary me-2">
-                  <i class="fas fa-eye"></i>
-                </a>
-                <!-- <a (click)="gotoEventUpdate(event.eventId)" title="Edit" style=" padding: 6px 12px;" class="  btn-warning ">
-                  <i class="fas fa-edit"></i> 
-                </a> -->
-                <a (click)="openEditModal(event.eventId)" title="Edit" style="padding: 6px 12px;" class="btn-warning">
-                  <i class="fas fa-edit"></i>
-                </a>
-          
-            
-              </td>
-            </tr>
-          </tbody>
 
         </table>
 
@@ -155,8 +154,6 @@
 </div>
 
 
-
-<!-- Modal -->
 <div class="modal" tabindex="-1" [ngClass]="{ show: isModalOpen }" *ngIf="isModalOpen" 
 style="position: fixed; ">
   <div class="modal-dialog">
@@ -208,6 +205,23 @@ style="position: fixed; ">
             <small class="text-danger" *ngIf="eventForm.get('dateTime')?.invalid && eventForm.get('dateTime')?.touched">
               Date and Time is required.
             </small>
+          </div>
+          <!-- Status -->
+          <div class="form-group form-inline">
+            <label for="status" class="form-label-inline">Status:</label>
+            <div class="input-group">
+            <select id="status" formControlName="status" class="form-control form-control-inline" required>
+              <option value="" disabled>Select Status</option>
+              <option value="INPROGRESS">Inprogress</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="YET_TO_BE">Yet to be</option>
+              <option value="CANCELLED">Cancelled</option>
+            </select>
+        
+              <div class="validation-msg" *ngIf="eventForm.get('status')?.invalid && eventForm.get('status')?.touched">
+                <small class="text-danger">Status is required.</small>
+              </div>
+            </div>
           </div>
 
           <div class="d-flex justify-content-center mt-3">

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Employee } from 'src/app/Models/Employee';
+import { Employee, EmployeeDto } from 'src/app/Models/Employee';
 import { AuthService } from 'src/app/auth/auth.service';
 import { EmployeeService } from 'src/app/employee.service';
 import Swal from 'sweetalert2';
@@ -92,45 +92,74 @@ export class TesterEmployeesComponent {
   }
 
   showEmployeeDetails(emp: any) {
-    Swal.fire({
-      title: 'Employee Details', // Title text (without any extra styling)
-      html: `
-        <div style="text-align: center; margin-top: 10px;">
-          <p><strong>Employee ID:</strong> ${emp.employeeId}</p>
-          <p><strong>Full Name:</strong> ${emp.firstName} ${emp.lastName}</p>
-          <p><strong>Address:</strong> ${emp.address}</p>
-          <p><strong>Email:</strong> ${emp.employeeEmail}</p>
-          <p><strong>Phone Number:</strong> ${emp.phoneNumber}</p>
-          <p><strong>Employee Role:</strong> 
-            ${emp.roles
-          ?.map((role: { roleName: string }) => role.roleName)
-          .join(', ') || 'N/A'
+    this.employeeService.getLatestEmployeePerformances(emp.employeeId).subscribe(
+      (data: EmployeeDto[]) => {
+        if (!data || data.length === 0) {
+          // Handle empty array: show only basic employee info
+          Swal.fire({
+            title: 'Employee Details',
+            html: `
+              <div style="text-align: left;">
+                <p><strong>Employee ID:</strong> ${emp.employeeId}</p>
+                <p><strong>Name:</strong> ${emp.firstName} ${emp.lastName}</p>
+                <p><strong>Email:</strong> ${emp.employeeEmail}</p>
+                <p><strong>Phone:</strong> ${emp.phoneNumber}</p>
+                <p><strong>Team:</strong> ${emp.team?.teamName || 'N/A'}</p>
+                <p><strong>Role:</strong> ${emp.roles?.map((r: any) => r.roleName).join(', ')}</p>
+                <hr>
+                <h5>No screening report available.</h5>
+              </div>
+            `,
+            showCloseButton: true,
+            confirmButtonText: 'Close',
+            customClass: {
+              popup: 'custom-popup',
+            }
+          });
+          return;
         }
-          </p>
-          <p><strong>Employee Status:</strong> ${emp.status}</p>
-        </div>
-      `,
-      showConfirmButton: true,
-      confirmButtonText: 'Close',
-      showCloseButton: true, // Remove the X button
-      icon: undefined, // Removes the default icon
-      customClass: {
-        popup: 'custom-popup', // Custom class for the popup container
+  
+        const performanceData = data[0];
+        const hasPerformanceData =
+          performanceData.deploymentStatus !== null &&
+          performanceData.interviewTime !== null;
+  
+        let htmlContent = `
+          <div style="text-align: left;">
+            <p><strong>Employee ID:</strong> ${performanceData.employeeId}</p>
+            <p><strong>Name:</strong> ${performanceData.firstName} ${performanceData.lastName}</p>
+            <p><strong>Email:</strong> ${performanceData.employeeEmail}</p>
+            <p><strong>Phone:</strong> ${performanceData.phoneNumber}</p>
+            <p><strong>Team:</strong> ${performanceData.teamName || 'N/A'}</p>
+            <p><strong>Job Role:</strong> ${performanceData.jobRole}</p>
+        `;
+  
+        if (hasPerformanceData) {
+          htmlContent += `
+            <hr>
+            <h5>Latest Screening Report</h5>
+            <p><strong>Deployment Status:</strong> ${performanceData.deploymentStatus}</p>
+            <p><strong>Screening Date:</strong> ${performanceData.interviewTime?.split('T')[0]}</p>
+            <p><strong>Status:</strong> ${performanceData.status}</p>
+          `;
+        }
+  
+        htmlContent += `</div>`;
+  
+        Swal.fire({
+          title: 'Employee Details',
+          html: htmlContent,
+          showCloseButton: true,
+          confirmButtonText: 'Close',
+          customClass: {
+            popup: 'custom-popup',
+          }
+        });
       },
-      didOpen: () => {
-        // Apply custom styles to the title and remove padding from the title div
-        const swalTitle = document.querySelector('.swal2-title');
-        if (swalTitle) {
-          swalTitle.setAttribute('style', 'padding: 15px; background-color: #4caf50; color: white;  text-align: center;');
-        }
-
-        // Apply inline styles after the modal has opened to remove padding from the body
-        const modalBody = document.querySelector('.swal2-html-container');
-        if (modalBody) {
-          modalBody.setAttribute('style', 'padding: 0 !important; margin: 0 !important;');
-        }
-      },
-    });
+      (error) => {
+        console.error('Error fetching performance data:', error);
+        Swal.fire('Error', 'Could not load performance details.', 'error');
+      }
+    );
   }
-
 }

@@ -1,6 +1,10 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { Course } from 'src/app/Models/Course';
+// course-detail-modal.component.ts
 
+import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { EmployeeService } from 'src/app/employee.service';
+import { Course } from 'src/app/Models/Course';
+import { SubCourse } from 'src/app/Models/SubCourse';
 
 @Component({
   selector: 'app-course-detail-modal',
@@ -8,19 +12,44 @@ import { Course } from 'src/app/Models/Course';
   styleUrls: ['./course-detail-modal.component.scss']
 })
 export class CourseDetailModalComponent implements OnInit {
-  @Input() course: Course | null = null;
-  isOpen = false;
+  course: Course | null = null;
+  courseName: string = '';
+  showAddModal: boolean = false;
 
-  constructor() {}
+  constructor(
+    private employeeService: EmployeeService,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {}
 
-  ngOnInit(): void {}
-
-  openModal(course: Course): void {
-    this.course = course;
-    this.isOpen = true;
+  ngOnInit(): void {
+    this.courseName = this.route.snapshot.params['courseName'];
+    this.getCourseDetails(this.courseName);
   }
 
-  closeModal(): void {
-    this.isOpen = false;
+  getCourseDetails(courseName: string): void {
+    this.employeeService.getSubCourseByCourseName(courseName).subscribe(
+      (data: Course) => {
+        this.course = data;
+        console.log(this.course);
+      },
+      (error) => {
+        console.error('Error in fetching course details', error);
+      }
+    );
+  }
+
+  openAddSubCourseModal(): void {
+    this.showAddModal = true;
+  }
+
+  closeAddModal(): void {
+    this.showAddModal = false;
+  }
+
+  handleSubCoursesAdded(newSubCourses: SubCourse[]): void {
+    if (this.course) {
+      this.course.subCourses = [...(this.course.subCourses || []), ...newSubCourses];
+    }
   }
 }

@@ -1,5 +1,6 @@
 // src/app/models/team.model.ts
 import { Course } from "./Course";
+import { EmployeeInterview } from "./EmplopyeeInterview";
 import { Employee } from "./Employee";
 
 export interface Team {
@@ -15,9 +16,37 @@ export interface Team {
 
   // Method to get the number of employees in the team
   getEmployeeCount(): number;
+
+  interview:EmployeeInterview[];
+
+    screeningDate?: string;
+    status?: string;
+    teamLeadName?: string;
 }
 
 // Sample implementation for the method
 export function getEmployeeCount(this: Team): number {
   return this.employee.length; // Returns the number of employees
+}
+
+// models/TeamScreeningDto.ts
+export interface TeamScreeningDto {
+  teamName: string;
+  screeningDate: string;
+  teamLeadName: string;
+  status: string;
+  screeningCount: number;
+  employees: EmployeePerformanceDto[];
+}
+
+export interface EmployeePerformanceDto {
+  name: string;
+  performanceStatus: 'Good' | 'Average' | 'Bad';
+}
+
+export interface EmployeeScreeningReport {
+  performanceStatus: 'Good' | 'Average' | 'Bad';
+  screeningDate: string;
+  status: string;
+  teamLeadName: string;
 }

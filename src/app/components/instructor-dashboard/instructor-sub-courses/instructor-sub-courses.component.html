@@ -1,0 +1,29 @@
+<div class="modal-overlay" *ngIf="true">
+  <div class="modal-container">
+    <h3 class="modal-title text-center">Add SubCourses</h3>
+
+    <div *ngIf="availableSubcourses.length === 0" class="text-center mt-3">
+      <p>No available subcourses to add.</p>
+    </div>
+
+    <form *ngIf="availableSubcourses.length > 0" (ngSubmit)="addSelectedSubcourses()">
+      <div class="checkbox-group">
+        <div *ngFor="let sub of availableSubcourses" class="checkbox-item">
+          <label>
+            <input
+              type="checkbox"
+              [value]="sub"
+              (change)="onCheckboxChange($event, sub)"
+            />
+            {{ sub.subCourseName }} - {{ sub.subCourseDuration }} days
+          </label>
+        </div>
+      </div>
+
+      <div class="button-group text-center mt-3">
+        <button type="submit" class="btn btn-success">Add Selected</button>
+        <button type="button" class="btn btn-secondary ml-2" (click)="close.emit()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

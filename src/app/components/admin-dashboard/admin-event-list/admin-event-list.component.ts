@@ -33,6 +33,7 @@ export class AdminEventListComponent implements OnInit {
   errorIcon: SafeHtml;
   isSuccess: boolean;
 
+  updatingTeam: boolean = false;
 
 
   constructor(private router: Router,
@@ -52,16 +53,17 @@ export class AdminEventListComponent implements OnInit {
     this.addEventForm = this.fb.group({
       subject: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30), this.noDirtyDataValidator()]],
       description: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(100)]],
-      dateTime: ['', Validators.required]
+      dateTime: ['', Validators.required],
+      status: ['', Validators.required]
     });
 
     this.eventForm = this.fb.group({
       subject: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30), this.noDirtyDataValidator()]],
       description: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(100)]],
       dateTime: [new Date(), Validators.required],
+      status: ['', Validators.required]
 
     });
-
 
     this.loadSupportRequests();
     this.gotoAllEvents();
@@ -100,7 +102,6 @@ export class AdminEventListComponent implements OnInit {
     }
   }
 
-
   loadSupportRequests(): void {
     this.employeeService.getAllEvents().subscribe(
       (events: any[]) => {
@@ -132,39 +133,42 @@ export class AdminEventListComponent implements OnInit {
   //   }
   // }
 
-  openEditModal(eventId: number): void {
-    this.eventId = eventId; // Set eventId here
-    const event = this.events.find(e => e.eventId === eventId);
+  private transformStatus(status: string): string {
+  if (!status) return status;
+  
+  return status.toUpperCase().replace(' ', '_');
+}
 
-    if (event) {
-      // Convert the string date "18-12-2024 16:01:00" into a Date object
-      const dateParts = event.dateTime.split(' ');
-      const dateArr = dateParts[0].split('-');
-      const timeArr = dateParts[1].split(':');
+openEditModal(eventId: number): void {
+  this.eventId = eventId;
+  const event = this.events.find(e => e.eventId === eventId);
 
-      const formattedDate = new Date(
-        `${dateArr[2]}-${dateArr[1]}-${dateArr[0]}T${timeArr[0]}:${timeArr[1]}:${timeArr[2]}`
-      );
+  if (event) {
+    const dateParts = event.dateTime.split(' ');
+    const dateArr = dateParts[0].split('-');
+    const timeArr = dateParts[1].split(':');
 
-      // Format the dateTime to the correct format (yyyy-MM-ddTHH:mm)
-      const formattedDateTime = this.datePipe.transform(formattedDate, 'yyyy-MM-ddTHH:mm');
+    const formattedDate = new Date(
+      `${dateArr[2]}-${dateArr[1]}-${dateArr[0]}T${timeArr[0]}:${timeArr[1]}:${timeArr[2]}`
+    );
 
-      this.eventForm.setValue({
-        subject: event.subject || '',
-        description: event.description || '',
-        dateTime: formattedDateTime || ''
-      });
+    const formattedDateTime = this.datePipe.transform(formattedDate, 'yyyy-MM-ddTHH:mm');
+    const formattedStatus = this.transformStatus(event.status);
 
-      this.isModalOpen = true;
-    }
+    this.eventForm.setValue({
+      subject: event.subject || '',
+      description: event.description || '',
+      dateTime: formattedDateTime || '',
+      status: formattedStatus || '',
+    });
+
+    this.isModalOpen = true;
   }
-
+}
 
   closeModal(): void {
     this.isModalOpen = false;
   }
-
-
 
 
   gotoEvent(eventId: number) {
@@ -200,31 +204,42 @@ export class AdminEventListComponent implements OnInit {
   // }
 
 
-
   updateEvent(): void {
-    if (this.eventForm.valid) {
-      this.event = this.eventForm.value;
-      this.employeeService.updateEvent(this.eventId, this.event).subscribe(
-        (data: any) => {
-          console.log("Event updated successfully", data);
-          this.showSuccess("Event updated successfully!");
+  if (this.eventForm.valid) {
+    const updatedEvent = {
+      ...this.eventForm.value,
+      status: this.eventForm.value.status.toUpperCase().replace(' ', '_')
+    };
 
-          this.loadSupportRequests();
-          this.gotoAllEvents();
-          this.eventForm.reset();
-          this.closeModal();
-        },
-        (error: any) => {
-          console.error("Error updating event:", error);
-          this.showError("Failed to update the event. Please try again.");
-        }
-      );
-    } else {
-      console.warn("Invalid form data. Please correct errors.");
-      this.showError("Please fill the form correctly.");
-    }
+    console.log("Updating event with:", updatedEvent);
+
+    this.employeeService.updateEvent(this.eventId, updatedEvent).subscribe(
+      (response: any) => {
+        console.log("Update successful, response:", response);
+        
+        
+        this.employeeService.getAllEvents().subscribe(
+          (freshEvents: any[]) => {
+            this.events = freshEvents;
+            this.formatDateTimes();
+            this.showSuccess("Event updated successfully!");
+            this.closeModal();
+          },
+          (error) => {
+            console.error("Error refreshing events:", error);
+            this.showError("Event updated but failed to refresh list");
+          }
+        );
+      },
+      (error) => {
+        console.error("Error updating event:", error);
+        this.showError("Failed to update the event. Please try again.");
+      }
+    );
+  } else {
+    this.showError("Please fill the form correctly.");
   }
-
+}
 
   showError(message: string) {
     this.popupType = 'error';
@@ -296,6 +311,7 @@ export class AdminEventListComponent implements OnInit {
           <p><b>Subject:</b> ${this.event.subject}</p>
           <p><b>Date and Time:</b> ${this.event.dateTime}</p>
           <p><b>Description:</b> ${this.event.description || 'No description available'}</p>
+          <p><b>Status:</b> ${this.event.status}</p>
         `,
         showConfirmButton: true,
         confirmButtonText: 'Close',
