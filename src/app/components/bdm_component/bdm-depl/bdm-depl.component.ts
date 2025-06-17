@@ -175,17 +175,17 @@ export class BdmDeplComponent implements OnInit {
     this.selectedEmployee = null;
   }
 
-  // // Fetch testers data
-  // fetchTesters() {
-  //   this.http.get<any[]>('http://localhost:8082/getAllTesters/testers').subscribe(
-  //     (data) => {
-  //       this.filterEmployees(data);
-  //     },
-  //     (error) => {
-  //       console.error('Error fetching testers:', error);
-  //     }
-  //   );
-  // }
+  // Fetch testers data
+  fetchTesters() {
+    this.http.get<any[]>('http://localhost:8082/getAllTesters/testers').subscribe(
+      (data) => {
+        this.filterEmployees(data);
+      },
+      (error) => {
+        console.error('Error fetching testers:', error);
+      }
+    );
+  }
 
   // // Fetch developers data
   // fetchDevelopers() {
@@ -200,16 +200,16 @@ export class BdmDeplComponent implements OnInit {
   // }
 
     // Fetch testers
-    fetchTesters() : void {
-      this.bdmService.fetchTesters().subscribe(
-        (data) => {
-          this.filterEmployees(data);
-        },
-        (error) => {
-          console.error('Error fetching testers:', error);
-        }
-      );
-    }
+    // fetchTesters() : void {
+    //   this.bdmService.fetchTesters().subscribe(
+    //     (data) => {
+    //       this.filterEmployees(data);
+    //     },
+    //     (error) => {
+    //       console.error('Error fetching testers:', error);
+    //     }
+    //   );
+    // }
   
     // Fetch developers
     fetchDevelopers(): void {
@@ -245,11 +245,11 @@ export class BdmDeplComponent implements OnInit {
 // Apply experience filter for string-based experience values
 applyExperienceFilter(employees: any[]): any[] {
   if (this.selectedExperience === '0-1') {
-    return employees.filter(emp => emp.experience === '0-1');
+    return employees.filter(emp => emp.experience >= 0 && emp.experience < 1);
   } else if (this.selectedExperience === '1-2') {
-    return employees.filter(emp => emp.experience === '1-2');
+    return employees.filter(emp => emp.experience >= 1 && emp.experience < 2);
   } else if (this.selectedExperience === '2+') {
-    return employees.filter(emp => emp.experience === '2+');
+    return employees.filter(emp => emp.experience >= 2);
   }
   return employees; // Return all if no experience filter is selected
 }

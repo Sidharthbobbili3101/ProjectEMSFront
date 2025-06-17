@@ -33,7 +33,7 @@ export class BdmDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.getClients();
-
+    this.fetchEmployees(); 
 
   }
 
@@ -61,7 +61,7 @@ export class BdmDetailsComponent implements OnInit {
 
 
   fetchEmployeeDetails() {
-    if (this.selectedStatus === 'All' && this.selectedExperience) {
+    if (this.selectedStatus == 'All' && this.selectedExperience) {
       // Fetch all employees for the selected role and experience
       this.clientService.getEmployeesByRoleAndExperience(this.selectedRole, this.selectedExperience).subscribe(
         (data) => {
@@ -215,30 +215,30 @@ export class BdmDetailsComponent implements OnInit {
   }
 
 
-  // addEmployeeToClient(employeeId: string) {
-  //   // Add employee to client after saving deployment status
-  //   this.clientService.addEmployeeToClient(Number(this.selectedClient), employeeId).subscribe(
-  //     () => {
-  //       Swal.fire({
-  //         title: 'Success!',
-  //         text: `Employee ID: ${employeeId} added to client successfully.`,
-  //         icon: 'success',
-  //         confirmButtonText: 'OK'
-  //       }).then(() => {
-  //         this.resetForm(); // Reset form after success
-  //       });
-  //     },
-  //     (error) => {
-  //       console.error('Error adding employee to client:', error);
-  //       Swal.fire({
-  //         title: 'Error!',
-  //         text: `There was an error adding employee ID: ${employeeId} to the client.`,
-  //         icon: 'error',
-  //         confirmButtonText: 'OK'
-  //       });
-  //     }
-  //   );
-  // }
+  addEmployeeToClient(employeeId: string) {
+    // Add employee to client after saving deployment status
+    this.clientService.addEmployeeToClient(Number(this.selectedClient), employeeId).subscribe(
+      () => {
+        Swal.fire({
+          title: 'Success!',
+          text: `Employee ID: ${employeeId} added to client successfully.`,
+          icon: 'success',
+          confirmButtonText: 'OK'
+        }).then(() => {
+          this.resetForm(); // Reset form after success
+        });
+      },
+      (error) => {
+        console.error('Error adding employee to client:', error);
+        Swal.fire({
+          title: 'Error!',
+          text: `There was an error adding employee ID: ${employeeId} to the client.`,
+          icon: 'error',
+          confirmButtonText: 'OK'
+        });
+      }
+    );
+  }
 
   resetForm() {
     // Reset form fields to their initial values

@@ -129,12 +129,12 @@ constructor(private http: HttpClient, private auth: AuthService) {}
   // get Employess to fetch in BDM Deployment Details
 
   getEmployees(): Observable<any> {
-    return this.http.get(`${this.baseurl}/getAllEmployeesInBdm`);
+    return this.http.get(`${this.baseurl}/getAllEmployees`);
   }
 
   // Fetch testers
   getTesters(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseurl}/getAllTesters/testers`);
+    return this.http.get<any[]>(`${this.baseurl}/getAllTesters/testers`);  // getAllTesters/testers
   }
 
   // Fetch developers (assuming you have this API)
@@ -307,6 +307,11 @@ deleteDeploymentStatus(deploymentId: number): Observable<void> {
       const apiUrl = `${this.baseurl}/bdm-deployment-status/${role}`;
       return this.http.get<any[]>(apiUrl);
     }
+
+    fetchAllEmployees() {
+      return this.http.get<any[]>('http://localhost:8082/api/employees'); 
+    }
+    
 
 }
 

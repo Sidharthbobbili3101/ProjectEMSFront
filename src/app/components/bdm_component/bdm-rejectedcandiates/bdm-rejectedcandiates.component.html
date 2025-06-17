@@ -33,6 +33,8 @@
                 <th>Client Name</th>
                 <th>Client Location</th>
                 <th>Reason</th>
+                <th>Total Rounds</th>
+                <th>Rounds Held</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -52,6 +54,8 @@
                 <td>{{ candidate.clientName }}</td>
                 <td>{{ candidate.clientLocation }}</td>
                 <td>{{ candidate.reason }}</td>
+                <td>{{ candidate.totalRounds}}</td>
+                <td>{{ candidate.noOfRoundsHeld}}</td>
                 <td>
                     <button class=" delete-btn" (click)="deleteCandidate(candidate.rejectionId)"><i class="fas fa-trash-alt"></i></button>
                 </td>

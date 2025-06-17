@@ -87,9 +87,9 @@
     </button>
   </div>
 
-  <h2>Clients History</h2>
+  <!-- <h2>Clients History</h2> -->
   <!-- Table -->
-  <table class="data-table">
+  <!-- <table class="data-table">
     <thead>
       <tr>
         <th>Client Name</th>
@@ -128,5 +128,57 @@
 
       </tr>
     </tbody>
-  </table>
+  </table> -->
+
+   <h2>Clients History</h2>
+
+<!-- Table -->
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Client Name</th>
+      <th>Employees</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let client of deploymentData">
+      <td>{{ client.clientName }}</td>
+      <td>
+        <ul>
+          <li *ngFor="let emp of client.employees" 
+              (click)="openModal(emp)" 
+              class="clickable-emp"
+
+              [ngClass]="{
+                'selected': emp.interviewStatus.toLowerCase() === 'selected',
+                'rejected': emp.interviewStatus.toLowerCase() === 'rejected',
+                'deployed': emp.interviewStatus.toLowerCase() === 'deployed'
+              }">
+            {{ emp.employeeName }}
+          </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Custom Modal -->
+<div class="modal-overlay" *ngIf="isModalOpen">
+  <div class="modal-content">
+    <span class="close-button" (click)="closeModal()">&times;</span>
+    <h3>Employee Details</h3>
+    <!-- <p><strong>Employee ID:</strong> {{ selectedEmployee?.employeeId }}</p> -->
+    <p><strong>Name:</strong> {{ selectedEmployee?.employeeName }}</p>
+    <!-- <p><strong>Address:</strong> {{ selectedEmployee?.address }}</p> -->
+    <p><strong>Interview Status:</strong> {{ selectedEmployee?.interviewStatus }}</p>
+    <!-- <p><strong>Email:</strong> {{ selectedEmployee?.employeeEmail }}</p> -->
+    <!-- <p><strong>Phone Number:</strong> {{ selectedEmployee?.phoneNumber }}</p> -->
+    <p><strong>Interview Date:</strong> 
+      {{ selectedEmployee?.interviewDate ? (selectedEmployee.interviewDate | date: 'dd-MM-yyyy') : 'N/A' }}
+    </p>
+  </div>
+</div>
+
+
+
 </div>

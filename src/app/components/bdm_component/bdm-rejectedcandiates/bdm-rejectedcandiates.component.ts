@@ -20,6 +20,7 @@ export class BdmRejectedcandiatesComponent implements OnInit {
   errorMessage: string | null = null;
 
 
+
   constructor(private bdmService: BdmService) { }
 
   ngOnInit(): void {

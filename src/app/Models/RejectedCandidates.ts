@@ -7,5 +7,7 @@ export interface RejectedCandidates {
   clientLocation: string;
   interviewStatus: string;
   reason: string;
+  totalRounds:number;
+  noOfRoundsHeld:number;
 }
   

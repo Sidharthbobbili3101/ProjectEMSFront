@@ -87,7 +87,6 @@ import { rmsAdminGuard } from './auth/rms_admin_guard/rms-admin.guard';
 import { BdmClientComponent } from './components/bdm_component/bdm-client/bdm-client.component';
 import { BdmNavbarComponent } from './components/bdm_component/bdm-navbar/bdm-navbar.component';
 import { bdmGuard } from './auth/bdm_guard/bdm.guard';
-import { BdmSettingComponent } from './components/bdm_component/bdm-setting/bdm-setting.component';
 import { BdmDeplComponent } from './components/bdm_component/bdm-depl/bdm-depl.component';
 import { EmployeeReviewComponent } from './components/instructor-dashboard/employee-review/employee-review.component';
 import { MeetingsComponent } from './components/instructor-dashboard/meetings/meetings.component';
@@ -140,9 +139,11 @@ import { RmsScreeningsComponent } from './components/rms_component/rms-screening
 import { RmsTrainingDetailsComponent } from './components/rms_component/rms-training-details/rms-training-details.component';
 import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
 import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
+import { BdmResetpasswordComponent } from './components/bdm_component/bdm-resetpassword/bdm-resetpassword.component';
+import { BdmUpdateprofileComponent } from './components/bdm_component/bdm-updateprofile/bdm-updateprofile.component';
 import { CourseDetailModalComponent } from './components/instructor-dashboard/course-detail-modal/course-detail-modal.component';
-import { InstructorUpdateprofileComponent } from './components/instructor-dashboard/instructor-updateprofile/instructor-updateprofile.component';
 import { InstructorResetpasswordComponent } from './components/instructor-dashboard/instructor-resetpassword/instructor-resetpassword.component';
+import { InstructorUpdateprofileComponent } from './components/instructor-dashboard/instructor-updateprofile/instructor-updateprofile.component';
 
 
 
@@ -231,10 +232,16 @@ const routes: Routes = [
     data: { title: 'EMPLOYEES OVERVIEW' },
   },
   {
-    path: 'bdm-setting',
-    component: BdmSettingComponent,
+    path: 'bdm-updateprofile',
+    component: BdmUpdateprofileComponent,
     canActivate: [bdmGuard],
-    data: { title: 'SETTINGS' },
+    data: { title: 'UPDATE PROFILE' },
+  },
+  {
+    path: 'bdm-resetpassword',
+    component: BdmResetpasswordComponent,
+    canActivate: [bdmGuard],
+    data: { Title: 'RESETPASSWORD'}
   },
   
     {

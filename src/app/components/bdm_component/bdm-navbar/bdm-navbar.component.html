@@ -228,11 +228,36 @@
       </li>
 
   
-      <li>
+      <!-- <li>
         <a routerLink="/bdm-setting" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
           <i class="ri-settings-3-line" style="color: black;"></i> Settings
+
         </a>
-      </li>
+      </li> -->
+
+      <li class="has-submenu">
+        <a class="submenu-toggle" (click)="toggleSubMenu($event)">
+    <i class="ri-settings-3-line" style="color: black;"></i> Settings
+    <span [ngClass]="{'rotate': submenuOpen}" class="submenu-icon ri-arrow-down-s-line"></span>
+  </a>
+  <ul style="margin-left: 25px;" class="submenu"
+      [ngClass]="{'active': submenuOpen || isActiveRoute(['/bdm-updateprofile', '/bdm-resetpassword'])}">
+    
+    <li>
+      <a routerLink="/bdm-updateprofile" routerLinkActive="active" (click)="$event.stopPropagation()">
+        <i class="ri-user-settings-line" style="color: black;"></i> Update Profile
+      </a>
+    </li>
+    
+    <li>
+      <a routerLink="/bdm-resetpassword" routerLinkActive="active" (click)="$event.stopPropagation()">
+        <i class="ri-lock-password-line" style="color: black;"></i> Change Password
+      </a>
+    </li>
+    
+  </ul>
+</li>
+
       <li>
         <a (click)="openModal()">
           <i class="fas fa-sign-out-alt me-2" style="color: black;"></i> Logout
