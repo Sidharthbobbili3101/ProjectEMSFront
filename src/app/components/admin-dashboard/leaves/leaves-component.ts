@@ -263,21 +263,42 @@ allLeaves: Leave[] = [];
     this.loadAllLeaves(); // Reapply the filter
   }
 
-  filterLeaves(): void {
-    if (this.statusFilter === 'APPROVED') {
-      this.filteredLeaves = this.leaves.filter(
-        (leave) => leave.status === 'APPROVED'
-      );
-    } else if (this.statusFilter === 'REJECTED') {
-      this.filteredLeaves = this.leaves.filter(
-        (leave) => leave.status === 'REJECTED'
-      );
-    } else if (this.statusFilter === 'NOT RESPONDED') {
-      this.filteredLeaves = this.leaves.filter(
-        (leave) => leave.status === 'NOT RESPONDED'
-      );
-    } else {
-      this.filteredLeaves = [...this.leaves]; // Show all leaves if no filter
-    }
+// <<<<<<< HEAD
+setStatusFilter(status: string): void {
+  this.statusFilter = status;
+  this.filterLeaves(); // Call your filtering logic
+}
+
+
+  filterLeaves() {
+  if (this.statusFilter === 'ALL') {
+    this.filteredLeaves = this.allLeaves;
+  }  else if (this.statusFilter === 'PENDING') {
+    this.filteredLeaves = this.allLeaves.filter(leave => leave.status === 'Pending');
+  } else if (this.statusFilter === 'APPROVED') {
+    this.filteredLeaves = this.allLeaves.filter(leave => leave.status === 'Granted');
+  } else if (this.statusFilter === 'REJECTED') {
+    this.filteredLeaves = this.allLeaves.filter(leave => leave.status === 'Rejected');
+  }else {
+    this.filteredLeaves = this.allLeaves;
+// =======
+//   filterLeaves(): void {
+//     if (this.statusFilter === 'APPROVED') {
+//       this.filteredLeaves = this.leaves.filter(
+//         (leave) => leave.status === 'APPROVED'
+//       );
+//     } else if (this.statusFilter === 'REJECTED') {
+//       this.filteredLeaves = this.leaves.filter(
+//         (leave) => leave.status === 'REJECTED'
+//       );
+//     } else if (this.statusFilter === 'NOT RESPONDED') {
+//       this.filteredLeaves = this.leaves.filter(
+//         (leave) => leave.status === 'NOT RESPONDED'
+//       );
+//     } else {
+//       this.filteredLeaves = [...this.leaves]; // Show all leaves if no filter
+//     }
+// >>>>>>> 36abd1b798fde905289a15073290cfe09243b1d2
   }
+}
 }

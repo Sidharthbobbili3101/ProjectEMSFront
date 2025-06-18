@@ -137,14 +137,22 @@ import { RmsDailyStatusComponent } from './components/rms_component/rms-daily-st
 import { RmsEmployeeDataComponent } from './components/rms_component/rms-employee-data/rms-employee-data.component';
 import { RmsScreeningsComponent } from './components/rms_component/rms-screenings/rms-screenings.component';
 import { RmsTrainingDetailsComponent } from './components/rms_component/rms-training-details/rms-training-details.component';
-import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
+// <<<<<<< HEAD
 import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
+import { CourseDetailModalComponent } from './components/instructor-dashboard/course-detail-modal/course-detail-modal.component';
+import { InstructorUpdateprofileComponent } from './components/instructor-dashboard/instructor-updateprofile/instructor-updateprofile.component';
+import { InstructorResetpasswordComponent } from './components/instructor-dashboard/instructor-resetpassword/instructor-resetpassword.component';
+// =======
+// >>>>>>> 36abd1b798fde905289a15073290cfe09243b1d2
+import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
+// import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
 import { BdmResetpasswordComponent } from './components/bdm_component/bdm-resetpassword/bdm-resetpassword.component';
 import { BdmUpdateprofileComponent } from './components/bdm_component/bdm-updateprofile/bdm-updateprofile.component';
-import { CourseDetailModalComponent } from './components/instructor-dashboard/course-detail-modal/course-detail-modal.component';
-import { InstructorResetpasswordComponent } from './components/instructor-dashboard/instructor-resetpassword/instructor-resetpassword.component';
-import { InstructorUpdateprofileComponent } from './components/instructor-dashboard/instructor-updateprofile/instructor-updateprofile.component';
-
+// import { CourseDetailModalComponent } from './components/instructor-dashboard/course-detail-modal/course-detail-modal.component';
+// import { InstructorResetpasswordComponent } from './components/instructor-dashboard/instructor-resetpassword/instructor-resetpassword.component';
+// import { InstructorUpdateprofileComponent } from './components/instructor-dashboard/instructor-updateprofile/instructor-updateprofile.component';
+ 
+ 
 
 
 

@@ -192,19 +192,25 @@ import { RmsClientDetailsComponent } from './components/rms_component/rms-client
 // <<<<<<< HEAD
 import { BdmUpdateprofileComponent } from './components/bdm_component/bdm-updateprofile/bdm-updateprofile.component';
 import { BdmResetpasswordComponent } from './components/bdm_component/bdm-resetpassword/bdm-resetpassword.component';
-// import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
-// import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
-
-
-// =======
-import { InstructorSubCoursesComponent } from './components/instructor-dashboard/instructor-sub-courses/instructor-sub-courses.component';
 import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
 import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
+ 
+ 
+// =======
+import { InstructorSubCoursesComponent } from './components/instructor-dashboard/instructor-sub-courses/instructor-sub-courses.component';
+// <<<<<<< HEAD
+import { AdminSubCoursesComponent } from './components/admin-dashboard/admin-sub-courses/admin-sub-courses.component';
 import { InstructorUpdateprofileComponent } from './components/instructor-dashboard/instructor-updateprofile/instructor-updateprofile.component';
 import { InstructorResetpasswordComponent } from './components/instructor-dashboard/instructor-resetpassword/instructor-resetpassword.component';
-import { AdminSubCoursesComponent } from './components/admin-dashboard/admin-sub-courses/admin-sub-courses.component';
-// >>>>>>> 4d2de7b36b69ae533be06ec9537d8689e8d53b85
-
+// import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
+// import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
+// =======
+// import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
+// import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
+// >>>>>>> 69335b4e58907e7f9531000a94e5eeb90c70d900
+ 
+ 
+ 
 
 //import { DialogContentComponent } from '../dialog-content/dialog-content.component'; // Only keep this if you actually use it.
 
@@ -380,11 +386,14 @@ import { AdminSubCoursesComponent } from './components/admin-dashboard/admin-sub
           InstructorSubCoursesComponent,
           AdminResetPasswordComponent,
           AdminUpdateprofileComponent,
-
-          InstructorUpdateprofileComponent,
-          InstructorResetpasswordComponent,
+// <<<<<<< HEAD
           AdminSubCoursesComponent,
-// >>>>>>> 4d2de7b36b69ae533be06ec9537d8689e8d53b85
+          InstructorUpdateprofileComponent,
+          InstructorResetpasswordComponent
+ 
+
+
+// >>>>>>> af846cf4765253d78af214ea80ff705d5e5a457d
   ],
   imports: [
     MatDialogModule,
