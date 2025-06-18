@@ -2,7 +2,7 @@
 // // import { Component, OnInit } from '@angular/core';
 // // import { AuthService } from 'src/app/auth/auth.service';
 // // import { EmployeeService } from 'src/app/employee.service';
-
+ 
 // // @Component({
 // //   selector: 'app-admin-reportcard',
 // //   templateUrl: './admin-reportcard.component.html',
@@ -12,12 +12,12 @@
 // //   employeeId: string | null = '';
 // //   interviews: any[] = [];
 // //   errorMessage: string = '';
-
+ 
 // //   constructor(
 // //     private employeeService: EmployeeService,
 // //     private authService: AuthService
 // //   ) {}
-
+ 
 // //   ngOnInit(): void {
 // //     this.employeeId = this.authService.getEmployeeId();
 // //     if (this.employeeId) {
@@ -26,7 +26,7 @@
 // //       this.errorMessage = 'Employee ID not found in local storage.';
 // //     }
 // //   }
-
+ 
 // //   fetchInterviews(employeeId: string): void {
 // //     this.employeeService.getInterviewsByEmployeeId(employeeId).subscribe({
 // //       next: (response) => {
@@ -39,12 +39,12 @@
 // //     });
 // //   }
 // // }
-
-
+ 
+ 
 // // import { Component, OnInit } from '@angular/core';
 // // import { EmployeeService } from 'src/app/employee.service';
 // // import { EmployeeInterview } from 'src/app/Models/EmplopyeeInterview';
-
+ 
 // // @Component({
 // //   selector: 'app-admin-reportcard',
 // //   templateUrl: './admin-reportcard.component.html',
@@ -52,13 +52,13 @@
 // // })
 // // export class AdminReportcardComponent implements OnInit {
 // //   employeeInterviews: EmployeeInterview[] = [];
-
+ 
 // //   constructor(private employeeService: EmployeeService) {}
-
+ 
 // //   ngOnInit(): void {
 // //     this.getEmployeeInterviews();
 // //   }
-
+ 
 // //   getEmployeeInterviews(): void {
 // //     this.employeeService.getAllEmployeeInterviews().subscribe(
 // //       (data: EmployeeInterview[]) => {
@@ -70,11 +70,11 @@
 // //     );
 // //   }
 // // }
-
+ 
 // import { Component, OnInit } from '@angular/core';
 // import { EmployeeService } from 'src/app/employee.service';
 // import { Team } from 'src/app/Models/Team';
-
+ 
 // @Component({
 //   selector: 'app-admin-reportcard',
 //   templateUrl:  './admin-reportcard.component.html',
@@ -82,19 +82,19 @@
 // })
 // export class AdminReportcardComponent implements OnInit {
 //   teams: Team[] = [];
-
+ 
 //   constructor(private employeeService: EmployeeService) {}
-
+ 
 //   ngOnInit(): void {
 //     this.employeeService.getAllTeam().subscribe(
 //     (data: Team[]) => {
 //       // enrich teams with computed fields
 //       this.teams = data.map(team => {
 //   console.log('Team Data:', team);
-
+ 
 //   let screeningDate = 'N/A';
 //   let status = 'Pending';
-
+ 
 //   if (team.interview && team.interview.length > 0) {
 //     const interview = team.interview[0];
 //     screeningDate = interview.interviewTime
@@ -102,7 +102,7 @@
 //       : 'N/A';
 //     status = interview.status || 'Pending';
 //   }
-
+ 
 //   let teamLeadName = 'N/A';
 //   if (team.employee && Array.isArray(team.employee)) {
 //     const lead = team.employee.find(e => e.employeeId === team.teamLeadId);
@@ -110,7 +110,7 @@
 //       teamLeadName = `${lead.firstName} ${lead.lastName}`;
 //     }
 //   }
-
+ 
 //   return {
 //     ...team,
 //     screeningDate,
@@ -121,21 +121,21 @@
 //     }
 //   );
 //   }
-
+ 
 //   viewPerformance(teamId: string): void {
 //     alert(`Viewing performance for ${teamId}`);
 //   }
 // }
-
-
-
-
-
+ 
+ 
+ 
+ 
+ 
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from 'src/app/auth/auth.service';
 import { EmployeeService } from 'src/app/employee.service';
 import { TeamScreeningDto } from 'src/app/Models/Team';
-
+ 
 @Component({
   selector: 'app-admin-reportcard',
   templateUrl: './admin-reportcard.component.html',
@@ -145,19 +145,19 @@ export class AdminReportcardComponent implements OnInit {
   teams: TeamScreeningDto[] = [];
   selectedTeam: TeamScreeningDto | null = null;
   isPopupVisible: boolean = false;
-
+ 
   // ✅ Add this line to resolve the error
   errorMessage: string = '';
-
+ 
   constructor(
     private auth: AuthService,
     private employeeService: EmployeeService
   ) {}
-
+ 
   ngOnInit(): void {
     this.fetchTeamScreeningData();
   }
-
+ 
   fetchTeamScreeningData(): void {
     this.employeeService.getAllTeamScreeningDetails().subscribe({
       next: (data: TeamScreeningDto[]) => {
@@ -170,14 +170,16 @@ export class AdminReportcardComponent implements OnInit {
       }
     });
   }
-
+ 
   viewPerformance(team: TeamScreeningDto): void {
     this.selectedTeam = team;
     this.isPopupVisible = true;
   }
-
+ 
   closePopup(): void {
     this.isPopupVisible = false;
     this.selectedTeam = null;
   }
 }
+ 
+ 

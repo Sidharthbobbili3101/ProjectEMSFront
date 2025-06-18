@@ -151,7 +151,8 @@ import { BdmUpdateprofileComponent } from './components/bdm_component/bdm-update
 // import { CourseDetailModalComponent } from './components/instructor-dashboard/course-detail-modal/course-detail-modal.component';
 // import { InstructorResetpasswordComponent } from './components/instructor-dashboard/instructor-resetpassword/instructor-resetpassword.component';
 // import { InstructorUpdateprofileComponent } from './components/instructor-dashboard/instructor-updateprofile/instructor-updateprofile.component';
-
+ 
+ 
 
 
 
