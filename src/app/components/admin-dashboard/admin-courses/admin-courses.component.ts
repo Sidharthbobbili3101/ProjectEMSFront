@@ -37,3 +37,4 @@ goToCourse(courseName:string):void{
                  });
           }
         }
+        

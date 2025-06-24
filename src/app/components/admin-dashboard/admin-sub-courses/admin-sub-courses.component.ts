@@ -17,23 +17,23 @@ export class AdminSubCoursesComponent implements OnInit {
 
   constructor(private employeeService: EmployeeService) {}
 
-  ngOnInit(): void {
+ ngOnInit(): void {
+  this.employeeService.getAllSubcourses().subscribe(
+    (allSubCourses: SubCourse[]) => {
+      // First, get subcourses already assigned to this course
+      this.employeeService.getSubcourseByCourseName(this.courseName).subscribe(
+        (assignedCourse) => {
+          const assignedNames = assignedCourse.subCourses?.map(sc => sc.subCourseName) || [];
+          // Filter out already assigned subcourses
+          this.availableSubcourses = allSubCourses.filter(sc => !assignedNames.includes(sc.subCourseName));
+        },
+        err => console.error('Error fetching subcourses by course', err)
+      );
+    },
+    err => console.error('Error fetching all subcourses', err)
+  );
+}
 
-    this.employeeService.getSubcourseByCourseName(this.courseName).subscribe(
-      (res) => {
-        this.availableSubcourses = res.subCourses || [];
-      },
-      err => console.error('Error fetching subcourses by course', err)
-// =======
-//     this.employeeService.getAllSubcourses().subscribe(
-//       (res: SubCourse[]) => {
-//         // Filter subcourses not yet added to this course
-//         this.availableSubcourses = res.filter(sc => sc.course?.courseName !== this.courseName);
-//       },
-//       err => console.error('Error fetching subcourses', err)
-// >>>>>>> 36abd1b798fde905289a15073290cfe09243b1d2
-    );
-  }
 
   onCheckboxChange(event: any, sub: SubCourse): void {
     if (event.target.checked) {

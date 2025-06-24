@@ -2,8 +2,15 @@
 
 <div class="table-container">
   <div class="d-flex justify-content-center mb-4" style="margin-top: 70px;">
-    <button class="tester-btn"><i class="fa fa-bug"></i> Tester</button>
-    <button class="developer-btn"><i class="fa fa-laptop-code"></i> Developer</button>
+    <button class="btn btn-secondary ms-3" (click)="resetFilter()">
+      All
+    </button>
+    <button class="tester-btn" (click)="filterByRole('Tester')">
+      <i class="fa fa-bug"></i> Tester
+    </button>
+    <button class="developer-btn" (click)="filterByRole('Developer')">
+      <i class="fa fa-laptop-code"></i> Developer
+    </button>
   </div>
 
   <h2 class="text-center">Clients History</h2>
@@ -18,7 +25,12 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let client of clients">
+      <tr *ngIf="isFiltering">
+        <td colspan="4" class="text-center">
+          <i class="fa fa-spinner fa-spin"></i> Filtering by role...
+        </td>
+      </tr>
+      <tr *ngFor="let client of filteredClients">
         <td>{{ client.companyName }}</td>
         <td>{{ client.interviewStatus }}</td>
         <td>
@@ -36,12 +48,12 @@
     </tbody>
   </table>
 
-  <!-- Employee details tooltip -->
+  <!-- Employee Tooltip -->
   <div *ngIf="hoveredEmployee || isLoadingEmployee" 
        class="employee-tooltip" 
        [style.left.px]="hoverPosition.x + 20" 
        [style.top.px]="hoverPosition.y + 20">
-       
+
     <div *ngIf="isLoadingEmployee" class="loading-spinner">
       <i class="fa fa-spinner fa-spin"></i> Loading...
     </div>
@@ -56,9 +68,8 @@
              class="employee-photo" />
         <div class="employee-name-role">
           <h5>{{ hoveredEmployee.firstName }} {{ hoveredEmployee.lastName }}</h5>
-          <p class="role">{{ hoveredEmployee.jobRole }}</p>
         </div>
-      </div>
+      </div>  
 
       <div class="employee-info">
         <div class="info-row">
@@ -71,11 +82,7 @@
         </div>
         <div class="info-row" *ngIf="hoveredEmployee.phoneNumber">
           <span class="label">Phone:</span>
-<!-- <<<<<<< HEAD -->
           <span class="value">{{ hoveredEmployee.phoneNumber }}</span>
-<!-- =======
-          <span class="value">{{ formatPhoneNumber(hoveredEmployee.phoneNumber) }}</span>
->>>>>>> 36abd1b798fde905289a15073290cfe09243b1d2 -->
         </div>
         <div class="info-row">
           <span class="label">Experience:</span>
@@ -98,8 +105,6 @@
           <span class="label">Role:</span>
           <span class="value">{{ hoveredEmployee.role || 'Not assigned' }}</span>
         </div>
-
-<!-- >>>>>>> 36abd1b798fde905289a15073290cfe09243b1d2 -->
       </div>
 
       <p *ngIf="hoveredEmployee.error" class="text-danger error-message">

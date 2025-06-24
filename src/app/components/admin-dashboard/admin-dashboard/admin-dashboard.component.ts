@@ -1,8 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { Router } from '@angular/router';
-import { Employee } from 'src/app/Models/Employee';
 import { EmployeeService } from 'src/app/employee.service';
 import Swal from 'sweetalert2';
+import { Employee } from 'src/app/Models/Employee';
+import { AdminNavbarComponent } from '../admin-navbar/admin-navbar.component';
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -10,6 +14,13 @@ import Swal from 'sweetalert2';
   styleUrls: ['./admin-dashboard.component.scss']
 })
 export class AdminDashboardComponent implements OnInit {
+@ViewChild(AdminNavbarComponent) navbarComponent!: AdminNavbarComponent;
+   isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)
+    .pipe(map(result => result.matches));
+  
+  sidebarOpened: boolean = true;
+  hamburgerActive: boolean = false;
+
   totalEmployees: number;
   totalTeamLeads: number;
   totalDevelopers: number;
@@ -24,8 +35,13 @@ export class AdminDashboardComponent implements OnInit {
   isLoading: boolean | undefined;
   activeTable: string = 'users'; 
 
-  constructor(private employeeService: EmployeeService, private router: Router) { }
+  constructor(  private breakpointObserver: BreakpointObserver,private employeeService: EmployeeService, private router: Router) { }
   ngOnInit(): void {
+
+    this.isHandset$.subscribe(isHandset => {
+      this.sidebarOpened = !isHandset;
+      this.hamburgerActive = isHandset && this.sidebarOpened;
+    });
 
     this.getTotalCourses();
     this.getTotalTeams();
@@ -61,6 +77,21 @@ export class AdminDashboardComponent implements OnInit {
   };
 
 
+toggleSidebar() {
+    this.sidebarOpened = !this.sidebarOpened;
+    this.hamburgerActive = this.sidebarOpened;
+    
+    if (this.navbarComponent) {
+      this.navbarComponent.isSidebarCollapsed = !this.sidebarOpened;
+    }
+  }
+
+  onSidebarToggled(isCollapsed: boolean) {
+    this.sidebarOpened = !isCollapsed;
+    this.hamburgerActive = this.sidebarOpened;
+  }
+
+
   switcherClassApplied = false;
   switcherToggleClass() {
     this.switcherClassApplied = !this.switcherClassApplied;
@@ -70,6 +101,7 @@ export class AdminDashboardComponent implements OnInit {
   sidebarSwitcherToggleClass() {
     this.sidebarSwitcherClassApplied = !this.sidebarSwitcherClassApplied;
   }
+
   navigateToCourses(): void {
     this.router.navigate(['/admin-courses']);
   }

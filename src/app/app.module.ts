@@ -194,8 +194,6 @@ import { BdmUpdateprofileComponent } from './components/bdm_component/bdm-update
 import { BdmResetpasswordComponent } from './components/bdm_component/bdm-resetpassword/bdm-resetpassword.component';
 import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
 import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
- 
- 
 // =======
 import { InstructorSubCoursesComponent } from './components/instructor-dashboard/instructor-sub-courses/instructor-sub-courses.component';
 // <<<<<<< HEAD
@@ -208,9 +206,6 @@ import { InstructorResetpasswordComponent } from './components/instructor-dashbo
 // import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
 // import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
 // >>>>>>> 69335b4e58907e7f9531000a94e5eeb90c70d900
- 
- 
- 
 
 //import { DialogContentComponent } from '../dialog-content/dialog-content.component'; // Only keep this if you actually use it.
 
@@ -390,10 +385,6 @@ import { InstructorResetpasswordComponent } from './components/instructor-dashbo
           AdminSubCoursesComponent,
           InstructorUpdateprofileComponent,
           InstructorResetpasswordComponent
- 
-
-
-// >>>>>>> af846cf4765253d78af214ea80ff705d5e5a457d
   ],
   imports: [
     MatDialogModule,
