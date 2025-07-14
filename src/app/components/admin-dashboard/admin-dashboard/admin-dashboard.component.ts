@@ -196,7 +196,11 @@ toggleSidebar() {
           
         }else {
         // Merge Developers and Testers into all employees
-        this.employees = this.employees.concat(data);
+// <<<<<<< HEAD
+//         // this.employees = this.employees.concat(data);
+// =======
+//         this.employees = this.employees.concat(data);
+// >>>>>>> 3d1f88cb41c54647097dfbda905d4c32cf355622
 
         // Sort and limit to latest 5 for recentUsers table
         const sorted = this.employees.sort((a, b) =>

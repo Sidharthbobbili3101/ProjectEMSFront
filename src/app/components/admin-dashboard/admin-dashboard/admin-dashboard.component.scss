@@ -1,4 +1,3 @@
-
 * {
   font-family: 'Poppins', 'Segoe UI', 'Roboto', sans-serif;
   font-size: 12px;
@@ -12,14 +11,13 @@
 	flex-direction: column;
 }
 	// Main Content Area Styles
-
 .db-main-content-area {
     padding: {
         left: 260px;  // Default collapsed width
         right: 12px;
         top: 70px;
     }
-    transition: padding-left 0.3s ease; // Smooth transition
+    // transition: padding-left 0.3s ease; // Smooth transition
 	background-color: rgb(255, 252, 245);
 }
 
@@ -40,7 +38,7 @@
 // Sidebar Styles
 .db-left-sidebar-area {
     width: 252px;  // Expanded width
-    transition: width 0.3s ease;
+    // transition: width 0.3s ease;
     
     &.active {
         width: 80px;  // Collapsed width
@@ -76,72 +74,37 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  gap: 5px;
+  padding: 20px;
+  margin-top: 10px;
+}
+
+.db-card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
-  padding: 10px 0;
-
+  padding: 20px;
+  margin-top: 10px;
 }
-
-.db-left-sidebar-area:not(.active) ~ .db-main-content-area
- {
-     padding: {
-        left: 80px !important;   // Matches COLLAPSED sidebar width
-        right: 12px;
-        top: 70px;
-    }
-}
-
-// When sidebar is not active (collapsed)
-.db-left-sidebar-area.active ~ .db-main-content-area {
-    padding-left: 80px !important;  // Collapsed width
-}
-
-// Sidebar Styles
-.db-left-sidebar-area {
-    width: 252px;  // Expanded width
-    transition: width 0.3s ease;
-    
-    &.active {
-        width: 80px;  // Collapsed width
-        
-        // Optional: Adjust sidebar items when collapsed
-        a {
-            padding: 10px 15px;
-            text-align: center;
-            
-            i {
-                margin-right: 0;
-                font-size: 1.2rem;
-            }
-            
-            span:not(.submenu-icon) {
-                display: none;
-            }
-        }
-        
-        .submenu {
-            display: none;
-        }
-    }
-}
-
-/* Adjusted main content when sidebar is collapsed */
-// .db-left-sidebar-area.active ~ .db-main-content-area {
-//     padding-left: var(--sidebar-collapsed-width);
-// }
 
 .db-single-courses {
-	padding: 30px;
-	text-align: center;
-	position: relative;
-	margin-bottom: 30px;
-	border-radius: 8px 0 8px 8px;
-	background-color: #fdfcfc;
-	width: 200px;
+  width: 160px;
+  height: 150px;
+  padding: 20px;
+  text-align: center;
+  background-color: #e8e5e2;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: none;
+  cursor: pointer;
 
 	&:hover {
 		&::before {
 			// background-color: var(--primaryColor);
-
 			background-color: #010e1f;
 		}
 	}
@@ -169,15 +132,9 @@
 		margin-bottom: 25px;
 		display: inline-block;
 		// color: var(--primaryColor);
-// <<<<<<< HEAD
 		color: #010e1f;
 		// border: 1px solid var(--primaryColor);
 		border: 1px solid #010e1f;
-// =======
-// 		color: #030b23;
-// 		// border: 1px solid var(--primaryColor);
-// 		border: 1px solid #030b23;
-// >>>>>>> 38bf2d8602b5204be81b31b4dc4fa88e6f5f8334
 	}
 
 	h2 {
@@ -193,11 +150,7 @@
 	&:hover {
 		&::before {
 			// background-color: var(--primaryColor);
-// <<<<<<< HEAD
 			background-color: #010e1f;
-// =======
-// 			background-color: #020720;
-// >>>>>>> 38bf2d8602b5204be81b31b4dc4fa88e6f5f8334
 		}
 	}
 }
@@ -222,7 +175,7 @@
 			font: {
 				size: 15px;
 				weight: 500;
-			}
+			} 
 
 			;
 
@@ -934,13 +887,8 @@ app-admin-navbar {
 		margin-bottom: 15px;
 		display: inline-block;
 		// color: var(--primaryColor);
-// <<<<<<< HEAD
 		color: #010e1f;
 		border: 1px solid #010e1f;
-// =======
-// 		color: #030b23;
-// 		border: 1px solid #020d2f;
-// >>>>>>> 38bf2d8602b5204be81b31b4dc4fa88e6f5f8334
 	}
 
 	h2 {
@@ -956,12 +904,8 @@ app-admin-navbar {
 	&:hover {
 		&::before {
 			// background-color: var(--primaryColor);
-// <<<<<<< HEAD
 			background-color: #5e9bec;
 			color: white;
-// =======
-// 			background-color: #030b23;
-// >>>>>>> 38bf2d8602b5204be81b31b4dc4fa88e6f5f8334
 		}
 		i {
 			color: white;
@@ -990,11 +934,7 @@ app-admin-navbar {
 }
 
 .table-bordered th {
-// <<<<<<< HEAD
 	background-color: #010e1f;
-// =======
-// 	>>>>>>>background-color: #030b23;
-//  38bf2d8602b5204be81b31b4dc4fa88e6f5f8334
 }
 
 
@@ -1012,11 +952,15 @@ app-admin-navbar {
 // <<<<<<< HEAD
 .db-main-content-area {
 // =======
-// .db-main-content-area .btn.active {
-// 	background-color: #030b23;
-// 	color: #fff;
-// }
-// >>>>>>> 38bf2d8602b5204be81b31b4dc4fa88e6f5f8334
+// // <<<<<<< HEAD
+// .db-main-content-area {
+// // =======
+// // .db-main-content-area .btn.active {
+// // 	background-color: #030b23;
+// // 	color: #fff;
+// // }
+// // >>>>>>> 38bf2d8602b5204be81b31b4dc4fa88e6f5f8334
+// >>>>>>> 3d1f88cb41c54647097dfbda905d4c32cf355622
 
 	.btn.active {
 		background-color: #198754;
@@ -1069,7 +1013,6 @@ app-admin-navbar {
 
 
 /* Table styles */
-// <<<<<<< HEAD
 // .custom-table th {
 // 	background-color: #010e1f;
 // 	/* Green background for the header */
@@ -1080,18 +1023,6 @@ app-admin-navbar {
 // 	font-weight: bold;
 // 	vertical-align: middle;
 // }
-// =======
-// .custom-table th {
-// 	background-color: #030b23;
-// 	/* Green background for the header */
-// 	color: white;
-// 	/* White text for the header */
-// 	text-align: center;
-// 	/* Center the text in the header */
-// 	font-weight: bold;
-// 	vertical-align: middle;
-// }
-// >>>>>>> 38bf2d8602b5204be81b31b4dc4fa88e6f5f8334
 
 // .custom-table td {
 // 	text-align: center;
@@ -1101,33 +1032,18 @@ app-admin-navbar {
 // }
 
 
-// <<<<<<< HEAD
-// // /* Add left and right borders to the th */
-// // .custom-table th {
-// //     border-left: 1px solid #b9cbff; /* Left border */
-// //     border-right: 1px solid #b9cbff; /* Right border */
-// =======
 // /* Add left and right borders to the th */
 // .custom-table th {
 //     border-left: 1px solid #b9cbff; /* Left border */
 //     border-right: 1px solid #b9cbff; /* Right border */
-// >>>>>>> 38bf2d8602b5204be81b31b4dc4fa88e6f5f8334
  
 // }
 
-// <<<<<<< HEAD
-// // .custom-table td {
-// // 	border: 1px solid #003f96;
-// // 	text-align: center;
-// // 	padding: 4px;
-// // }
-// =======
 // .custom-table td {
-// 	border: 1px solid #030b23;
+// 	border: 1px solid #003f96;
 // 	text-align: center;
-// 	padding: 8px;
+// 	padding: 4px;
 // }
-// >>>>>>> 38bf2d8602b5204be81b31b4dc4fa88e6f5f8334
 
 .custom-table {
   font-size: 12px;
@@ -1145,7 +1061,7 @@ app-admin-navbar {
     text-transform: uppercase;
 
     th {
-      padding: 12px;
+      padding: 10px;
       font-weight: bold;
     }
   }
@@ -1202,8 +1118,8 @@ app-admin-navbar {
 
 /* Avatar styling */
 .employee-img {
-	width: 20px;
-	height: 20px;
+	width: 25px;
+	height: 25px;
 	border-radius: 50%;
 	object-fit: cover;
 }
@@ -1244,7 +1160,7 @@ app-admin-navbar {
 	font-size: 12px;
 	// margin-right: 20px;
 	// font-weight: bold;
-	padding: 5px 10px;
+	padding: 2px 5px;
 	// border-radius: 10px;
 	// border: 1px solid gray;
 	// transition: all 0.3s ease;
@@ -1261,7 +1177,12 @@ app-admin-navbar {
   }
   .custom-button {
 	color: #010e1f;
-	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+	// box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .but-img{
+	padding:3px 5px !important;
+	border: none;
   }
   
   .custom-button:h
