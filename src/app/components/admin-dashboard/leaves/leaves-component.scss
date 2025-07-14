@@ -1,23 +1,48 @@
 
+// .container {
+//   width: 650px; /* Increase the width to accommodate the table */
+//   // background-color: #fff;
+//   padding: 80px 30px 30px 190px;
+//   border-radius: 5px;
+//   // box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: center;
+//   align-items: center;
+//   height: auto; /* Adjust the height dynamically based on content */
+
+// }
+
 .container {
-  width: 650px; /* Increase the width to accommodate the table */
-  background-color: #fff;
+  width: calc(100% - 160px);
+  max-width: 850px;
   padding: 20px;
-  border-radius: 5px;
-  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
-  height: auto; /* Adjust the height dynamically based on content */
-
+  height: auto; 
 }
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: rgb(255, 252, 246);
+}
+
 .body {
-  padding: 60px 20px; /* Adjust padding for a better layout */
-  max-width: 100vw; /* Ensure body doesn't overflow the viewport */
-  overflow-x: hidden; /* Prevent horizontal overflow */
-  padding-left: 80px;
-
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-height: 100vh; /* Take full height */
+  padding: 40px 10px 0px 160px;
+  background-color: rgb(255, 252, 246);
 }
+
+
 .spaced-button {
   margin: 10px;
 }
@@ -27,48 +52,89 @@
   margin-right: 0;
 }
 
-
-
 .button-container {
   display: flex; 
   gap: 10px;
+  justify-content: center;
   text-align: center;
 }
-.button {
+
+/* General Button Styling */
+.button,
+.pending,
+.approved,
+.reject {
   padding: 5px 10px;
-  background-color: #1bbf72; 
-  color: #fff; 
+  color: #fff;
   border: none;
   cursor: pointer;
-  border-radius: 5px
+  border-radius: 5px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
 
+/* Default Button */
+.button {
+  background-color: #030b23;
 }
 
 .button:hover {
-  background-color: #1bbf92;
-
+  background-color: #617cce;
+  color: black;
 }
-.button-container .button {
-  text-align: right;
+
+/* Pending Button */
+.pending {
+  background-color: #f4d006;
+}
+
+.pending:hover {
+  background-color: #f9e054;
+  color: black;
+}
+
+/* Approved Button */
+.approved {
+  background-color: #03b97d;
+}
+
+.approved:hover {
+  background-color: #02b378;
+  color: black;
+}
+
+/* Rejected Button */
+.reject {
+  background-color: #fd6767;
+}
+
+.reject:hover {
+  background-color: #f54a4a;
+  color: black;
+}
+
+/* Optional: Remove redundant repeated button styling */
+.button-container button {
+    text-align: right;
   border-radius: 5px;
   padding: 5px;
 }
+
 .details-box {
   position: absolute;
   top: 50px; /* Adjust as needed */
   right: 20px; /* Adjust as needed */
   width: 300px; /* Adjust as needed */
   padding: 15px;
-  border: 1px solid #ccc;
-  background: #fff;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  // border: 1px solid #ccc;
+  // background: #fff;
+  // box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   z-index: 1000;
 
 
 }
 
 .button:hover {
-  background-color: #1bbf92;
+  background-color: #617cce;
 }
 .button-container .button {
   text-align: right;
@@ -84,8 +150,8 @@
   width: 400px; /* Customize the width */
   padding: 20px;
   border: 1px solid #ccc;
-  background: #fff;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  // background: #fff;
+  // box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   z-index: 1000; /* Keeps the box above other content */
   border-radius: 5px; /* Rounded corners */
   border: 1px solid  #0c0404;
@@ -241,7 +307,6 @@ tr:hover .reason-box {
 
 
 
-
 .table {
   width: 100%; 
   border-collapse: collapse;
@@ -251,32 +316,57 @@ tr:hover .reason-box {
 
 .table th,
 .table td {
-  padding: 8px;
+  padding: 4px;
   text-align: left;
   border-bottom: 1px solid #ddd;
   color: #181717;
-  font-size: 0.875rem;
+  font-size: 12px;
 }
 .table-bordered td,
 .table-bordered th {
-  border: 1px solid #293f55; /* Consistent cell borders */
+  border: 1px solid #ebf2fa; /* Consistent cell borders */
 }
-.table th {
-  background-color: #f2f2f2;
+
+.scrollable-table thead tr:first-child th:first-child {
+  border-top-left-radius: 10px; /* Rounds top-left corner */
+}
+
+.scrollable-table thead tr:first-child th:last-child {
+  border-top-right-radius: 10px; /* Rounds top-right corner */
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  background-color: #030b23; /* same as your table header */
+  color: white;
+  z-index: 2;
+  text-align: center;
   font-weight: bold;
+  border: 1px solid #ebf2fa;
 }
 .table-bordered th{
-  background-color: #1bbf72;
+  background-color: #030b23;
+  color: white;
 }
 
 .table tr:hover {
   background-color: #f9f9f9;
 }
+.container.shadow-box {
+  margin: 0 auto; /* Horizontal center */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 850px;
+  padding: 20px;
+}
+
 
 .shadow-box {
-  background: #fff; /* White background */
+  // background: #fff; /* White background */
   padding: 20px;
-  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1); /* Page shadow */
+  // box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1); /* Page shadow */
   border-radius: 8px;
   margin: 20px auto; /* Center the container */
   max-width: 90%; /* Limit the max-width */
@@ -285,12 +375,27 @@ tr:hover .reason-box {
   max-height: 540px;
 
 }
+
+.box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+}
+
+// .scrollable-table {
+//   width: auto;
+//   max-width: 100%;
+//   overflow-x: auto;
+//   margin: 0 auto;
+// }
+
 .scrollable-table {
   max-height: 266px;
   max-width: 100%; /* Ensure the table doesn't overflow horizontally */
   overflow-y: auto;
   overflow-x: auto;
-  border: 1px solid #ddd;
+  // border: 1px solid #ddd;
   border-radius: 5px;
   width: 100%;
 
@@ -319,5 +424,176 @@ tr:hover .reason-box {
   height: 3px;
   width: 179px;
   border-radius: 5px;
-  background: linear-gradient(135deg, #68ee0f, #89e018);
+  // background: linear-gradient(135deg, #68ee0f, #89e018);
+}
+
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+
+  button.btn-sm {
+    min-width: 32px;
+  }
+}
+
+
+/* Responsive styles for tablets and smaller devices */
+@media (max-width: 1290px) {
+
+  .container.shadow-box,
+  .shadow-box {
+    width: 100%;
+    padding: 20px;
+    max-width: 100%;
+  }
+
+  .box {
+    width: 100%;
+    height: auto;
+  }
+
+  .scrollable-table {
+    max-height: 300px;
+  }
+
+  .table th,
+  .table td {
+    font-size: 11px;
+    padding: 6px;
+  }
+
+  .button-container {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .details-box {
+    width: 90%;
+  }
+
+  .popup {
+    width: 90%;
+    height: auto;
+  }
+
+  .custom-select {
+    font-size: 16px;
+    padding-left: 35px;
+  }
+}
+
+/* Responsive styles for mobile screens */
+@media (max-width: 768px) {
+
+  .container.shadow-box,
+  .shadow-box {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .box {
+    width: 100%;
+    height: auto;
+  }
+
+  .scrollable-table {
+    max-height: 250px;
+  }
+
+  .table {
+    font-size: 11px;
+  }
+
+  .table th,
+  .table td {
+    font-size: 10px;
+    padding: 4px;
+  }
+
+  .button-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .popup h2 {
+    font-size: 20px;
+  }
+
+  .popup p {
+    font-size: 16px;
+  }
+
+  .popup button {
+    font-size: 14px;
+    padding: 5px 12px;
+  }
+
+  .custom-select {
+    font-size: 15px;
+  }
+
+  .details-box {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .select-container {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 1290px) {
+   .body{
+    padding: 10px 20px 0px 250px;
+  }
+  .container {
+    width: calc(100% - 160px) !important; /* For laptops */
+  }
+}
+
+@media (max-width: 1024px) {
+  .container {
+    width: calc(100% - 160px) !important; /* For tablets */
+  }
+}
+@media (max-width: 991px) {
+  .body{
+    padding: 10px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .container {
+    width: calc(100% - 130px) !important; /* Small tablets */
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 100%; /* Full width on mobile */
+    padding: 10px;
+  }
+
+  .button,
+.pending,
+.approved,
+.reject {
+  padding: 3px 5px;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 9px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
 }

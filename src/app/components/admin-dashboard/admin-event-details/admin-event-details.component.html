@@ -2,32 +2,28 @@
 
 <div class="db-main-content-area">
   <div class="container-fluid shadow-box">
-
-
     <div class="db-my-profile-content" *ngIf="event">
-      <div style="text-align: center;margin-bottom: 20px;">
-      <h1 class="title" style=" font-size: larger;"> Event Details</h1>
-     </div>
-      <div  class="button-container">
-          <button style="margin-bottom: 10px;" class="button" (click)="gotoAllEvents()">All Events</button>
+      <div class="title-header">
+        <h1 class="title">Event Details</h1>
+        <button class="button" (click)="gotoAllEvents()">← Back to Events</button>
+      </div>
+
+      <div class="event-details-list">
+        <div class="event-item">
+          <label><i class="fa fa-book"></i> Subject:</label>
+          <p>{{ event.subject }}</p>
+        </div>
+
+        <div class="event-item">
+          <label><i class="fa fa-align-left"></i> Description:</label>
+          <p>{{ event.description }}</p>
+        </div>
+
+        <div class="event-item">
+          <label><i class="fa fa-calendar"></i> Date & Time:</label>
+          <p>{{ event.dateTime }}</p>
+        </div>
+      </div>
+    </div>
   </div>
-      <ul>
-
-
-        <li>
-          <span>Subject</span>
-          : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{event.subject}}
-        </li>
-        <li>
-          <span>Description</span>
-          : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{event.description}}
-        </li>
-        <li>
-          <span>DateTime</span>
-          : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{event.dateTime}}
-        </li>
-        
-      </ul>
-    </div>
-    </div>
-
+</div>

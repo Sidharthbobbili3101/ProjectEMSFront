@@ -2,175 +2,305 @@
 // @import "../../common/courses/courses.component.scss";
 // @import "../admin-dashboard/admin-dashboard.component.scss";
 // @import "../../common/courses/courses.component.scss";
- .single-course-item {
-     .courses-content {
-       .progress-container {
-         position: relative;
-         width: 60px;
-         height: 60px;
-         justify-content: center;
-       }
+//  .single-course-item {
+//      .courses-content {
+//        .progress-container {
+//          position: relative;
+//          width: 60px;
+//          height: 60px;
+//          justify-content: center;
+//        }
 
 
-     }
-   }
+//      }
+//    }
    
 
- .size {
- font-size: 18px; // Adjust this value as needed to decrease the size
- }
-.single-course-item {
-     .courses-content {
-         .status {
-             margin-bottom: 0;
-             justify-content: center;
-        }
-     }
- }
-      body {
-      font-family: Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 20px;
-  }
+//  .size {
+//  font-size: 18px; // Adjust this value as needed to decrease the size
+//  }
+// .single-course-item {
+//      .courses-content {
+//          .status {
+//              margin-bottom: 0;
+//              justify-content: center;
+//         }
+//      }
+//  }
+//       body {
+//       font-family: Arial, sans-serif;
+//       display: flex;
+//       flex-direction: column;
+//       align-items: center;
+//       margin: 20px;
+//   }
 
-  .no-subcourses {
-    text-align: center;
-    font-size: 1.2em;
-    color: #999;
-    margin-top: 20px;
-    }
-   .course-duration{
-    margin-right: 5px;
-   }
-   .button {
-    padding: 5px 10px; 
-    background-color: #1bbf72;
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    border-radius: 5px;
-  }
+//   .no-subcourses {
+//     text-align: center;
+//     font-size: 1.2em;
+//     color: #999;
+//     margin-top: 20px;
+//     }
+//    .course-duration{
+//     margin-right: 5px;
+//    }
+//    .button {
+//     padding: 5px 10px; 
+//     background-color: #001f49;
+//     color: #fff;
+//     border: none;
+//     cursor: pointer;
+//     border-radius: 5px;
+//   }
   
-  .button:hover {
-    background-color: #1bbf92;
+//   .button:hover {
+//     background-color: #001f49;
 
-  }
-  // .db-main-content-area{
-  //   height:600px;
-  //   width:600px;
-  //   margin-left: 400px;
-  //   border: rgb(12, 12, 75);
-  //   box-shadow: darkblue;
-  //   background-color: #1bbf92;
+//   }
+//   // .db-main-content-area{
+//   //   height:600px;
+//   //   width:600px;
+//   //   margin-left: 400px;
+//   //   border: rgb(12, 12, 75);
+//   //   box-shadow: darkblue;
+//   //   background-color: #1bbf92;
     
-  // }
-  form{
-    box-shadow: #e1e4e7;
-  }
+//   // }
+//   form{
+//     box-shadow: #e1e4e7;
+//   }
   
-  .container {
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+//   .container {
+//     max-width: 600px;
+//     margin: 0 auto;
+//     padding: 20px;
+//     background-color: #ffffff;
+//     border-radius: 8px;
+//     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+// }
+
+// .button-container {
+//     text-align: left;
+//     margin-bottom: 1px;
+// }
+
+// .courses-content {
+//     margin-top: 1px;
+// }
+
+// ul.status {
+//     padding: 10px;
+//     background-color: #ffffff;
+//     border-radius: 5px;
+//     box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+// }
+
+
+
+// .table-bordered {
+//     width: 100%;
+//     border-collapse: collapse;
+//     border: 1px solid #dee2e6;
+// }
+
+// .table-bordered th, .table-bordered td {
+//     border: 1px solid #0c0c0c;
+//     padding: 8px;
+//     text-align: center;
+// }
+// .table-bordered th {
+//   background-color: #030b23; 
+//   color:white;
+// }
+// .table-striped tbody tr:nth-of-type(odd) {
+//     background-color: rgba(34, 31, 31, 0.05);
+// }
+
+// .no-subcourses {
+//     text-align: center;
+//     color: #ff0000;
+//     font-weight: bold;
+//     margin-top: 20px;
+// }
+
+// .container{
+//   margin-top: 50px;
+// }
+// .shadow-box {
+//   background: #fff; /* White background */
+//   padding: 20px;
+//   box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1); /* Page shadow */
+//   border-radius: 8px;
+//   margin: 20px auto; /* Center the container */
+//   max-width: 90%; /* Limit the max-width */
+//   height: auto;
+//   max-height: 540px;
+
+// }
+// .scrollable-table {
+//   max-height: 300px; /* Adjust this value based on your layout */
+//   overflow-y: auto;  /* Enable vertical scrolling */
+  
+
+//     max-height: 460px;
+// }
+// .scrollable-table {
+//   max-height: 300px; /* Adjust this value based on your layout */
+//   overflow-y: auto;  /* Enable vertical scrolling */
+// }
+
+// .scrollable-table table {
+//   width: 100%; /* Ensure the table takes full width of the container */
+// }
+// .title {
+//   text-align: center;
+//   font-size: 24px;
+//   font-weight: 600;
+//   margin-bottom: 20px;
+//   text-align: center;
+//   position: relative;
+//   display: inline-block; /* Ensures underline is only as wide as the text */
+  
+  
+// }
+
+// .title::before {
+//   content: "";
+//   position: absolute;
+//   left: -6px;
+//   bottom: 0;
+//   height: 3px;
+//   width: 136px;
+//   border-radius: 5px;
+//   // background: linear-gradient(135deg, #68ee0f, #89e018);
+// }
+
+// /* Rounded borders for the entire table */
+// .table-bordered {
+//   width: 100%;
+//   border-collapse: separate; // Allow border-radius
+//   border-spacing: 0;
+//   border: 1px solid #dee2e6;
+//   border-radius: 10px; /* Rounded corners */
+//   overflow: hidden; /* Ensures radius is applied properly */
+// }
+
+// /* Rounded corners for top-left and top-right header cells */
+// .table-bordered th:first-child {
+//   border-top-left-radius: 10px;
+// }
+
+// .table-bordered th:last-child {
+//   border-top-right-radius: 10px;
+// }
+
+// /* Optional: Rounded corners for bottom-left and bottom-right cells */
+// .table-bordered tbody tr:last-child td:first-child {
+//   border-bottom-left-radius: 10px;
+// }
+
+// .table-bordered tbody tr:last-child td:last-child {
+//   border-bottom-right-radius: 10px;
+// }
+
+// /* Alternate row colors */
+// .table-striped tbody tr:nth-of-type(odd) {
+//   background-color: #f9f9f9; /* light gray */
+// }
+
+// .table-striped tbody tr:nth-of-type(even) {
+//   background-color: #ffffff; /* white */
+// }
+
+// /* Header styles */
+// .table-bordered th {
+//   background-color: 001f49;
+//   color: white;
+//   text-align: center;
+// }
+
+body {
+  margin: 0;
+  background-color: rgb(255, 252, 246);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; // change to center for vertical middle
+  min-height: 100vh;
 }
 
-.button-container {
-    text-align: left;
-    margin-bottom: 1px;
+.db-main-content-area {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 100px 20px 40px; // adjust top padding for navbar
+  background-color: rgb(255, 252, 246);
 }
 
-.courses-content {
-    margin-top: 1px;
+form.shadow-box {
+  // background: #ffffff;
+  padding: 30px;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 800px;
+  border-radius: 12px;
+  // box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  position: relative;
 }
 
-ul.status {
-    padding: 10px;
-    background-color: #ffffff;
-    border-radius: 5px;
-    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+
+.title {
+  font-size: 28px;
+  color: #001f49;
+  font-weight: bold;
+  margin-bottom: 30px;
 }
 
-
-
-.table-bordered {
-    width: 100%;
-    border-collapse: collapse;
-    border: 1px solid #dee2e6;
+.button {
+  padding: 8px 15px !important;
+  background-color:#069b72;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 12px;
+  transition: 0.3s;
 }
 
-.table-bordered th, .table-bordered td {
-    border: 1px solid #0c0c0c;
-    padding: 8px;
-    text-align: center;
+.btn-add{
+  padding: 8px 15px !important;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 12px;
+  transition: 0.3s;
+  background-color:#006aff;
 }
+
+.btn-add:hover {
+  background-color: #0251c0;
+  // border: 2px solid #017a58;
+}
+.button:hover {
+  background-color: #017a58;
+  // border: 2px solid #017a58;
+}
+
+.scrollable-table {
+  max-height: 320px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+
 .table-bordered th {
-  background-color: #1bbf72; 
-}
-.table-striped tbody tr:nth-of-type(odd) {
-    background-color: rgba(34, 31, 31, 0.05);
+  background-color: #001f49;
+  color: #fff;
 }
 
 .no-subcourses {
-    text-align: center;
-    color: #ff0000;
-    font-weight: bold;
-    margin-top: 20px;
-}
-
-.container{
-  margin-top: 50px;
-}
-.shadow-box {
-  background: #fff; /* White background */
-  padding: 20px;
-  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1); /* Page shadow */
-  border-radius: 8px;
-  margin: 20px auto; /* Center the container */
-  max-width: 90%; /* Limit the max-width */
-  height: auto;
-  max-height: 540px;
-
-}
-.scrollable-table {
-  max-height: 300px; /* Adjust this value based on your layout */
-  overflow-y: auto;  /* Enable vertical scrolling */
-  
-
-    max-height: 460px;
-}
-.scrollable-table {
-  max-height: 300px; /* Adjust this value based on your layout */
-  overflow-y: auto;  /* Enable vertical scrolling */
-}
-
-.scrollable-table table {
-  width: 100%; /* Ensure the table takes full width of the container */
-}
-.title {
   text-align: center;
-  font-size: 24px;
-  font-weight: 600;
-  margin-bottom: 20px;
-  text-align: center;
-  position: relative;
-  display: inline-block; /* Ensures underline is only as wide as the text */
-  
-  
-}
+  color: #ff0000;
+  font-weight: bold;
+  margin-top: 20px;
 
-.title::before {
-  content: "";
-  position: absolute;
-  left: -6px;
-  bottom: 0;
-  height: 3px;
-  width: 136px;
-  border-radius: 5px;
-  background: linear-gradient(135deg, #68ee0f, #89e018);
 }
-

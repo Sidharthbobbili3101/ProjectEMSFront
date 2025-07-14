@@ -3,16 +3,17 @@
 .body {
     padding-top: 90px;
     padding-left: 120px;
+    background-color: rgb(255, 252, 246);
 }
 
 .container {
     max-width: 750px;
     width: 70%;
-    background-color: #fff;
+    // background-color: #fff;
     padding: 20px;
     border-radius: 10px;
     // box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    // box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
 
     display: flex;
     justify-content: center;
@@ -42,12 +43,12 @@
 // }
 
 .title1 {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 600;
     margin-bottom: 20px;
     text-align: center;
     position: relative;
-    text-transform: uppercase; /* Optional: makes the text uppercase */
+    // text-transform: uppercase; /* Optional: makes the text uppercase */
   }
   
   .title1::before {
@@ -59,7 +60,7 @@
     height: 3px; /* Height of the underline */
     width: 260px; /* Width of the line */
     border-radius: 5px; /* Rounded corners for a smoother line */
-    background: linear-gradient(135deg, #68ee0f, #89e018); /* Gradient color for the line */
+    // background: linear-gradient(135deg, #68ee0f, #89e018); /* Gradient color for the line */
   }
   
 
@@ -87,7 +88,7 @@
 .form-label {
     font-weight: bold;
     margin-bottom: 0.5rem;
-    font-size: 16px;
+    font-size: 14px;
     color: #333;
 }
 
@@ -95,7 +96,7 @@
     height: 40px;
     width: 100%;
     outline: none;
-    font-size: 16px;
+    font-size: 12px;
     border-radius: 5px;
     padding-left: 10px;
     border: 1px solid #ccc;
@@ -115,7 +116,7 @@
 
 .button {
     padding: 5px 10px; 
-    background-color: #4caf50;
+    background-color: #030b23;
     color: #fff;
     border: none;
     cursor: pointer;
@@ -124,7 +125,8 @@
   }
   
   .button:hover {
-    background-color: #76b378;
+    background-color: #5570c3;
+    color: black;
   }
  
 
@@ -204,7 +206,7 @@
     height: 3px; /* Height of the underline */
     width: 200px; /* Width of the line */
     border-radius: 5px; /* Rounded corners for a smoother line */
-    background: linear-gradient(135deg, #68ee0f, #89e018); /* Gradient color for the line */
+    // background: linear-gradient(135deg, #68ee0f, #89e018); /* Gradient color for the line */
   }
   
 .popup-overlay {

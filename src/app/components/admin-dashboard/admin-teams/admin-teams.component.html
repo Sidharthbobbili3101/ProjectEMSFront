@@ -12,23 +12,23 @@
         <div *ngIf="teams.length > 0" class="teams-container">
             <div *ngFor="let team of teams" class="team-box">
 
-                <a (click)="goToTeam(team.teamName)">
-                    <h3 class="team-name" (click)="goToTeam(team.teamName)">{{ team.teamName }}</h3>
+                <div (click)="goToTeam(team.teamName)">
+                    <h3 class="team-name">{{ team.teamName }}</h3>
                     <h4 *ngIf="team.course.length > 0">Course : {{ team.course[0].courseName }}</h4>
                     <h4 *ngIf="team.course.length === 0">Course : None</h4>
                     <h5>Number of employees: {{ team.employee.length }}</h5>
-                    <link rel="stylesheet"
-                        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+                </div>
 
-                </a>
                 
-                <button (click)="setUpdatingTeam(team)" class="icon-button update-button">
+               <button type="button" (click)="setUpdatingTeam(team); $event.stopPropagation()" class="icon-button update-button">
                     <i class="fas fa-edit"></i>
                 </button>
 
-                <button (click)="deleteTeams(team.teamName)" class="icon-button delete-button">
-                    <i class="fas fa-trash"></i>
+
+                <button type="button"  (click)="deleteTeams(team.teamName); $event.stopPropagation()" class="icon-button delete-button">
+                  <i class="fas fa-trash"></i>
                 </button>
+
             </div>
 
         </div>
@@ -97,9 +97,12 @@
  <div class="modal" tabindex="-1" [ngClass]="{ show: updatingTeam }" *ngIf="updatingTeam">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
-      <div class="modal-header" style="background-color: #4caf50; color: white;">
+      <div class="modal-header">
         <h3 class="modal-title"  style="color: white;">Update Team</h3>
-        <button type="button" class="btn-close" style="color: white;" (click)="closePopup1()" aria-label="Close"></button>
+        <button type="button" class="close-button" (click)="closePopup1()" aria-label="Close">
+        <i class="fas fa-times"></i>
+</button>
+
       </div>
 
       <div class="modal-body">

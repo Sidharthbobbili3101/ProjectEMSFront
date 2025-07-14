@@ -13,12 +13,14 @@
 }
 body {
     margin: 0;
+	background-color: rgb(255, 252, 245) !important;
     padding: 0;
     font: {
         size: var(--fontSize);
         family: var(--fontFamily);
     };
 }
+
 a {
     transition: var(--transition);
 	color: var(--headingColor);

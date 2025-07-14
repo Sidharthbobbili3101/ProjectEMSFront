@@ -1731,9 +1731,12 @@
 //   }
 // }
 
+// *{
+//   background-color: rgb(251, 240, 220);
+// }
 /* Navbar Styles */
 .db-navbar {
-  background-color: #030b23 !important;
+  background-color: #010e1f !important;
   position: fixed;
   width: 100%;
   z-index: 1100;
@@ -1784,10 +1787,10 @@
           max-width: 40px;
           border-radius: 50%;
           transition: all 0.3s ease;
-          border: 2px solid rgba(255, 255, 255, 0.2);
+          border: 2px solid rgba(246, 245, 237, 0.2);
           
           &:hover {
-            border-color: #4CAF50;
+            border-color: #8b9eb7;
           }
         }
         
@@ -1809,7 +1812,7 @@
           cursor: pointer;
           
           &:hover {
-            color: #4CAF50;
+            color: #8b9eb7;
           }
         }
         
@@ -1826,7 +1829,7 @@
           display: block !important;
           box-shadow: 0 5px 15px rgba(0,0,0,0.1);
           transition: all 0.3s;
-          background-color: rgb(219, 239, 219);
+          background-color: #8b9eb7;
           opacity: 0;
           transform: translateY(10px);
           
@@ -1843,8 +1846,9 @@
             }
             
             &:hover {
-              color: #4CAF50;
-              background-color: rgba(76, 175, 80, 0.1);
+              color: white;
+              background-color: #c8dffe;
+              border-radius: 4px;
             }
             
             i {
@@ -1863,7 +1867,7 @@
           }
           
           .active-name {
-            color: #4CAF50;
+            color: #7692e7;
           }
         }
       }
@@ -1880,12 +1884,21 @@
   height: calc(100vh - 57px);
   z-index: 1000;
   transition: all 0.3s ease;
+  background-color: #010e1f;
 }
 
 /* Hamburger Menu - Updated with blue icon and white background */
+.Hamburger-div{
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  border-top-left-radius: 15px;
+  background-color: rgb(255, 252, 245);
+}
+
 .hamburger-container {
-  width: 60px;
-  height: 60px; /* White background */
+  width: 50px;
+  height: 50px; /* White background */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1893,7 +1906,6 @@
   transition: all 0.3s ease;
   position: relative;
   left: 0;
-  top: 10px;
   z-index: 1001;
   
   .burger-menu {
@@ -1907,7 +1919,7 @@
       position: absolute;
       height: 3px;
       width: 100%;
-      background: #030b23; /* Blue color */
+      background: #010e1f; /* Blue color */
       border-radius: 3px;
       transition: all 0.3s ease;
       
@@ -1945,7 +1957,7 @@
 .db-left-sidebar-area {
   width: 250px;
   height: 100%;
-  background-color: #030b23;
+  background-color: #010e1f;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   overflow-y: auto;
   box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
@@ -1971,11 +1983,11 @@
       a {
         display: flex;
         align-items: center;
-        padding: 12px 20px;
+        padding: 8px 10px;
         color: white;
         text-decoration: none;
         transition: all 0.3s;
-        font-weight: 500;
+        font-size: 12px;
         
         i {
           font-size: 1.1rem;
@@ -1992,18 +2004,16 @@
         }
         
         &:hover {
-          background-color: rgba(6, 35, 121, 0.53);
-          color: #4CAF50;
-          
-          i {
-            color: white;
-          }
-        }
-        
-        &.active {
-          background-color: rgba(6, 35, 121, 0.53);
-          color: #4CAF50;
-          
+              background-color: #b5d5ff;
+              color: #010e1f;
+              border-radius: 4px;
+            }
+            
+            &.active {
+              background-color: #b5d5ff;
+              color: #010e1f;
+              border-radius: 4px;
+            
           &::after {
             content: '';
             position: absolute;
@@ -2011,7 +2021,7 @@
             top: 0;
             height: 100%;
             width: 4px;
-            background-color: #4CAF50;
+            background-color: #b5d5ff;
           }
           
           i {
@@ -2032,7 +2042,7 @@
           .submenu-icon {
             transition: transform 0.3s ease;
             margin-left: auto;
-            font-size: 1rem;
+            font-size: 0.8rem;
           }
           
           &.active {
@@ -2046,7 +2056,7 @@
           max-height: 0;
           overflow: hidden;
           transition: max-height 0.3s ease;
-          background-color: darken(#030b23, 5%);
+          background-color: darken(#010e1f, 2%);
           padding-left: 0;
           
           &.active {
@@ -2055,15 +2065,18 @@
           
           li a {
             padding-left: 30px;
-            font-size: 0.9rem;
-            font-weight: 400;
+            font-size:12px;
             
             &:hover {
-              background-color: rgba(6, 35, 121, 0.7);
+              background-color: #c8dffe;
+              color: #010e1f;
+              border-radius: 4px;
             }
             
             &.active {
-              background-color: rgba(6, 35, 121, 0.7);
+              background-color: #c8dffe;
+              color: #010e1f;
+              border-radius: 4px;
             }
           }
         }
@@ -2134,7 +2147,7 @@
   top: 15px;
   right: 190px;
   font-size: 18px;
-  background: linear-gradient(135deg, #305c13, #a9ee50);
+  // background: linear-gradient(135deg, #305c13, #a9ee50);
   color: #fff;
   font-weight: bold;  
   padding: 6px 22px;
@@ -2153,7 +2166,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1200;
+  z-index: 1100;
   animation: fadeIn 0.3s ease forwards;
   
   .custom-modal-content {
@@ -2166,8 +2179,8 @@
     animation: slideUp 0.3s ease forwards;
     
     .custom-modal-header {
-      background: linear-gradient(90deg, #4CAF50, #445e27);
-      color: white;
+      background: linear-gradient(90deg, #7692e7, #010e1f);
+      color: white !important;
       padding: 15px 20px;
       text-align: center;
       
@@ -2175,6 +2188,7 @@
         font-size: 1.3rem;
         font-weight: 600;
         margin: 0;
+        color: white;
       }
     }
     

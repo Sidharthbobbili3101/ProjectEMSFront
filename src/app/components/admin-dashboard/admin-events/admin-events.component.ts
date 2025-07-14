@@ -93,5 +93,17 @@ export class AdminEventsComponent implements OnInit{
       gotoAllEvents() {
         this.router.navigate(['/admin-event-list']);
         }
+
+        isAddModalOpen: boolean = false;
+
+openAddEventModal(): void {
+  this.isAddModalOpen = true;
+}
+
+closeAddEventModal(): void {
+  this.isAddModalOpen = false;
+  this.addEventForm.reset();
+}
+
        
     }

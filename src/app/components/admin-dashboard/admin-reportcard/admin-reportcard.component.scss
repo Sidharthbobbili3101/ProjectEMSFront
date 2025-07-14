@@ -205,25 +205,26 @@
 // }
 
 .container-box {
-  padding: 20px;
+  padding: 10px;
 }
 
 .scrollable-table {
   max-height: 600px;
   overflow-y: auto;
-  background-color: #f9f9f9;
-  padding: 15px;
+  // background-color: #f9f9f9;
+  padding: 2px;
   border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  // box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 .view-btn {
   background-color: #007bff;
   color: white;
   border: none;
-  padding: 5px 12px;
+  padding: 0px 10px;
   border-radius: 4px;
   cursor: pointer;
+  font-size: 12px;
 }
 
 .view-btn:hover {
@@ -246,7 +247,7 @@
 .modal-content {
   background-color: white;
   border-radius: 8px;
-  padding: 20px;
+  padding: 10px;
   width: 400px;
   max-width: 90%;
 }
@@ -259,23 +260,36 @@
 .scrollable-table {
   margin: 20px 0;
 }
-
+p{
+  font-size: 12px;
+  
+}
+h5{
+  font-size: 14px;
+}
 .table {
   width: 100%;
   border-collapse: collapse;
   text-align: center;
+  font-size: small;
+  align-items: center;
 }
 
 .table th {
-  background-color: #4CAF50 !important; 
+  background-color: #030b23 !important; 
   color: white;
   padding: 10px;
-  font-weight: bold;
+  // font-weight: bold;
+  font-size: 13px;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
 }
 
 .table td {
-  padding: 8px;
+  padding: 2px;
   border: 1px solid #ddd !important; 
+  font-size: small;
+  align-items: center;
 }
 
 .table tbody tr:nth-child(even) {
@@ -294,7 +308,7 @@
 }
 
 .scrollable-table {
-  max-width: 100%;
+  max-width: 90%;
   overflow-x: auto;
 }
 
@@ -309,6 +323,7 @@
   height: 100%;
   background-color: rgba(0, 0, 0, 0.8);
   z-index: 1000;
+  font-size: small;
 }
 
 .popup-content {
@@ -317,15 +332,16 @@
   border-radius: 8px;
   max-width: 600px;
   width: 90%;
+  font-size: small;
 }
 
 .close-btn {
-  font-size: 20px;
-  font-weight: bold;
+  font-size: 15px;
+  // font-weight: bold;
   cursor: pointer;
   position: absolute;
-  top: 10px;
-  right: 10px;
+  // top: 10px;
+  // right: 10px;
 }
 .close-btn{
   height: 30px;
@@ -334,16 +350,20 @@
 }
 .view-btn{
   background-color: #4CAF50 !important;
-  height: 30px;
-  width: 50px;
+  height: 20px;
+  width: 40px;
 }
 .container-box {
   padding: 20px;
 }
 
 .scrollable-table {
-  max-width: 100%;
-  overflow-x: auto;
+    max-width: 90%;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .popup {
@@ -385,9 +405,10 @@
 }
 
 .table {
-  width: 100%;
+  width: 80%;
   margin-top: 20px;
   border-collapse: collapse;
+  font-size: small;
 }
 
 .table th, .table td {

@@ -29,6 +29,7 @@ export class AdminDashboardComponent implements OnInit {
   totalTeams: number;
   teamLeads: Employee[];
   employees: Employee[];
+  recentEmployees: Employee[];
   photo: any;
   // photoUrl: string | undefined;
   photoUrl: string = '/assets/images/humaaan-3.png';
@@ -38,11 +39,8 @@ export class AdminDashboardComponent implements OnInit {
   constructor(  private breakpointObserver: BreakpointObserver,private employeeService: EmployeeService, private router: Router) { }
   ngOnInit(): void {
 
-    this.isHandset$.subscribe(isHandset => {
-      this.sidebarOpened = !isHandset;
-      this.hamburgerActive = isHandset && this.sidebarOpened;
-    });
-
+    // this.getTotalEmployees();
+    this.loadEmployeeCounts();
     this.getTotalCourses();
     this.getTotalTeams();
     this.getTotalEmployeesByRole("TeamLead", (data) => this.totalTeamLeads = data);
@@ -117,7 +115,9 @@ toggleSidebar() {
   navigateToTeams(): void {
     this.router.navigate(['/admin-teams']);
   }
-
+  navigateToEmployees(): void {
+    this.router.navigate(['/admin-employees']);
+  }
 
 
   getTotalEmployeesByRole(roleName: string, callback: (data: number) => void): void {
@@ -153,6 +153,20 @@ toggleSidebar() {
       }
     );
   }
+
+    getTotalEmployees(): void {
+    this.employeeService.getAllEmployees().subscribe(
+      (data: any) => {
+        this.totalEmployees= data;
+        console.log("Total Employees: ", this.totalEmployees);
+      },
+      (error) => {
+        console.error('Error fetching total employees', error);
+      }
+    );
+  }
+
+
   getEmployeesByRole(roleName: string): void {
 
 
@@ -179,8 +193,18 @@ toggleSidebar() {
           this.employees.forEach(employee => {
             this.loadPhoto(employee);
           });
-          console.log("employees details are", this.employees?.length);
-        }
+          
+        }else {
+        // Merge Developers and Testers into all employees
+        this.employees = this.employees.concat(data);
+
+        // Sort and limit to latest 5 for recentUsers table
+        const sorted = this.employees.sort((a, b) =>
+          new Date(b.dateOfJoin).getTime() - new Date(a.dateOfJoin).getTime()
+        );
+        this.recentEmployees = sorted.slice(0, 3);
+        this.recentEmployees.forEach(emp => this.loadPhoto(emp));
+      }
       },
       (error) => {
         console.error('Error in fetching employees', error);
@@ -251,6 +275,38 @@ toggleSidebar() {
       },
     });
   }
+
+  loadEmployeeCounts(): void {
+  let teamLeads = 0;
+  let developers = 0;
+  let testers = 0;
+
+  this.getTotalEmployeesByRole("TeamLead", (data) => {
+    this.totalTeamLeads = data;
+    teamLeads = data;
+    updateTotal();
+  });
+
+  this.getTotalEmployeesByRole("Developer", (data) => {
+    this.totalDevelopers = data;
+    developers = data;
+    updateTotal();
+  });
+
+  this.getTotalEmployeesByRole("Tester", (data) => {
+    this.totalTesters = data;
+    testers = data;
+    updateTotal();
+  });
+
+  const updateTotal = () => {
+    // Check if all roles are loaded
+    if (teamLeads !== 0 || developers !== 0 || testers !== 0) {
+      this.totalEmployees = teamLeads + developers + testers;
+      console.log("Total Employees (calculated):", this.totalEmployees);
+    }
+  };
+}
 
 
 }

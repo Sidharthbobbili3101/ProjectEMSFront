@@ -1,136 +1,125 @@
-leaves.html
- 
- 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
- 
 <app-admin-navbar></app-admin-navbar>
- 
- 
+
 <div class="body">
   <div class="container shadow-box">
     <div class="title">Manage Leaves</div>
-    <div class="content">
- 
-     <div class="btn-group mb-6" role="group" aria-label="Leave Status Filter">
-       
-  <button
-    type="button"
-    class="button spaced-button"
-    (click)="setStatusFilter('ALL')">
-    All Leaves
-  </button>
-  <button
-    type="button"
-    class="button spaced-button"
-    (click)="setStatusFilter('PENDING')">
-    Pending Leaves
-  </button>
-  <button
-    type="button"
-    class="button spaced-button"
-    (click)="setStatusFilter('APPROVED')">
-    Approve
-  </button>
-  <button
-    type="button"
-    class="button spaced-button"
-    (click)="setStatusFilter('REJECTED')">
-    Reject
-  </button>
-</div>
- 
- 
- 
-      <div class="box">
- 
- 
-        <div class="scrollable-table">
- 
- 
-          <table class="table table-bordered table-striped ">
- 
-            <thead>
-              <tr>
-                <th class="text-center">Select</th>
-                <th class="text-center">EmployeeId</th>
-                <th class="text-center">Type</th>
-                <th class="text-center">Status</th>
- 
-                <th class="text-center">From</th>
-                <th class="text-center">To</th>
- 
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let leave of filteredLeaves" (mouseover)="showReason($event,leave.reason)"
-                (mouseleave)="hideReason()">
-                <td class="text-center">
-                  <input type="checkbox" (change)="onCheckboxChange(leave.leaveId, $event)">
-                </td>
-                <td class="text-center">
-                  <a href="javascript:void(0)" (click)="showEmployeeDetails(leave.employeeId)">
-                    {{ leave.employeeId }}
-                  </a>
-                </td>
-                <td class="text-center">{{ leave.leaveType }}</td>
-                <td class="text-center">{{ leave.status }}</td>
-                <td class="text-center">{{ leave.startDate}}</td>
-                <td class="text-center">{{leave.endDate}}</td>
- 
-              </tr>
-            </tbody>
-          </table>
-        </div>
- 
-        <div *ngIf="statusFilter === 'PENDING'" style="justify-content: center; margin-top: 10px;" class="button-container">
-              <button class="button" (click)="approveLeaves()">Approve</button>
-              <button class="button" (click)="rejectLeaves()">Reject</button>
-        </div>
- 
- 
+
+    <!-- Filter Buttons -->
+    <div class="btn-group mb-4" role="group" aria-label="Leave Status Filter">
+      <button class="button spaced-button all" (click)="setStatusFilter('ALL')">All Leaves</button>
+      <button class="button spaced-button pending" (click)="setStatusFilter('PENDING')">Pending Leaves</button>
+      <button class="button spaced-button approved" (click)="setStatusFilter('APPROVED')">Approved</button>
+      <button class="button spaced-button reject" (click)="setStatusFilter('REJECTED')">Rejected</button>
+    </div>
+
+    <!-- Leave Table -->
+    <div class="box">
+      <div class="scrollable-table">
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th class="text-center">Select</th>
+              <th class="text-center">Employee ID</th>
+              <th class="text-center">Type</th>
+              <th class="text-center">Status</th>
+              <th class="text-center">From</th>
+              <th class="text-center">To</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let leave of (statusFilter === 'ALL' || statusFilter === 'APPROVED' ? paginatedLeaves : filteredLeaves)"
+              (mouseover)="showReason($event, leave.reason)"
+              (mouseleave)="hideReason()"
+            >
+              <td class="text-center">
+                <input type="checkbox" (change)="onCheckboxChange(leave.leaveId, $event)" />
+              </td>
+              <td class="text-center">
+                <a href="javascript:void(0)" (click)="showEmployeeDetails(leave.employeeId)">
+                  {{ leave.employeeId }}
+                </a>
+              </td>
+              <td class="text-center">{{ leave.leaveType }}</td>
+              <td class="text-center">{{ leave.status }}</td>
+              <td class="text-center">{{ leave.startDate }}</td>
+              <td class="text-center">{{ leave.endDate }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Action Buttons -->
+      <div *ngIf="statusFilter === 'PENDING'" class="button-container mt-3">
+        <button class="button approved" (click)="approveLeaves()">Approve</button>
+        <button class="button reject" (click)="rejectLeaves()">Reject</button>
+      </div>
+
+      <!-- Pagination (Only for ALL Leaves) -->
+      <!-- Pagination (For ALL and APPROVED Leaves) -->
+      <div *ngIf="statusFilter === 'ALL' || statusFilter === 'APPROVED'" class="pagination-controls mt-3 d-flex justify-content-center">
+        <button
+          class="btn btn-sm btn-primary me-1"
+          [disabled]="currentPage === 1"
+          (click)="onPageChange(currentPage - 1)"
+        >
+          Previous
+        </button>
+
+        <ng-container *ngFor="let page of [].constructor(totalPages()); let i = index">
+          <button
+            class="btn btn-sm me-1"
+            [class.btn-primary]="i + 1 === currentPage"
+            [class.btn-outline-primary]="i + 1 !== currentPage"
+            (click)="onPageChange(i + 1)"
+          >
+            {{ i + 1 }}
+          </button>
+        </ng-container>
+
+        <button
+          class="btn btn-sm btn-primary"
+          [disabled]="currentPage === totalPages()"
+          (click)="onPageChange(currentPage + 1)"
+        >
+          Next
+        </button>
       </div>
     </div>
- 
- 
- 
- 
-    <!-- Employee Details Box -->
-    <div class="details-box" *ngIf="selectedEmployee" [ngStyle]="{'display': showDetails ? 'block' : 'none'}">
-      <div class="details-header">
-        <h5>Employee Details</h5>
+
+    <!-- Employee Detail Box -->
+    <div class="details-box" *ngIf="selectedEmployee && showDetails">
+      <div class="details-header d-flex justify-content-between align-items-center">
+        <h5 class="m-0">Employee Details</h5>
         <button class="close" (click)="closeDetails()">×</button>
       </div>
       <div class="details-body">
         <p><strong>Employee ID:</strong> {{ selectedEmployee.employeeId }}</p>
-        <p><strong>FirstName:</strong> {{ selectedEmployee.firstName }}</p>
-        <p><strong>LastName:</strong> {{ selectedEmployee.lastName}}</p>
+        <p><strong>First Name:</strong> {{ selectedEmployee.firstName }}</p>
+        <p><strong>Last Name:</strong> {{ selectedEmployee.lastName }}</p>
         <p><strong>Email:</strong> {{ selectedEmployee.employeeEmail }}</p>
         <p><strong>Role:</strong> {{ selectedEmployee.roles[0].roleName }}</p>
-        <p><strong>DateOfJoin:</strong> {{ selectedEmployee.dateOfJoin }}</p>
- 
+        <p><strong>Date of Join:</strong> {{ selectedEmployee.dateOfJoin }}</p>
       </div>
     </div>
-    <!-- Leave Reason Box -->
-    <div class="reason-box" *ngIf=showReasonBox
-      [ngStyle]="{'display': showReasonBox ? 'block' : 'none', 'top': positionTop, 'left': positionLeft}">
+
+    <!-- Leave Reason Box (Tooltip Style) -->
+    <div
+      class="reason-box"
+      *ngIf="showReasonBox"
+      [ngStyle]="{ display: showReasonBox ? 'block' : 'none', top: positionTop, left: positionLeft }"
+    >
       {{ currentReason }}
     </div>
- 
+
     <!-- Popup Message -->
     <div class="popup" *ngIf="popupMessage" [ngClass]="popupType">
       <div class="popup-content">
-        <!-- <img [src]="popupIcon" alt="Popup Icon"> -->
-        <div [class]="isSuccess?'icon':'icon1'" [innerHtml]="popupIcon"></div>
-        <h2 [style.color]="textcolor">{{popupTitle}}</h2>
-        <p [style.color]="textcolor" [style.fontSize.px]="20">{{popupMessage}}</p>
-        <button [style.background-color]="textcolor" type="button" (click)="closePopupResult()">OK</button>
- 
- 
+        <div [class]="isSuccess ? 'icon' : 'icon1'" [innerHtml]="popupIcon"></div>
+        <h2 [style.color]="textcolor">{{ popupTitle }}</h2>
+        <p [style.color]="textcolor" [style.fontSize.px]="20">{{ popupMessage }}</p>
+        <button [style.backgroundColor]="textcolor" type="button" (click)="closePopupResult()">OK</button>
       </div>
     </div>
- 
- 
   </div>
- 
 </div>
- 

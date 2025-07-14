@@ -164,243 +164,243 @@
 
 
 @import "../admin-dashboard/admin-dashboard.component.scss";
+// Responsive container and padding
+.db-main-content-area {
+  padding: 80px 30px 30px 190px;
+  background-color: #f9f9f9;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: rgb(255, 252, 246);
+}
 
-/* General Button Styling */
+.div-container {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  // background: white;
+  padding: 30px;
+  border-radius: 12px;
+  // box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+// Section buttons (Top nav buttons for filtering)
 .button-container {
   display: flex;
-  justify-content: center; /* Centers buttons horizontally */
-  align-items: center; /* Centers buttons vertically */
-  gap: 5px; /* Optional: space between buttons */
-  margin-top: 30px;
-  margin-bottom: 30px;
-}
-
-
-.button-container .button:hover {
-  background-color: #4a834c;
-}
-
-.button-container .active {
-  background-color: #4caf50;
-  color: white;
-}
-
-/* Table Styling */
-.table-sm td
-{
-  padding: 0.3rem; /* Compact padding */
-  font-size: 0.875rem; /* Smaller text for compact view */
-}
-
-.table-sm th {
-  padding: 0.8rem; /* Compact padding */
-  font-size: 0.875rem; /* Smaller text for compact view */
-}
-
-
-// .table-bordered td,
-// .table-bordered th {
-//   border: 1px solid #4caf50; /* Consistent cell borders */
-// }
-
-// .table-bordered th {
-//   background-color: #4caf50; /* Header background color */
-// }
-
-.table-bordered td {
-  border: 1px solid #4caf50; /* Consistent cell borders */
-}
-
-.table-bordered th {
-  background-color: #4caf50; /* Header background color */
-  border-left: 1px solid #4caf50; /* Left border */
-  border-right: 1px solid #4caf50; /* Right border */
-}
-
-.table-striped tbody tr:nth-of-type(odd) {
-  background-color: white; /* Subtle striping for readability */
-}
-
-.table-hover tbody tr:hover {
-  background-color: white; /* Highlight row on hover */
-}
-
-.table td,
-.table th {
-  vertical-align: middle; /* Align text vertically in the middle */
-}
-
-/* Scrollable Table Styling */
-.scrollable-table {
-  max-height: 380px;
-  // overflow-y: auto; 
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Adds shadow */
-  border-radius: 10px; 
-  
-}
-
-.scrollable-table thead tr:first-child th:first-child {
-  border-top-left-radius: 10px; /* Rounds top-left corner */
-}
-
-.scrollable-table thead tr:first-child th:last-child {
-  border-top-right-radius: 10px; /* Rounds top-right corner */
-}
-
-
-.scrollable-table tbody tr:hover {
-  background-color: #ffffff; /* Hover effect */
-}
-
-/* Image Styling */
-.img-thumbnail {
-  border: none; /* Remove border from images */
-  border-radius: 50%; /* Circular thumbnails */
-}
-
-.scrollable-table img {
-  border: 1px solid #ddd; /* Adds a border around images */
-  padding: 1px; /* Adds padding inside the border */
-}
-
-
-/* Details Box Styling */
-.details-box {
-  position: fixed; /* Fixes the box to the viewport */
-  top: 50%; /* Vertically center */
-  left: 50%; /* Horizontally center */
-  transform: translate(-50%, -50%); /* Offset by 50% of the box’s width and height */
-  width: 400px; /* Customize the width */
-  padding: 20px;
-  background: #fff;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
-  z-index: 1000; /* Keeps the box above other content */
-  border-radius: 5px; /* Rounded corners */
-  border: 1px solid #0c0404;
-}
-
-.details-header {
-  font-size: 20px; /* Adjust heading size */
-  font-weight: bold;
-  text-align: center; /* Center the heading */
-  margin-bottom: 15px; /* Space below heading */
-}
-
-.details-body {
-  font-size: 16px; /* Adjust content size */
-  text-align: left; /* Default alignment */
-}
-
-.details-body p {
-  margin: 5px 0; /* Add spacing between paragraphs */
-  padding-left: 20px;
-  color: #0c0404;
-}
-
-/* Close Button Styling */
-.close {
-  position: absolute; /* Position within the details box */
-  top: 10px; /* 10px from the top */
-  right: 10px; /* 10px from the right */
-  background: none;
-  border: none;
-  font-size: 20px;
-  cursor: pointer;
-  color: #ff4d4d; /* Red close button */
-}
-
-.close:hover {
-  color: red; /* Change color on hover */
-}
-
-
-/* Table Styling: Remove borders for specific columns */
-.table-bordered td:first-child, 
-.table-bordered th:first-child {
-  border-left: none; /* Remove left border for the first column */
-}
-
-.table-bordered td:last-child, 
-.table-bordered th:last-child {
-  border-right: none; /* Remove right border for the last column */
-}
-
-
-/* Ensure all rows have a white background */
-.scrollable-table tbody tr, 
-.scrollable-table tbody td {
-  background-color: #ffffff; /* Set white background */
-}
-
-/* Remove any existing striped row styles */
-.scrollable-table tbody tr:nth-of-type(odd) {
-  background-color: #ffffff; /* Override any alternate row coloring */
-}
-
-/* Remove hover background if necessary */
-.scrollable-table tbody tr:hover {
-  background-color: #ffffff; /* Keep the background white on hover */
-}
-
-
-
-.button {
-  padding: 7px 14px;
-  background-color: transparent;
-  color: black;
-  border: 1px solid black;
-  border-radius: 5px;
-  display: flex;
-  font-weight: bold;
-  align-items: center;
-  gap: 5px; /* Space between icon and text */
-  font-size: 0.9rem; /* Adjust font size */
-  cursor: pointer;
-  transition: background-color 0.3s, color 0.3s;
-}
-
-.button.active {
-  background-color: #4caf50; /* Green background for active buttons */
-  color: white; /* White text for active buttons */
-  border: none;
-}
-
-.button:hover {
-  background-color: #5fa162; /* Light hover effect */
-  color: white;
-  border: none;
-}
-
-.button i {
-  font-size: 1.1rem; /* Adjust icon size */
-}
-
-
-/* General Button Styles */
-.btn {
-  font-size: 14px;
-  margin-right: 20px;
-  font-weight: bold;
-  padding: 8px 16px;
-  border-radius: 10px;
-  border: 1px solid gray;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-.btn-xs {
-  font-size: 12px !important;
-  padding: 4px 8px !important; /* Reduce padding */
-  line-height: 1 !important;
-  border-radius: 4px !important; /* Slightly rounded corners */
-}
-.custom-button {
-  color: black;
+  gap: 12px;
+  margin-bottom: 30px;
+
+  .button {
+    font-size: 14px;
+    padding: 10px 20px;
+    background-color: transparent;
+    border: 2px solid #11214e;
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+
+    i {
+      font-size: 1.1rem;
+      margin-right: 5px;
+    }
+  }
+  .btn-emp{
+    background-color: #11214e;
+    border: 2px solid #0a142e;
+    &:hover {
+      background-color: #0b1635;
+      color: white;
+    }
+
+    &.active {
+      background-color: #11214e;
+      color: white;
+    }
+  }
+  .btn-dev{
+    background-color: cadetblue;
+    border: 2px solid rgb(48, 107, 109);
+    &:hover {
+      background-color: rgb(39, 87, 88);
+      color: white;
+    }
+
+    &.active {
+      background-color: rgb(87, 144, 146);
+      color: white;
+    }
+  }
+  .btn-tester{
+    background-color: coral;
+    border: 2px solid rgb(208, 103, 64);
+      &:hover {
+      background-color: rgb(174, 86, 53);
+      color: white;
+    }
+
+    &.active {
+      background-color: rgb(234, 116, 74);
+      color: white;
+    }
+  }
+  .btn-team{
+    background-color: rgb(229, 167, 11);
+    border: 2px solid rgb(187, 138, 16);
+     &:hover {
+      background-color: rgb(162, 120, 14);
+      color: white;
+    }
+
+    &.active {
+      background-color: rgb(161, 123, 27);
+      color: white;
+    }
+  }
 }
 
-.custom-button:hover {
+// Table styling
+.scrollable-table {
+  overflow-y: auto;
+  max-height: 450px;
+  border-radius: 10px;
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead th {
+    background-color: #030b23;
+    color: white;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  tbody td {
+    text-align: center;
+    padding: 2px;
+    font-size: 12px;
+    vertical-align: middle;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f8f9fc;
+  }
+
+  tbody tr:hover {
+    background-color: #eef2fa;
+  }
+}
+
+// Employee thumbnail + ID button
+.custom-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px !important;
+  font-size: 13px;
+  // background-color: #f0f4f8;
+  // border: 1px solid #d1d9e6;
+  color: #11214e;
+  border-radius: 20px;
+  // transition: all 0.3s ease;
+
+  &:hover {
+    // background-color: #007bff;
+    color: white;
+    // border-color: #007bff;
+  }
+
+  .emp-img {
+    width: 20px !important;
+    height: 20px !important;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #ccc;
+  }
+}
+
+// Modal / Details box
+.details-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  // box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  z-index: 2000;
+
+  .details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 600;
+    color: #030b23;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+
+    .close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: #e74c3c;
+      cursor: pointer;
+
+      &:hover {
+        color: red;
+      }
+    }
+  }
+
+  .details-body {
+    margin-top: 15px;
+    font-size: 15px;
+    line-height: 1.6;
+
+    p {
+      margin: 8px 0;
+      strong {
+        color: #333;
+      }
+    }
+  }
+}
+
+.pagination-container{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+.btn-page{
+  padding: 4px 4px;
+}
+
+.pagination-container button {
+  border-radius: 5px;
+  font-size: 10px;
+  padding: 4px 8px;
+}
+
+.pagination-container button.active {
+  background-color: #11214e;
   color: white;
-  border-color: #007bff; 
+}
+@media (max-width: 991px) {
+  .db-main-content-area {
+    padding: 10px !important;
+  }
+}
+@media (max-width: 1290px) {
+    .db-main-content-area {
+    padding: 100px 20px 0px 250px;
+  }
 }

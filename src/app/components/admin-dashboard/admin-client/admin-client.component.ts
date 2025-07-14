@@ -11,7 +11,6 @@ export class AdminClientComponent implements OnInit {
   clients: ClientHistory[] = [];
   filteredClients: ClientHistory[] = [];
   hoveredEmployee: any = null;
-  hoverPosition = { x: 0, y: 0 };
   isLoadingEmployee = false;
   isFiltering = false;
 
@@ -26,7 +25,6 @@ export class AdminClientComponent implements OnInit {
       next: (data) => {
         this.clients = data;
         this.filteredClients = data;
-        console.log("data : ", data);
       },
       error: (err) => {
         console.error('Error fetching clients:', err);
@@ -34,13 +32,12 @@ export class AdminClientComponent implements OnInit {
     });
   }
 
-  onEmployeeClick(employeeName: string, event: MouseEvent): void {
+  onEmployeeClick(employeeName: string): void {
     if (this.hoveredEmployee?.fullName === employeeName) {
       this.hoveredEmployee = null;
       return;
     }
 
-    this.hoverPosition = { x: event.clientX, y: event.clientY };
     this.isLoadingEmployee = true;
 
     const nameParts = employeeName.split(' ');
