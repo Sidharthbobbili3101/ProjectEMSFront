@@ -1,6 +1,3 @@
-
-<!-- RMS VERIFICATION COMPONENT -->
-
 <app-rms-navbar></app-rms-navbar>
 <div class="body">
   <div class="employee-container">
@@ -19,24 +16,42 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let applicant of applicants">
-          <td>{{ applicant.firstName }} {{ applicant.lastName }}</td>
+        <tr *ngFor="let applicant of applicants | paginate: { itemsPerPage: 5, currentPage: currentPage }">
+          <td>{{ applicant.firstName }} 
+            <!-- {{ applicant.lastName }} -->
+          </td>
           <td>{{ applicant.email }}</td>
-          <td>
-            <a (click)="viewDocument(applicant.documents.pan)" style="cursor: pointer;" class="action-link">
-              <i class="fas fa-eye"></i> View
-            </a>
-          </td>
-          <td>
-            <a (click)="viewDocument(applicant.documents.aadhaar)" style="cursor: pointer;" class="action-link">
-              <i class="fas fa-eye"></i> View
-            </a>
-          </td>
-          <td>
-            <a (click)="viewDocument(applicant.documents.degreeCertificate)" style="cursor: pointer;" class="action-link">
-              <i class="fas fa-eye"></i> View
-            </a>
-          </td>
+
+         <!-- <td>
+  <button class="btn btn-outline-primary btn-sm"
+          (click)="viewDocument(applicant.id, 'pan')">
+    View PAN
+  </button>
+</td>
+
+<td>
+  <button class="btn btn-outline-primary btn-sm"
+          (click)="viewDocument(applicant.id, 'aadhaar')">
+    View Aadhaar
+  </button>
+</td>
+
+<td>
+  <button class="btn btn-outline-primary btn-sm"
+          (click)="viewDocument(applicant.id, 'degreecertificate')">
+    View Degree
+  </button>
+</td> -->
+
+<td>
+  <button class="btn btn-outline-primary btn-sm" (click)="viewDocument(applicant.id, 'pan')">View PAN</button>
+</td>
+<td>
+  <button class="btn btn-outline-primary btn-sm" (click)="viewDocument(applicant.id, 'aadhaar')">View Aadhaar</button>
+</td>
+<td>
+  <button class="btn btn-outline-primary btn-sm" (click)="viewDocument(applicant.id, 'degreecertificate')">View Degree</button>
+</td>
           <td>{{ applicant.status }}</td>
           <td>
             <button class="btn btn-primary" (click)="openDocumentVerificationPopup(applicant)">Proceed</button>
@@ -46,6 +61,7 @@
     </table>
   </div>
 
+  <!-- Document Verification Popup -->
   <div *ngIf="showDocumentVerificationPopup" class="popup-overlay">
     <div class="popup-content">
       <button class="close-btn" (click)="closeDocumentVerificationPopup()">&times;</button>
@@ -60,21 +76,60 @@
       </div>
 
       <div class="popup-actions">
-        <button class="btn btn-warning" 
-        (click)="reconfirmDocument()" 
-        [disabled]="!anyDocumentsUnverified()" 
-        [ngClass]="{ 'disabled-cursor': !anyDocumentsUnverified() }">
-  Send Re-confirmation mail
-</button>
+        <button class="btn btn-warning"
+                (click)="reconfirmDocument()"
+                [disabled]="!anyDocumentsUnverified()">
+          Send Re-confirmation mail
+        </button>
 
-<button class="btn btn-success" 
-        [disabled]="!allDocumentsVerified()" 
-        (click)="generateOfferLetter()" 
-        [ngClass]="{ 'disabled-cursor': !allDocumentsVerified() }">
-  Generate Offer Letter
-</button>
-
+        <button class="btn btn-success"
+                (click)="generateOfferLetter()"
+                [disabled]="!allDocumentsVerified()">
+          Generate Offer Letter
+        </button>
       </div>
     </div>
   </div>
+</div>
+
+
+
+<!-- Document Preview Modal -->
+<!-- <div class="modal-overlay" *ngIf="pdfUrl">
+  <div class="modal-content">
+    <button class="close-button" (click)="closePdfViewer()">&times;</button>
+    <iframe [src]="pdfUrl" width="100%" height="600px" frameborder="0"></iframe>
+    <p style="text-align:center;"><a [href]="pdfUrl" target="_blank">Open in new tab</a></p>
+  </div>
+</div> -->
+
+<!-- PDF Viewer Section -->
+<!-- <div *ngIf="pdfUrl" class="pdf-preview">
+  <h3>Preview</h3>
+  <iframe [src]="pdfUrl" width="100%" height="600px"></iframe>
+  <button (click)="closePdfViewer()">Close</button>
+</div> -->
+
+<!-- PDF Preview Modal -->
+<div class="modal fade" id="pdfPreviewModal" tabindex="-1" role="dialog" aria-labelledby="pdfModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="pdfModalLabel">Document Preview</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <iframe [src]="pdfUrl" width="100%" height="600px" frameborder="0"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Pagination Controls -->
+<div class="pagination-wrapper">
+  <pagination-controls
+    (pageChange)="currentPage = $event"
+    [autoHide]="true"
+    [directionLinks]="true"
+    [maxSize]="7"
+  ></pagination-controls>
 </div>

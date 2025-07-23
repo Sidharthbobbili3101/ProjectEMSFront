@@ -3,7 +3,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { EmployeeService } from 'src/app/employee.service';
 import { Employee } from 'src/app/Models/Employee';
 import { Leave } from 'src/app/Models/Leave';
-
+ 
 @Component({
   selector: 'app-leaves-component',
   templateUrl: './leaves-component.html',
@@ -13,21 +13,21 @@ export class LeavesComponentComponent implements OnInit {
   allLeaves: Leave[] = [];
   filteredLeaves: Leave[] = [];
   paginatedLeaves: Leave[] = [];
-
+ 
   currentPage: number = 1;
   itemsPerPage: number = 10;
-
+ 
   statusFilter: string = 'ALL';
   selectedLeaveIds: number[] = [];
-
+ 
   selectedEmployee: Employee | null = null;
   showDetails: boolean = false;
-
+ 
   currentReason: string | null = null;
   showReasonBox: boolean = false;
   positionTop: string = '0px';
   positionLeft: string = '0px';
-
+ 
   popupMessage: string | null = null;
   textcolor: string;
   popupIcon: SafeHtml;
@@ -36,7 +36,7 @@ export class LeavesComponentComponent implements OnInit {
   tickIcon: SafeHtml;
   errorIcon: SafeHtml;
   isSuccess: boolean;
-
+ 
   constructor(
     private leaveService: EmployeeService,
     private sanitizer: DomSanitizer
@@ -44,11 +44,11 @@ export class LeavesComponentComponent implements OnInit {
     this.tickIcon = this.sanitizer.bypassSecurityTrustHtml('&#x2713;');
     this.errorIcon = this.sanitizer.bypassSecurityTrustHtml('&#9888;');
   }
-
+ 
   ngOnInit(): void {
     this.loadAllLeaves();
   }
-
+ 
   loadAllLeaves(): void {
     this.leaveService.getAllLeaves().subscribe(
       (data: Leave[]) => {
@@ -60,13 +60,13 @@ export class LeavesComponentComponent implements OnInit {
       }
     );
   }
-
+ 
   setStatusFilter(status: string): void {
     this.statusFilter = status;
     this.currentPage = 1;
     this.filterLeaves();
   }
-
+ 
   filterLeaves(): void {
     if (this.statusFilter === 'ALL') {
       this.filteredLeaves = [...this.allLeaves];
@@ -82,22 +82,22 @@ export class LeavesComponentComponent implements OnInit {
       this.filteredLeaves = [...this.allLeaves];
     }
   }
-
+ 
   paginateLeaves(): void {
     const startIndex = (this.currentPage - 1) * this.itemsPerPage;
     const endIndex = startIndex + this.itemsPerPage;
     this.paginatedLeaves = this.filteredLeaves.slice(startIndex, endIndex);
   }
-
+ 
   onPageChange(page: number): void {
     this.currentPage = page;
     this.paginateLeaves();
   }
-
+ 
   totalPages(): number {
     return Math.ceil(this.filteredLeaves.length / this.itemsPerPage);
   }
-
+ 
   onCheckboxChange(leaveId: number | undefined, event: any) {
     if (leaveId !== undefined) {
       if (event.target.checked) {
@@ -110,13 +110,13 @@ export class LeavesComponentComponent implements OnInit {
       }
     }
   }
-
+ 
   approveLeaves(): void {
     if (this.selectedLeaveIds.length === 0) {
       this.showError('No leaves selected');
       return;
     }
-
+ 
     for (const id of this.selectedLeaveIds) {
       this.leaveService.approveLeave(id).subscribe({
         next: () => {
@@ -129,16 +129,16 @@ export class LeavesComponentComponent implements OnInit {
         },
       });
     }
-
+ 
     this.selectedLeaveIds = [];
   }
-
+ 
   rejectLeaves(): void {
     if (this.selectedLeaveIds.length === 0) {
       this.showError('No leaves selected');
       return;
     }
-
+ 
     for (const id of this.selectedLeaveIds) {
       this.leaveService.rejectLeave(id).subscribe({
         next: () => {
@@ -151,10 +151,10 @@ export class LeavesComponentComponent implements OnInit {
         },
       });
     }
-
+ 
     this.selectedLeaveIds = [];
   }
-
+ 
   showEmployeeDetails(employeeId: string) {
     this.leaveService.getEmployeeDetails(employeeId).subscribe({
       next: (data: Employee) => {
@@ -166,29 +166,29 @@ export class LeavesComponentComponent implements OnInit {
       },
     });
   }
-
+ 
   closeDetails(): void {
     this.selectedEmployee = null;
     this.showDetails = false;
   }
-
+ 
   showReason(event: MouseEvent, reason: string | undefined) {
     if (reason) {
       this.currentReason = reason;
       this.showReasonBox = true;
-
+ 
       const target = event.target as HTMLElement;
       const rect = target.getBoundingClientRect();
       this.positionTop = `${rect.bottom + window.scrollY}px`;
       this.positionLeft = `${rect.left + window.scrollX}px`;
     }
   }
-
+ 
   hideReason(): void {
     this.currentReason = null;
     this.showReasonBox = false;
   }
-
+ 
   showError(message: string) {
     this.popupType = 'error';
     this.popupIcon = this.errorIcon;
@@ -197,7 +197,7 @@ export class LeavesComponentComponent implements OnInit {
     this.textcolor = 'red';
     this.isSuccess = false;
   }
-
+ 
   showSuccess(message: string) {
     this.popupType = 'success';
     this.popupIcon = this.tickIcon;
@@ -206,7 +206,7 @@ export class LeavesComponentComponent implements OnInit {
     this.textcolor = '#1bbf72';
     this.isSuccess = true;
   }
-
+ 
   closePopupResult(): void {
     this.popupMessage = null;
   }

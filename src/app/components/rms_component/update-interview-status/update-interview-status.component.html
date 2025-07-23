@@ -1,0 +1,66 @@
+<app-rms-navbar></app-rms-navbar>
+
+<div class="employee-interview-details-container">
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-spinner">Loading...</div>
+
+  <!-- Error -->
+  <div *ngIf="showError" class="error-message">Error loading interview details.</div>
+
+  <!-- Interview Details Table -->
+  <div class="interview-details-table">
+    <table *ngIf="!isLoading && !showError && interviewDetails.length > 0">
+      <thead>
+        <tr>
+          <th>Candidate Name</th>
+          <th>Candidate Email</th>
+          <th>Reference Person</th>
+          <th>Job Role</th>
+          <!-- <th>Package</th>
+          <th>Mode</th> -->
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let detail of interviewDetails  | paginate: { itemsPerPage: 5, currentPage: currentPage }">
+          <td>{{ detail.employeeName }}</td>
+          <td>{{ detail.employeeEmail }}</td>
+          <td>{{ detail.reference }}</td>
+          <td>{{ detail.jobRole }}</td>
+          <!-- <td>{{ detail.interviewPackage }}</td>
+          <td>{{ detail.interviewMode }}</td> -->
+          <td>{{ detail.interviewStatus }}</td>
+          <td>
+            <button class="update-btn" (click)="openStatusPopup(detail.interviewId)">Update Status</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="!isLoading && interviewDetails.length === 0" class="no-content">No interview details found.</div>
+  </div>
+</div>
+
+<!-- Popup for Shortlist/Reject -->
+<div *ngIf="showPopup" class="popup-overlay" (click)="closePopup()">
+  <div class="popup-content" (click)="$event.stopPropagation()">
+    <h3>Update Interview Status</h3>
+    <div class="action-buttons">
+      <button class="action-btn confirm" (click)="confirmStatusUpdate('Shortlisted')">Shortlist</button>
+      <button class="action-btn reject" (click)="confirmStatusUpdate('Rejected')">Reject</button>
+    </div>
+    <button class="close-btn" (click)="closePopup()">Cancel</button>
+  </div>
+</div>
+
+<!-- Success Popup -->
+<div *ngIf="successMessage" class="success-popup show">
+  <div class="success-content">
+    <div class="icon" [ngClass]="{
+      'tick-icon': successMessage.includes('Shortlisted'),
+      'cross-icon': successMessage.includes('Rejected')
+    }"></div>
+    <p>{{ successMessage }}</p>
+  </div>
+</div>

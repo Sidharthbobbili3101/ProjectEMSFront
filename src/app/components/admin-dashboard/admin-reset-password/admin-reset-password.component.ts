@@ -4,7 +4,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { AuthService } from 'src/app/auth/auth.service';
 import { EmployeeService } from 'src/app/employee.service';
 import { Employee } from 'src/app/Models/Employee';
-
+ 
 @Component({
   selector: 'app-admin-reset-password',
   templateUrl: './admin-reset-password.component.html',
@@ -24,9 +24,9 @@ export class AdminResetPasswordComponent implements OnInit {
   tickIcon: SafeHtml;
   errorIcon: SafeHtml;
   isSuccess: boolean;
-
-
-
+ 
+ 
+ 
   employee1!: Employee;
   employeeId1!: string;
   currentPassword: string;
@@ -34,7 +34,7 @@ export class AdminResetPasswordComponent implements OnInit {
   confirmPassword: string;
   password: string;
   emailStatus: boolean = false;
-
+ 
   constructor(
     private auth: AuthService,
     private employeeService: EmployeeService,
@@ -43,14 +43,14 @@ export class AdminResetPasswordComponent implements OnInit {
   ) {
     this.tickIcon = this.sanitizer.bypassSecurityTrustHtml('&#x2713;');
     this.errorIcon =this.sanitizer.bypassSecurityTrustHtml('&#9888;');
-
+ 
   }
-
+ 
   ngOnInit(): void {
     this.employeeForm = this.fb.group({
       firstName: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(20),this.noNumbersValidator]],
       lastName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(20),this.noNumbersValidator]],
-
+ 
       address: ['', Validators.required],
       employeeEmail: ['', [Validators.required, Validators.email]],
       phoneNumber: [
@@ -60,8 +60,8 @@ export class AdminResetPasswordComponent implements OnInit {
           Validators.pattern(/^\+91\d{10}$/) // Validate for exactly '+91' followed by 10 digits
         ]
       ]
-    });   
-
+    });  
+ 
     this.resetPasswordForm = this.fb.group(
       {
         currentPassword: [''],
@@ -75,7 +75,7 @@ export class AdminResetPasswordComponent implements OnInit {
       },
       { validators: this.passwordMatchValidator }
     );
-    
+   
     this.employeeId = this.auth.getEmployeeId();
     if (this.employeeId) {
       this.getEmployeeDetails();
@@ -83,8 +83,8 @@ export class AdminResetPasswordComponent implements OnInit {
       console.log('Employee ID is not set');
     }
   }
-
-
+ 
+ 
     noNumbersValidator(control:any){
       const regex=/^[A-Za-z]*$/;
       return regex.test(control.value)? null : {noNumbers:true}
@@ -96,7 +96,7 @@ export class AdminResetPasswordComponent implements OnInit {
       };
     }
     public hidePassword: boolean[] = [true, true]; // Assuming two password fields
-  
+ 
     public togglePassword(index: number) {
       console.log(`Toggling password visibility for index: ${index}`);
         this.hidePassword[index] = !this.hidePassword[index];
@@ -104,32 +104,32 @@ export class AdminResetPasswordComponent implements OnInit {
     onPhoneNumberInput(event: any): void {
       const input = event.target as HTMLInputElement;
       let value = input.value;
-    
+   
       // Ensure the value starts with '+91'
       if (!value.startsWith('+91')) {
         value = '+91' + value.replace(/^\+91/, '');
       }
-    
+   
       // Remove all non-numeric characters except '+91'
       value = '+91' + value.slice(3).replace(/\D/g, '');
-    
+   
       // Limit to 10 digits after '+91' (13 characters total)
       if (value.length > 13) {
         value = value.slice(0, 13);
       }
-    
+   
       input.value = value;
       this.employeeForm.get('phoneNumber')?.setValue(value, { emitEvent: false });
     }
-    
+   
     // onPhoneNumberKeydown(event: KeyboardEvent): void {
     //   const input = event.target as HTMLInputElement;
-    
+   
     //   // Prevent deleting or backspacing before '+91'
     //   if (input.selectionStart !== null && event.key === 'Backspace' && input.selectionStart <= 3) {
     //     event.preventDefault();
     //   }
-    
+   
     //   // Prevent entering non-numeric characters
     //   if (
     //     input.selectionStart !== null && // Ensure selectionStart is not null
@@ -143,16 +143,16 @@ export class AdminResetPasswordComponent implements OnInit {
     //     event.preventDefault();
     //   }
     // }
-
-
+ 
+ 
     onPhoneNumberKeydown(event: KeyboardEvent): void {
       const input = event.target as HTMLInputElement;
-    
+   
       // Prevent deleting or backspacing before '+91'
       if (input.selectionStart !== null && event.key === 'Backspace' && input.selectionStart <= 3) {
         event.preventDefault();
       }
-    
+   
       // Prevent entering non-numeric characters after '+91'
       const allowedKeys = [
         'Backspace',
@@ -161,7 +161,7 @@ export class AdminResetPasswordComponent implements OnInit {
         'ArrowRight',
         'Tab', // Allow navigation keys
       ];
-    
+   
       if (
         input.selectionStart !== null && // Ensure selectionStart is not null
         input.selectionStart > 3 &&
@@ -171,16 +171,16 @@ export class AdminResetPasswordComponent implements OnInit {
         event.preventDefault();
       }
     }
-    
-    
-    
+   
+   
+   
   getEmployeeDetails() {
     this.employeeService.getEmployeeDetails(this.employeeId).subscribe(
       (res: Employee) => {
         this.employee = res;
-
+ 
         console.log("Employee data retrieved:", this.employee.firstName);
-
+ 
         this.employeeForm.patchValue({
           firstName: this.employee.firstName,
           lastName: this.employee.lastName,
@@ -195,25 +195,25 @@ export class AdminResetPasswordComponent implements OnInit {
       }
     );
   }
-
-
+ 
+ 
   updateEmployee() {
     if (!this.employeeForm.invalid) {
       this.employee = this.employeeForm.value;
       this.employeeService.updateEmployeeDetails(this.employeeId, this.employee).subscribe(
         (res: any) => {
           this.employee = res;
-
+ 
           console.log('updated  details', this.employee.firstName);
-
+ 
           this.showSuccess('Profile updated successfully..!!');
           console.log("Updated Successfully");
-          
+         
         },
         (error: any) => {
           console.log(error);
           this.showError('Failed to update profile..!!');
-          
+         
           console.log("Updated Failed");
         }
       );
@@ -223,8 +223,8 @@ export class AdminResetPasswordComponent implements OnInit {
       this.showError("Please fill form currectly");
     }
   }
-
-
+ 
+ 
   resetPassword(): void {
     if (this.resetPasswordForm.valid) {
       const { currentPassword, newPassword, confirmPassword } =
@@ -238,7 +238,7 @@ export class AdminResetPasswordComponent implements OnInit {
             },
             (error) => {
               if (error.status === 401) {
-
+ 
                 this.showError('Current password is incorrect. Please try again.');
               } else {
                 this.showError(
@@ -254,9 +254,9 @@ export class AdminResetPasswordComponent implements OnInit {
       this.showError('Reset form values are invalid, please fill out correctly');
     }
   }
-
-
-
+ 
+ 
+ 
   showError(message: string) {
     this.popupType = 'error';
     this.popupIcon = this.errorIcon;
@@ -265,7 +265,7 @@ export class AdminResetPasswordComponent implements OnInit {
     this.textcolor = 'red';
     this.isSuccess = false;
   }
-
+ 
   showSuccess(message: string) {
     this.popupType = 'success';
     this.popupIcon = this.tickIcon;
@@ -274,7 +274,7 @@ export class AdminResetPasswordComponent implements OnInit {
     this.textcolor = '#1bbf72';
     this.isSuccess = true;
   }
-
+ 
   closePopup() {
     if (this.popupMessage === 'Your Password has been successfully updated , Thanks!') {
       this.resetPasswordForm.reset();
@@ -284,7 +284,7 @@ export class AdminResetPasswordComponent implements OnInit {
     }
     this.popupMessage = null;
   }
-
+ 
   private passwordMatchValidator(control: AbstractControl) {
     const newPassword = control.get('newPassword');
     const confirmPassword = control.get('confirmPassword');
@@ -301,11 +301,11 @@ export class AdminResetPasswordComponent implements OnInit {
       }
     }
   }
-
+ 
   validateEmail() {
     const email = this.employeeForm.get('employeeEmail')?.value;
     console.log("Validating email:", email);
-
+ 
     this.employeeService.checkDuplicateEmailToUpdate(this.employeeId, email).subscribe(
       (data: boolean) => {
         this.emailStatus = data;
@@ -313,15 +313,15 @@ export class AdminResetPasswordComponent implements OnInit {
       },
       (error: any) => {
         console.error(error);
-
+ 
       }
     );
   }
-
+ 
   validatePhoneNumber() {
     const phoneNumber = this.employeeForm.get('phoneNumber')?.value;
     console.log("Validating phone number:", phoneNumber);
-
+ 
     this.employeeService.checkDuplicatePhoneNumberToUpdate(this.employeeId, phoneNumber).subscribe(
       (data: boolean) => {
         this.phoneNumberStatus = data;
@@ -329,8 +329,7 @@ export class AdminResetPasswordComponent implements OnInit {
       },
       (error: any) => {
         console.error(error);
-
+ 
       });
   }
 }
-

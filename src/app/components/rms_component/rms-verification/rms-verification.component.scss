@@ -389,3 +389,139 @@ h2 {
     pointer-events: none;     
 }
 
+.table .btn {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  min-width: 80px;
+}
+
+.btn-outline-primary {
+  border-color: #1eff00;
+  color: #007bff;
+}
+
+.btn-outline-primary:hover {
+  background-color: #48ff00;
+  color: white;
+}
+
+.btn-outline-success {
+  border-color: #28a745;
+  color: #28a745;
+}
+
+.btn-outline-success:hover {
+  background-color: #28a745;
+  color: white;
+}
+
+.table .btn {
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  min-width: 80px;
+}
+
+.doc-upload {
+  width: 40px; /* Reduce column width */
+  text-align: center;
+}
+
+.upload-btn {
+  position: relative;
+  padding:  6px;
+  font-size: 12px;
+//   height: 20px;
+  overflow: hidden;
+    border-radius: 80%;
+
+}
+
+.upload-btn input[type="file"] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  height: 100%;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 30%;
+}
+
+// .modal-overlay {
+//   position: fixed;
+//   top: 0;
+//   left: 0;
+//   right: 0;
+//   bottom: 0;
+//   background-color: rgba(0, 0, 0, 0.5);
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   z-index: 9999;
+// }
+
+// .modal-content {
+//   background: #fff;
+//   padding: 20px;
+//   width: 80%;
+//   max-width: 800px;
+//   border-radius: 8px;
+//   position: relative;
+// }
+
+// .close-button {
+//   position: absolute;
+//   top: 5px;
+//   right: 15px;
+//   background: transparent;
+//   border: none;
+//   font-size: 24px;
+//   cursor: pointer;
+// }
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 90%;
+  overflow: auto;
+  border-radius: 5px;
+  position: relative;
+}
+
+.modal-content iframe {
+  width: 100%;
+  height: 600px;
+}
+
+.close-button {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #333;
+  cursor: pointer;
+}
+.pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+

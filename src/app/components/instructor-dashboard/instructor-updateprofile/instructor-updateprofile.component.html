@@ -5,7 +5,7 @@
       <div class="body">
         <div class="container">
           <div class="title1">Update Information</div>
-
+ 
           <form [formGroup]="employeeForm" (ngSubmit)="updateEmployee()">
             <div class="form-layout">
               <div class="row1">
@@ -108,7 +108,7 @@
                       LastName cannot be more than 20 characters.
                     </small>
                   </div>
-
+ 
                   <div
                     *ngIf="employeeForm.get('lastName')?.hasError('noNumbers')"
                     class="text-danger"
@@ -121,7 +121,7 @@
                     <label class="form-label" for="employeeEmail"
                       >Employee Email</label
                     >
-
+ 
                     <input
                       id="employeeEmail"
                       type="email"
@@ -157,7 +157,7 @@
                   </div>
                 </div>
               </div>
-
+ 
               <div class="form-group">
                 <label class="form-label" for="address">Address</label>
                 <textarea
@@ -180,11 +180,11 @@
                   >Address is required.</small
                 >
               </div>
-
-
-
-
-
+ 
+ 
+ 
+ 
+ 
               <div class="form-group">
                 <label class="form-label" for="phoneNumber">Phone Number</label>
                 <input
@@ -196,8 +196,8 @@
                   (keydown)="onPhoneNumberKeydown($event)"
                 />
               </div>
-              
-              
+             
+             
               <!-- Validation messages -->
               <div
                 *ngIf="
@@ -219,20 +219,20 @@
                   Phone number must be 10 digits following '+91'.
                 </small>
               </div>
-              
+             
               <!-- Custom duplicate message -->
               <div class="text-danger" *ngIf="phoneNumberStatus">
                 Phone Number is already in use, please try another.
               </div>
-
-
-
-
-
-
-              
-              
-
+ 
+ 
+ 
+ 
+ 
+ 
+             
+             
+ 
               <div style="text-align: center">
                 <button type="submit" class="button">Update Profile</button>
               </div>

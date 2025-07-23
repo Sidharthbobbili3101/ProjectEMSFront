@@ -10,6 +10,8 @@ export class RmsOnboardingProcessComponent {
     { name: 'John Doe', email: 'john@example.com', status: 'Shortlisted', interviewDate: new Date() },
     { name: 'Jane Smith', email: 'jane@example.com', status: 'Shortlisted', interviewDate: new Date() }
   ];
+          currentPage: number = 1; // 👈 Add this line
+
 
   showPopup: boolean = false;
   showDocumentPopup = false;
@@ -53,4 +55,20 @@ export class RmsOnboardingProcessComponent {
     console.log('Selected documents:', this.documents);
     this.closeDocumentPopup();
   }
+
+  uploadedFiles: { [email: string]: any } = {};
+onFileSelected(event: any, employee: any, documentType: string) {
+  const file = event.target.files[0];
+  if (file) {
+    if (!this.uploadedFiles[employee.email]) {
+      this.uploadedFiles[employee.email] = {};
+    }
+    this.uploadedFiles[employee.email][documentType] = file;
+
+    console.log(`Uploaded ${documentType} for ${employee.name}:`, file);
+
+    alert(`${documentType.replace(/([A-Z])/g, ' $1')} uploaded successfully for ${employee.name}`);
+  }
+}
+
 }

@@ -1,213 +1,7 @@
-// .attendance-container {
-//   display: flex;
-//   flex-direction: column;
-//   align-items: center;
-//   padding-top: 100px;
-//   font-family: Arial, sans-serif;
-//   background-color: #f7f7f7;
-//   min-height: 300vh;
-  
-
-//   .button-container {
-//     margin-bottom: 20px;
-//     width: 100%;
-//     display: flex;
-//     justify-content: center;
-//     padding-top: 80px;
-//     padding-left: 150px;
-
-//     button {
-//       padding: 12px 24px;
-//       font-size: 16px;
-//       cursor: pointer;
-//       border-radius: 8px;
-//       border: none;
-//       transition: background-color 0.3s, transform 0.3s;
-//       margin: 0 10px;
-
-//       &.checkin-button {
-//         background-color: #4CAF50;
-//         color: #fff;
-//         font-weight: bold;
-
-//         &:hover {
-//           background-color: #218838;
-//           transform: scale(1.05);
-//         }
-//       }
-
-//       &.checkout-button {
-//         background-color: #dc3545;
-//         color: #fff;
-//         font-weight: bold;
-
-//         &:hover {
-//           background-color: #c82333;
-//           transform: scale(1.05);
-//         }
-//       }
-//     }
-//   }
-
-//   .attendance-history {
-//     width: 70%; /* Decreased width to make it smaller */
-//     background: #ffffff;
-//     // padding: 15px; 
-//     border-radius: 10px;
-//     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-//     margin-top: 20px; /* Adjust margin to center vertically */
-//     margin-left: 150px;
-    
-    
-//     h3 {
-//       margin-bottom: 10px;
-//       color: #333;
-//       text-align: center; /* Center the header text */
-//     }
-
-//     .scrollable-table {
-//       max-height: 550px; /* Decreased height for scrolling */
-//       overflow-y: auto;
-//       border: 1px solid #ddd;
-//       border-radius: 5px;
-      
-
-//       table {
-//         width: 100%;
-//         border-collapse: collapse;
-
-//          td {
-//           padding: 8px;
-//           text-align: center;
-//           border-bottom: 1px solid #ddd;
-//           color: black;
-//         }
-
-//         th {
-//           background-color: #4CAF50;
-//           font-weight: bold;
-//           text-align: center;
-//           color: white;
-//           padding: 8px;
-//         }
-
-//         tr:hover {
-//           background-color: #f9f9f9;
-//         }
-//       }
-//     }
-//   }
-
-//   /* Message for no attendance records */
-//   p {
-//     margin-top: 20px;
-//     color: #777;
-//     text-align: center; /* Center the no records message */
-//   }
-// }
-
-// .popup-overlay {
-//   position: fixed;
-//   top: 0;
-//   left: 0;
-//   width: 100%;
-//   height: 100%;
-//   background: rgba(0, 0, 0, 0.5);
-//   display: flex;
-//   justify-content: center;
-//   align-items: center;
-//   z-index: 9999; /* Ensure the popup is on top of everything else */
-// }
-
-// .popup-content {
-//   background: #fff;
-//   padding: 20px;
-//   border-radius: 5px;
-//   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-//   text-align: center;
-//   max-width: 90%;
-//   z-index: 10000; /* Ensure content is above overlay */
-  
-//   h3 {
-//     margin: 0 0 15px;
-//   }
-
-//   p {
-//     margin: 5px 0;
-//   }
-
-//   button {
-//     margin-top: 15px;
-//     padding: 10px 20px;
-//     border: none;
-//     background: #007bff;
-//     color: #fff;
-//     border-radius: 5px;
-//     cursor: pointer;
-
-//     &:hover {
-//       background: #0056b3;
-//     }
-//   }
-// }
-
-
-// h2 {
-//   font-size: 1.5rem;
-//   color: #333;
-//   margin-bottom: 25px;
-//   text-align: center; // Center the text
-//   font-weight: bold;
-//   text-transform: uppercase;
-//   letter-spacing: 2px;
-//   top: 10px;
-//   left: 70px;
-
-//   // Adding a subtle underline for the heading
-//   position: relative;
-//   &::after {
-//     content: '';
-//     position: absolute;
-//     width: 100%;
-//     height: 3px;
-//     background-color: #4CAF50;
-//     bottom: -10px;
-//     left: 50%;
-//     transform: translateX(-50%);
-//   }
-// }
-
-
-// .styled-table {
-//   border-collapse: collapse;
-//   width: 100%;
-// }
-
-// .styled-table th,
-// .styled-table td {
-//   padding: 10px;
-//   text-align: left;
-//   position: relative;
-// }
-
-// .styled-table th:not(:last-child),
-// .styled-table td:not(:last-child) {
-//   border-right: 1px solid #4CAF50; /* Adds green vertical line */
-// }
-
-// .styled-table thead {
-//   background-color: #f3f3f3;
-//   font-weight: bold;
-// }
-
-// .styled-table tbody tr:nth-child(even) {
-//   background-color: #f9f9f9; /* Optional: Zebra stripe effect */
-// }
-
 .container-box {
   padding: 10px;
 }
-
+ 
 .scrollable-table {
   max-height: 600px;
   overflow-y: auto;
@@ -216,7 +10,7 @@
   border-radius: 8px;
   // box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
-
+ 
 .view-btn {
   background-color: #007bff;
   color: white;
@@ -226,11 +20,11 @@
   cursor: pointer;
   font-size: 12px;
 }
-
+ 
 .view-btn:hover {
   background-color: #0056b3;
 }
-
+ 
 .modal-backdrop {
   position: fixed;
   top: 0;
@@ -243,7 +37,7 @@
   justify-content: center;
   z-index: 1050;
 }
-
+ 
 .modal-content {
   background-color: white;
   border-radius: 8px;
@@ -251,8 +45,8 @@
   width: 400px;
   max-width: 90%;
 }
-
-
+ 
+ 
 .container-box{
   padding-left: 300px !important;
   padding-top: 120px !important;
@@ -262,7 +56,7 @@
 }
 p{
   font-size: 12px;
-  
+ 
 }
 h5{
   font-size: 14px;
@@ -274,9 +68,9 @@ h5{
   font-size: small;
   align-items: center;
 }
-
+ 
 .table th {
-  background-color: #030b23 !important; 
+  background-color: #030b23 !important;
   color: white;
   padding: 10px;
   // font-weight: bold;
@@ -284,34 +78,34 @@ h5{
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
 }
-
+ 
 .table td {
   padding: 2px;
-  border: 1px solid #ddd !important; 
+  border: 1px solid #ddd !important;
   font-size: small;
   align-items: center;
 }
-
+ 
 .table tbody tr:nth-child(even) {
-  background-color: #f9f9f9 !important; 
+  background-color: #f9f9f9 !important;
 }
-
+ 
 .table tbody tr:hover {
-  background-color: #f1f1f1; 
+  background-color: #f1f1f1;
 }
-
+ 
 .table-bordered {
-  border: 1px solid #ddd; 
+  border: 1px solid #ddd;
 }
 .container-box {
   padding: 20px;
 }
-
+ 
 .scrollable-table {
   max-width: 90%;
   overflow-x: auto;
 }
-
+ 
 .popup {
   display: flex;
   justify-content: center;
@@ -325,7 +119,7 @@ h5{
   z-index: 1000;
   font-size: small;
 }
-
+ 
 .popup-content {
   background-color: #fff;
   padding: 20px;
@@ -334,7 +128,7 @@ h5{
   width: 90%;
   font-size: small;
 }
-
+ 
 .close-btn {
   font-size: 15px;
   // font-weight: bold;
@@ -356,7 +150,7 @@ h5{
 .container-box {
   padding: 20px;
 }
-
+ 
 .scrollable-table {
     max-width: 90%;
     overflow-x: auto;
@@ -365,7 +159,7 @@ h5{
     align-items: center;
     justify-content: center;
 }
-
+ 
 .popup {
   display: flex;
   justify-content: center;
@@ -378,7 +172,7 @@ h5{
   background-color: rgba(0, 0, 0, 0.8);
   z-index: 1000;
 }
-
+ 
 .popup-content {
   background-color: #fff;
   padding: 20px;
@@ -387,7 +181,7 @@ h5{
   width: 90%;
   position: relative;
 }
-
+ 
 .close-popup-btn {
   position: absolute;
   top: 10px;
@@ -399,24 +193,24 @@ h5{
   color: #ff0505;
   cursor: pointer;
 }
-
+ 
 .close-popup-btn:hover {
   color: #a93131;
 }
-
+ 
 .table {
   width: 80%;
   margin-top: 20px;
   border-collapse: collapse;
   font-size: small;
 }
-
+ 
 .table th, .table td {
   border: 1px solid #ddd;
   padding: 8px;
   text-align: center;
 }
-
+ 
 .table th {
   background-color: #f4f4f4;
 }

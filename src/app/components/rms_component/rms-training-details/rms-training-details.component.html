@@ -1,40 +1,32 @@
 <app-rms-navbar></app-rms-navbar>
-<div class="table-container">
-  <div class="d-flex justify-content-center mb-4" style="margin-top: 70px;">
-    <button class="tester-btn"><i class="fa fa-bug" aria-hidden="true"></i>  Tester</button>
-    <button class="developer-btn"><i class="fa fa-laptop-code" aria-hidden="true"></i> Developer</button>
-  </div>
 
-  <h2>Training Details</h2>
-  <!-- Table -->
-  <table class="data-table">
-    <thead>
-      <tr>
-        <th>Team Id</th>
-        <th>Team Lead Name</th>
-        <th>Status</th>
-        <th>Team name</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>TM-101</td>
-        <td>Prabhas </td>
-        <td>Core Java </td>
-        <td>Developers 02</td>
-      </tr>
-      <tr>
-        <td>TM-102</td>
-        <td>Prabhas </td>
-        <td>oops</td>
-        <td>Developers 04</td>
-      </tr>
-      <tr>
-        <td>TM-103</td>
-        <td>Naani </td>
-        <td>Selenium </td>
-        <td>Testers 07</td>
-      </tr>
-    </tbody>
-  </table>
+<div class="table-container">
+  <h2>Employee Team Details</h2>
+
+  <div class="scrollable-table">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Employee Name</th>
+          <th>Team Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of employeeTeamDetails | paginate: { itemsPerPage: 5, currentPage: currentPage}">
+          <td>{{ emp.employeeName }}</td>
+          <td>{{ emp.teamName }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Pagination Controls -->
+<div class="pagination-wrapper">
+  <pagination-controls
+    (pageChange)="currentPage = $event"
+    [autoHide]="true"
+    [directionLinks]="true"
+    [maxSize]="7"
+  ></pagination-controls>
 </div>

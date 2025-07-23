@@ -48,6 +48,7 @@ export class AdminEmployeesComponent implements OnInit {
     this.employeeService.getEmployeesNotAdmin().subscribe(
       (res: Employee[]) => {
         this.employeeList = res;
+        console.log("Raw response:", res);
         this.employees = this.employeeList.filter(employee =>
           employee.roles.some(role =>
             ['Developer', 'Tester', 'TeamLead'].includes(role.roleName)

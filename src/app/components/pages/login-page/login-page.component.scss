@@ -1,6 +1,7 @@
 
+ 
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
-
+ 
 .container {
     background-color: #fff;
     border-radius: 30px;
@@ -10,12 +11,12 @@
     width: 768px;
     max-width: 100%;
     min-height: 480px;
-
+ 
     top: 52%;          
     left: 50%;          
     transform: translate(-50%, -50%);  
 }
-
+ 
 body {
     background-color: #c9d6ff;
     background: linear-gradient(to right, #e2e2e2, #c9d6ff);
@@ -25,27 +26,27 @@ body {
     height: 100vh;
     margin: 0;
 }
-
-
+ 
+ 
 .container p{
     font-size: 14px;
     line-height: 20px;
     letter-spacing: 0.3px;
     margin: 20px 0;
-	padding-right: 120px;
+    padding-right: 120px;
 }
-
+ 
 .container span{
     font-size: 12px;
 }
-
+ 
 .container a{
     color: #333;
     font-size: 13px;
     text-decoration: none;
     margin: 15px 0 10px;
 }
-
+ 
 .container button{
     background-color: #328442;
     color: #fff;
@@ -59,12 +60,12 @@ body {
     margin-top: 10px;
     cursor: pointer;
 }
-
+ 
 .container button.hidden{
     background-color: transparent;
     border-color: #fff;
 }
-
+ 
 .container form{
     background-color: #fff;
     display: flex;
@@ -74,7 +75,7 @@ body {
     padding: 0 40px;
     height: 100%;
 }
-
+ 
 .container input{
     background-color: #eee;
     border: none;
@@ -85,38 +86,38 @@ body {
     width: 100%;
     outline: none;
 }
-
+ 
 .form-container{
     position: absolute;
     top: 0;
     height: 100%;
     transition: all 0.6s ease-in-out;
 }
-
+ 
 .sign-in{
     left: 0;
     width: 50%;
     z-index: 2;
 }
-
+ 
 .container.active .sign-in{
     transform: translateX(100%);
 }
-
+ 
 .sign-up{
     left: 0;
     width: 50%;
     opacity: 0;
     z-index: 1;
 }
-
+ 
 .container.active .sign-up{
     transform: translateX(100%);
     opacity: 1;
     z-index: 5;
     animation: move 0.6s;
 }
-
+ 
 @keyframes move{
     0%, 49.99%{
         opacity: 0;
@@ -127,11 +128,11 @@ body {
         z-index: 5;
     }
 }
-
+ 
 .social-icons{
     margin: 20px 0;
 }
-
+ 
 .social-icons a{
     border: 1px solid #ccc;
     border-radius: 20%;
@@ -142,7 +143,7 @@ body {
     width: 40px;
     height: 40px;
 }
-
+ 
 .toggle-container{
     position: absolute;
     top: 0;
@@ -154,17 +155,17 @@ body {
     border-radius: 150px 0 0 100px;
     z-index: 1000;
 }
-
+ 
 .container.active .toggle-container{
     transform: translateX(-100%);
     border-radius: 0 150px 100px 0;
 }
-
+ 
 .toggle{
     background-color: #512da8;
     height: 100%;
     // background: linear-gradient(to right, #bf82cb,#6a0080);
-	 background: linear-gradient(to right, #43ab7a,#328442);
+     background: linear-gradient(to right, #43ab7a,#328442);
     color: #fff;
     position: relative;
     left: -100%;
@@ -173,16 +174,16 @@ body {
     transform: translateX(0);
     transition: all 0.6s ease-in-out;
 }
-
+ 
 .container.active .toggle{
     transform: translateX(50%);
 }
-
+ 
 .toggle-panel{
     position: absolute;
     width: 50%;
     height: 100%;
-    display: flex;	
+    display: flex;  
     align-items: center;
     justify-content: center;
     flex-direction: column;
@@ -192,50 +193,48 @@ body {
     transform: translateX(0);
     transition: all 0.6s ease-in-out;
 }
-
+ 
 .toggle-left{
     transform: translateX(-200%);
 }
-
+ 
 .container.active .toggle-left{
     transform: translateX(0);
 }
-
+ 
 .toggle-right{
     right: 0;
     transform: translateX(0);
 }
-
+ 
 .container.active .toggle-right{
     transform: translateX(200%);
 }
-
+ 
 h1 {
     color: #333; // Main color from the toggle background
     font-size: 50px; // Adjust font size as needed
     font-weight: 600; // Medium to bold weight
     margin-bottom: 20px; // Space below the heading
 }
-
-
 .form-group label {
     color: #333; // Color matching the links and button text
     font-size: 16px; // Slightly larger font size for better visibility
     font-weight: 500; // Medium weight to match the overall style
     margin-bottom: 5px; // Space between the label and input
     display: block; // Make sure labels stack above inputs
-	text-align: center;
+    text-align: center;
 }
 .Abc {
     max-width: 200%;
     height: auto;
-    width: 462px; 
+    width: 462px;
     padding-top: 40px;
     padding-left: 0%;
 }
-
+ 
 //------
-
+ 
 .navbar {
     background-color: transparent; /* Transparent background or any color */
     position: fixed; /* Ensure the navbar is fixed at the top */
@@ -245,59 +244,59 @@ h1 {
     padding: 10px 20px; /* Adjust padding for the top-left positioning */
     z-index: 1000; /* Ensure it stays above other elements */
   }
-  
+ 
   .navbar-brand {
     margin-left: 0; /* Align the logo to the left */
   }
-  
+ 
   img {
     max-width: 100%;
   }
-  
-  
+ 
+ 
   .modal-footer {
     border: none; // Remove top border
     justify-content: center; // Center footer buttons
     padding: 0.5rem; // Extra padding for the footer
   }
-  
-
+ 
+ 
   .modal-compressed {
-    max-width: 500px; 
+    max-width: 500px;
     // padding: 0.5rem; / Padding for the modal /
-
+ 
     height: 350px;
   }
-  
+ 
   .modal-header, .modal-footer {
     border: none; /* Removes border for cleaner appearance */
   }
-  
+ 
   .modal-body {
     padding: 0.5rem;
     line-height: 1.4; /* Improve line height for readability */
   }
-  
+ 
   .modal-title {
-    font-size: 1.5rem; 
+    font-size: 1.5rem;
     margin:5px;
   }
-  
+ 
   .modal-logo {
     width: 80px; /* Fixed width for the logo */
     height: auto; /* Maintain aspect ratio */
   }
-  
+ 
   /* Centering the modal popup on the screen */
   .modal-dialog {
     margin: auto; /* Ensures the modal is centered horizontally */
   }
-  
-
+ 
+ 
   /* Styling for the employee role */
 .text-success {
-    color: #4caf50; 
-    font-weight: bold; 
+    color: #4caf50;
+    font-weight: bold;
   }
   /* Additional styles for full screen responsiveness */
   @media (min-width: 768px) {
@@ -305,8 +304,8 @@ h1 {
       max-width: 600px; /* Adjust max-width on larger screens */
     }
   }
-  
-
+ 
+ 
   .custom-ok-button {
     background-color: #4caf50; /* Custom green color */
     color: white; /* White text color */
@@ -317,14 +316,14 @@ h1 {
     font-size: 15px; /* Increase font size for better readability */
     font-weight: bolder;
   }
-  
+ 
   .custom-ok-button:hover {
     background-color: #45a049; /* Darker shade for hover effect */
   }
-
-
+ 
+ 
   //--------------
-
+ 
   /* Ensure modal is centered properly */
 .modal-dialog-centered {
     display: flex;
@@ -332,33 +331,76 @@ h1 {
     justify-content: center;
     min-height: 100vh; /* Full viewport height */
   }
-  
+ 
   .modal-content {
     // padding: 0.5rem;
     border-radius: 10px;
     box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
   }
-  
+ 
   .modal-header {
     border-bottom: none;
     justify-content: center;
   }
-  
-  
-  
+ 
+ 
+ 
   .modal-footer {
     border-top: none;
     justify-content: center;
   }
-  
+ 
   /* Icon and text centering */
   .modal-body i {
     display: block;
     margin-bottom: 0.5rem;
   }
-  
-  
-  .custom-ok-button-2 {
+ 
+ 
+.container.active .toggle{
+    transform: translateX(50%);
+}
+ 
+.toggle-panel{
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    display: flex;  
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 30px;
+    text-align: center;
+    top: 0;
+    transform: translateX(0);
+    transition: all 0.6s ease-in-out;
+}
+ 
+.toggle-left{
+    transform: translateX(-200%);
+}
+ 
+.container.active .toggle-left{
+    transform: translateX(0);
+}
+ 
+.toggle-right{
+    right: 0;
+    transform: translateX(0);
+}
+ 
+.container.active .toggle-right{
+    transform: translateX(200%);
+}
+ 
+h1 {
+    color: #333; // Main color from the toggle background
+    font-size: 50px; // Adjust font size as needed
+    font-weight: 600; // Medium to bold weight
+    margin-bottom: 20px; // Space below the heading
+}
+ 
+.custom-ok-button-2 {
     background-color: rgb(210, 28, 28); /* Custom green color */
     color: white; /* White text color */
     border: none; /* Remove border */
@@ -368,17 +410,17 @@ h1 {
     font-size: 15px; /* Increase font size for better readability */
     font-weight: bolder;
   }
-
+ 
   .custom-ok-button-2:hover {
     background-color:  rgb(245, 9, 9); /* Darker shade for hover effect */
   }
-
-
+ 
+ 
   .banner-area {
     position: relative;
     height: 100vh; // Fullscreen height for the banner area
     overflow: hidden;
-
+ 
     .background-video {
         position: absolute;
         top: 0;
@@ -388,18 +430,18 @@ h1 {
         object-fit: cover; // Ensures the video covers the entire area
         z-index: -1; // Places the video behind the content
     }
-
+ 
     .container-fluid {
         position: relative;
         z-index: 1; // Keeps the content above the video
     }
-
+ 
     .banner-content {
         color: #fff; // Ensure text is visible against the video
         text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); // Adds some text readability
     }
 }
-
+ 
 .banner-area {
     position: relative;
     display: flex;
@@ -407,7 +449,7 @@ h1 {
     align-items: center;
     height: 100vh; // Full viewport height
     overflow: hidden;
-
+ 
     .background-video {
         position: absolute;
         top: 0;
@@ -417,34 +459,34 @@ h1 {
         object-fit: cover;
         z-index: -1; // Keeps video in the background
     }
-
+ 
     .banner-content {
         position: relative;
         text-align: center;
         color: #fff;
-
+ 
         .top-title {
             font-size: 56px; // Large text size for emphasis
             font-weight: bold;
             text-transform: uppercase;
             letter-spacing: 2px;
             display: inline-block;
-
+ 
             span {
                 display: inline-block;
                 position: relative;
-
+ 
                 &.word1 {
                     animation: rotateDrop 2s ease forwards;
                 }
-
+ 
                 &.word2 {
                     animation: rotateRise 2s ease forwards 2s; // Delayed animation for the second word
                 }
             }
         }
     }
-
+ 
     // Beautiful Rotational Animation
     @keyframes rotateDrop {
         0% {
@@ -460,7 +502,7 @@ h1 {
             opacity: 1;
         }
     }
-
+ 
     @keyframes rotateRise {
         0% {
             transform: rotateX(90deg) translateY(100px);
@@ -476,8 +518,8 @@ h1 {
         }
     }
 }
-
-
+ 
+ 
 .top-title {
     display: inline-block; // Inline-block for better control
     font-size: 24px; // Increased font size for prominence
@@ -488,11 +530,11 @@ h1 {
     font-weight: bold;
     position: relative;
     animation: fadeIn 1.5s ease, slideIn 1.5s ease;
-	padding-right: 990px;
-
+    padding-right: 990px;
+ 
     // Add a subtle glowing effect
     text-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.4);
-
+ 
     // Pseudo-element for underline animation
     &::after {
         content: "";
@@ -504,13 +546,13 @@ h1 {
         background-color: white;
         transition: width 0.5s ease;
     }
-
+ 
     // On hover, extend the underline
     &:hover::after {
         width: 100%;
     }
 }
-
+ 
 // Keyframes for fade-in effect
 @keyframes fadeIn {
     0% {
@@ -520,7 +562,7 @@ h1 {
         opacity: 1;
     }
 }
-
+ 
 // Keyframes for sliding effect
 @keyframes slideIn {
     0% {
@@ -531,8 +573,8 @@ h1 {
     }
 }
 .login-btn{
-	position: fixed;
-
+    position: fixed;
+ 
 }
 .login-btn a {
     display: inline-flex;
@@ -545,12 +587,12 @@ h1 {
     background-color: var(--primaryColor);
     border-radius: 5px;
     transition: all 0.3s ease;
-
+ 
     i {
         margin-right: 8px; // Adjust icon spacing
         font-size: 18px;
     }
-
+ 
     &:hover {
         background-color: var(--hoverColor); // Define hover color in your variables
         color: white;
@@ -563,7 +605,7 @@ h1 {
     top: 20px; /* Adjust as needed */
     right: 20px; /* Adjust as needed */
     z-index: 10; /* Ensure it stays on top */
-    
+   
     a {
         display: flex;
         align-items: center;
@@ -574,30 +616,30 @@ h1 {
         border-radius: 5px;
         text-decoration: none;
         transition: background-color 0.3s, transform 0.3s;
-
+ 
         i {
             margin-right: 8px;
             font-size: 20px;
         }
-
+ 
         &:hover {
             background-color: var(--hoverColor); /* Hover effect */
             transform: scale(1.1);
         }
     }
 }
-
+ 
 /* Additional styles for the banner content */
 .banner-area {
     position: relative;
 }
-
+ 
 .background-video {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-
+ 
 .banner-content {
     position: absolute;
     bottom: 20px; /* Adjust the position */
@@ -606,27 +648,27 @@ h1 {
     color: white;
     text-align: center;
 }
-
+ 
 .top-title {
     font-size: 24px;
     font-weight: bold;
     text-transform: uppercase;
 }
-
+ 
 .word1, .word2 {
     display: inline-block;
     font-size: 40px;
     font-weight: 600;
 }
-
+ 
 .word1 {
     animation: slideInFromLeft 1s ease-out;
 }
-
+ 
 .word2 {
     animation: slideInFromRight 1s ease-out;
 }
-
+ 
 @keyframes slideInFromLeft {
     from {
         transform: translateX(-100%);
@@ -637,7 +679,7 @@ h1 {
         opacity: 1;
     }
 }
-
+ 
 @keyframes slideInFromRight {
     from {
         transform: translateX(100%);
@@ -648,5 +690,3 @@ h1 {
         opacity: 1;
     }
 }
-
-

@@ -62,15 +62,37 @@
 <!-- sidebar******************************************************************************* -->
 <div class="db-left-sidebar-area" [class.active]="sidebarSwitcherClassApplied">
   <ul>
+   <!-- Interviews Dropdown Menu -->
+<li class="has-submenu">
+  <a class="submenu-toggle" (click)="toggleInterviewsSubMenu($event)">
+    <i class="ri-book-open-line" style="color: black"></i> Interviews
+    <span
+      [ngClass]="{ rotate: interviewsSubmenuOpen }"
+      class="submenu-icon ri-arrow-down-s-line"
+    ></span>
+  </a>
+  <ul class="submenu" [ngClass]="{ active: interviewsSubmenuOpen }">
     <li>
       <a
         routerLink="/rms-interview"
         routerLinkActive="active"
-        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="$event.stopPropagation()"
       >
-        <i class="ri-book-open-line"></i> Interviews</a
-      >
+        <i class="bi bi-calendar-plus" style="color: black"></i> Schedule Interview
+      </a>
     </li>
+    <li>
+      <a
+        routerLink="/update-interview-status"
+        routerLinkActive="active"
+        (click)="$event.stopPropagation()"
+      >
+        <i class="bi bi-pencil-square" style="color: black"></i> Update Interview Status
+      </a>
+    </li>
+  </ul>
+</li>
+
 
     <!-- Deployment Menu -->
     <li class="has-submenu">
@@ -181,16 +203,16 @@
     ></span>
   </a>
   <ul class="submenu" [ngClass]="{ active: detailsSubmenuOpen }">
-    <li>
+    <!-- <li>
       <a
         routerLink="/app-rms-employee-data"
         routerLinkActive="active"
         (click)="$event.stopPropagation()"
       >
         <i class="ri-file-line" style="color: black"></i> Employee Data
-      </a>
-    </li>
-    <li>
+      </a> -->
+    <!-- </li> -->
+    <!-- <li>
       <a
         routerLink="/app-rms-screenings"
         routerLinkActive="active"
@@ -198,7 +220,7 @@
       >
         <i class="ri-file-line" style="color: black"></i> Screenings
       </a>
-    </li>
+    </li> -->
     <li>
       <a
         routerLink="/app-rms-bdm-tappings"

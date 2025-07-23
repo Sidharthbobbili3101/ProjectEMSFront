@@ -41,6 +41,15 @@ body {
   padding: 40px 10px 0px 160px;
   background-color: rgb(255, 252, 246);
 }
+.spaced-button {
+  margin: 10px;
+}
+
+/* Optional: Remove right margin from last button */
+.spaced-button:last-child {
+  margin-right: 0;
+}
+
 
 
 .spaced-button {

@@ -12,26 +12,28 @@ import { EmployeeService } from 'src/app/employee.service';
   templateUrl: './relieved-candidate.component.html',
   styleUrls: ['./relieved-candidate.component.scss']
 })
-export class RelievedCandidateComponent implements OnInit{
+export class RelievedCandidateComponent  implements OnInit {
   relieve: RelievingCandidate[] = [];
+  isLoading = true;
+  showError = false;
 
-  constructor(private leaveService: EmployeeService, private http: HttpClient) {}
-
+  constructor(private rmsService: RmsServiceService) {}
 
   ngOnInit(): void {
-    this.fetchRelievingList();
+    this.fetchRelievedCandidates();
   }
 
-  fetchRelievingList(): void {
-    this.leaveService.getRelievedList().subscribe(
-      (data: RelievingCandidate[]) => {
-        console.log(data);
+  fetchRelievedCandidates(): void {
+    this.rmsService.getRelievedCandidates().subscribe({
+      next: (data) => {
         this.relieve = data;
+        this.isLoading = false;
       },
-      (error: any) => {
-        console.error('Error fetching Leaves:', error);
+      error: (error) => {
+        console.error('Error fetching relieved candidates:', error);
+        this.showError = true;
+        this.isLoading = false;
       }
-    );
+    });
   }
-  
 }

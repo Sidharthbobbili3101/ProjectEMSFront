@@ -1,9 +1,9 @@
 <app-admin-navbar></app-admin-navbar>
-
+ 
 <div class="body">
   <div class="container shadow-box">
     <div class="title">Manage Leaves</div>
-
+ 
     <!-- Filter Buttons -->
     <div class="btn-group mb-4" role="group" aria-label="Leave Status Filter">
       <button class="button spaced-button all" (click)="setStatusFilter('ALL')">All Leaves</button>
@@ -11,7 +11,7 @@
       <button class="button spaced-button approved" (click)="setStatusFilter('APPROVED')">Approved</button>
       <button class="button spaced-button reject" (click)="setStatusFilter('REJECTED')">Rejected</button>
     </div>
-
+ 
     <!-- Leave Table -->
     <div class="box">
       <div class="scrollable-table">
@@ -48,13 +48,13 @@
           </tbody>
         </table>
       </div>
-
+ 
       <!-- Action Buttons -->
       <div *ngIf="statusFilter === 'PENDING'" class="button-container mt-3">
         <button class="button approved" (click)="approveLeaves()">Approve</button>
         <button class="button reject" (click)="rejectLeaves()">Reject</button>
       </div>
-
+ 
       <!-- Pagination (Only for ALL Leaves) -->
       <!-- Pagination (For ALL and APPROVED Leaves) -->
       <div *ngIf="statusFilter === 'ALL' || statusFilter === 'APPROVED'" class="pagination-controls mt-3 d-flex justify-content-center">
@@ -65,7 +65,7 @@
         >
           Previous
         </button>
-
+ 
         <ng-container *ngFor="let page of [].constructor(totalPages()); let i = index">
           <button
             class="btn btn-sm me-1"
@@ -76,7 +76,7 @@
             {{ i + 1 }}
           </button>
         </ng-container>
-
+ 
         <button
           class="btn btn-sm btn-primary"
           [disabled]="currentPage === totalPages()"
@@ -86,7 +86,7 @@
         </button>
       </div>
     </div>
-
+ 
     <!-- Employee Detail Box -->
     <div class="details-box" *ngIf="selectedEmployee && showDetails">
       <div class="details-header d-flex justify-content-between align-items-center">
@@ -102,7 +102,7 @@
         <p><strong>Date of Join:</strong> {{ selectedEmployee.dateOfJoin }}</p>
       </div>
     </div>
-
+ 
     <!-- Leave Reason Box (Tooltip Style) -->
     <div
       class="reason-box"
@@ -111,7 +111,7 @@
     >
       {{ currentReason }}
     </div>
-
+ 
     <!-- Popup Message -->
     <div class="popup" *ngIf="popupMessage" [ngClass]="popupType">
       <div class="popup-content">
