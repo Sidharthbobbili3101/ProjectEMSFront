@@ -204,3 +204,235 @@
     text-decoration:underline; /* Remove underline */
 
   }
+
+
+  .screening-container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    .header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+
+        h2 {
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0;
+        }
+
+        .refresh-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.3s;
+
+            &:hover {
+                background: #2980b9;
+            }
+        }
+    }
+
+    .loading-spinner {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #7f8c8d;
+        padding: 1rem;
+        justify-content: center;
+
+        .spin {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+    }
+
+    .error-message {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 1rem;
+        border-radius: 4px;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        .retry-btn {
+            margin-left: auto;
+            background: transparent;
+            border: 1px solid #721c24;
+            color: #721c24;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+    }
+
+    .no-data {
+        background: #e2e3e5;
+        color: #383d41;
+        padding: 1rem;
+        border-radius: 4px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+        margin-bottom: 1.5rem;
+    }
+
+    .interview-table {
+        width: 100%;
+        border-collapse: collapse;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+        thead {
+            background: #2c3e50;
+            color: white;
+
+            th {
+                padding: 1rem;
+                text-align: left;
+            }
+        }
+
+        tbody {
+            tr {
+                border-bottom: 1px solid #e0e0e0;
+
+                &:nth-child(even) {
+                    background: #f9f9f9;
+                }
+
+                &:hover {
+                    background: #f1f1f1;
+                }
+
+                td {
+                    padding: 0.75rem 1rem;
+                    vertical-align: middle;
+
+                    .time {
+                        font-size: 0.85rem;
+                        color: #7f8c8d;
+                    }
+
+                    .status-badge {
+                        padding: 0.25rem 0.5rem;
+                        border-radius: 12px;
+                        font-size: 0.85rem;
+                        font-weight: 500;
+
+                        &.scheduled {
+                            background: #d4edff;
+                            color: #004085;
+                        }
+
+                        &.completed {
+                            background: #d4edda;
+                            color: #155724;
+                        }
+
+                        &.cancelled {
+                            background: #f8d7da;
+                            color: #721c24;
+                        }
+
+                        &.rescheduled {
+                            background: #fff3cd;
+                            color: #856404;
+                        }
+
+                        &.pending {
+                            background: #e2e3e5;
+                            color: #383d41;
+                        }
+                    }
+
+                    .join-btn {
+                        background: #28a745;
+                        color: white;
+                        padding: 0.25rem 0.5rem;
+                        border-radius: 4px;
+                        text-decoration: none;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 0.25rem;
+                        transition: background 0.3s;
+
+                        &:hover {
+                            background: #218838;
+                        }
+                    }
+
+                    .details-btn {
+                        background: #17a2b8;
+                        color: white;
+                        border: none;
+                        padding: 0.25rem 0.5rem;
+                        border-radius: 4px;
+                        cursor: pointer;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 0.25rem;
+                        transition: background 0.3s;
+
+                        &:hover {
+                            background: #138496;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .pagination-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1rem;
+
+        button {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+
+            &:disabled {
+                background: #95a5a6;
+                cursor: not-allowed;
+            }
+
+            &:not(:disabled):hover {
+                background: #1a252f;
+            }
+        }
+    }
+}

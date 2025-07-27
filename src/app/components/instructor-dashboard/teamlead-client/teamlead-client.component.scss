@@ -1,6 +1,6 @@
 .container-box{
   padding-left: 300px;
-  padding-top: 120px;
+  padding-top: 90px;
 }
 .scrollable-table {
   margin: 20px 0;
@@ -14,15 +14,16 @@
 }
 
 .table th {
-  background-color: #4CAF50; 
+  background-color: #030b23; 
   color: white;
-  padding: 10px;
+  padding: 8px;
   font-weight: bold;
 }
 
 .table td {
-  padding: 8px;
+  padding: 5px;
   border: 1px solid #ddd;
+  font-size: 12px;
 }
 
 .table tbody tr:nth-child(even) {
@@ -95,22 +96,22 @@ button {
 th, td {
   padding: 15px;
   text-align: center;
-  font-size: 16px;
-  border: 1px solid black;
+  font-size: 14px;
+  border: 1px solid #d6e0ff;
 }
 
 th {
-  background-color: #4caf50;
+  background-color: #030b23;
   color: white;
 }
 
 tr {
-  border-bottom: 1px solid #4caf50;
+  border-bottom: 1px solid #d6e0ff;
 }
 
 td:nth-child(2) ul li, 
 td:nth-child(3) ul li {
-  border-bottom: 1px solid #4caf50;
+  border-bottom: 1px solid #d6e0ff;
   padding-bottom: 5px;
 }
 
@@ -125,19 +126,19 @@ td ul {
 }
 
 td:nth-child(2) {
-  border-right: 1px solid #4caf50;
+  border-right: 1px solid #e0e7ff;
 }
 
 td:nth-child(3) {
-  border-left: 1px solid #4caf50;
+  border-left: 1px solid #e0e7ff;
 }
 
 tr:hover {
-  background-color: #d4fdd9;
+  background-color: #e0e7ff;
 }
 
 tr.selected {
-  background-color: #d4fdd9;
+  background-color: #eceffa;
   color: #2e7d32;
 }
 
@@ -153,7 +154,7 @@ tr.pending {
 
 .data-table th,
 .data-table td {
-  border: 1px solid #4caf50;
+  border: 1px solid #e0e7ff;
   padding: 8px;
 }
 
@@ -228,7 +229,7 @@ tr.pending {
 
 h2 {
   font-size: 1.5rem;
-  color: #333;
+  color: #03154f;
   margin-bottom: 35px;
   text-align: center;
   font-weight: bold;
@@ -243,7 +244,7 @@ h2::after {
   position: absolute;
   width: 21%;
   height: 3px;
-  background-color: #4CAF50;
+  // background-color: #03154f;
   bottom: -10px;
   left: 50%;
   transform: translateX(-50%);
@@ -297,7 +298,7 @@ button {
 .table-container {
   margin: 0 auto;
   padding: 40px;
-  max-width: 1200px;
+  max-width: 1000px;
   border-radius: 8px;
   padding-left: 12%;
 }
@@ -312,24 +313,26 @@ button {
 }
 
 th, td {
-  padding: 15px;
+  padding: 5px;
   text-align: center;
   font-size: 16px;
   border: 1px solid black;
 }
 
 th {
-  background-color: #4caf50;
+  padding: 8px;
+  background-color: #030f39;
   color: white;
 }
 
 tr {
-  border-bottom: 1px solid #4caf50;
+  border-bottom: 1px solid #e0e7ff;
+  font-size: small;
 }
 
 td:nth-child(2) ul li,
 td:nth-child(3) ul li {
-  border-bottom: 1px solid #4caf50;
+  border-bottom: 1px solid #e0e7ff;
   padding-bottom: 5px;
 }
 
@@ -344,19 +347,19 @@ td ul {
 }
 
 td:nth-child(2) {
-  border-right: 1px solid  #4caf50;
+  border-right: 1px solid  #e0e7ff;
 }
 
 td:nth-child(3) {
-  border-left: 1px solid #4caf50;
+  border-left: 1px solid #e0e7ff;
 }
 
 tr:hover {
-  background-color: #d4fdd9;
+  background-color: #e0e7ff;
 }
 
 tr.selected {
-  background-color: #d4fdd9;
+  background-color: #e0e7ff;
   color: #2e7d32;
 }
 
@@ -372,12 +375,12 @@ tr.pending {
 
 .data-table th,
 .data-table td {
-  border: 1px solid  #4caf50;
+  border: 1px solid  #e0e7ff;
   padding: 8px;
 }
 
 .data-table th {
-  background-color: #4caf50;
+  // background-color: #4caf50;
   color: white;
   text-align: center;
 }
@@ -411,55 +414,80 @@ tr.pending {
   font-weight: bold;
 }
 
-.btn {
-  font-size: 16px;
-  margin-right: 20px;
-  font-weight: 600;
-  padding: 12px 24px;
-  border-radius: 10px;
-  border: 1px solid black;
-  transition: all 0.3s ease;
+.button-container {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
+  gap: 12px;
+  // margin-bottom: 30px;
 
-.active {
-  background-color: #4caf50;
-  color: white;
-  border-color: whitesmoke;
-}
+  .button {
+    font-size: 14px;
+    padding: 10px 20px;
+    background-color: transparent;
+    border: 2px solid #11214e;
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
 
-.btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
-}
+    i {
+      font-size: 1.1rem;
+      margin-right: 5px;
+    }
+  }
+  .btn-emp{
+    background-color: #11214e;
+    border: 2px solid #0a142e;
+    &:hover {
+      background-color: #0b1635;
+      color: white;
+    }
 
-.btn:active {
-  transform: translateY(0);
-  box-shadow: none;
-}
+    &.active {
+      background-color: #11214e;
+      color: white;
+    }
+  }
+  .btn-dev{
+    background-color: cadetblue;
+    border: 2px solid rgb(48, 107, 109);
+    &:hover {
+      background-color: rgb(39, 87, 88);
+      color: white;
+    }
 
-.testers-btn {
-  background-color: whitesmoke;
-  color: black;
-}
+    &.active {
+      background-color: rgb(87, 144, 146);
+      color: white;
+    }
+  }
+  .btn-tester{
+    background-color: coral;
+    border: 2px solid rgb(208, 103, 64);
+      &:hover {
+      background-color: rgb(174, 86, 53);
+      color: white;
+    }
 
-.developers-btn {
-  background-color: whitesmoke;
-  color: black;
-}
+    &.active {
+      background-color: rgb(234, 116, 74);
+      color: white;
+    }
+  }
+  .btn-team{
+    background-color: rgb(229, 167, 11);
+    border: 2px solid rgb(187, 138, 16);
+     &:hover {
+      background-color: rgb(162, 120, 14);
+      color: white;
+    }
 
-.active {
-  background-color: #4caf50;
-  color: white;
-  border-color: whitesmoke;
-}
-
-.testers-btn i,
-.developers-btn i {
-  margin-right: 8px;
+    &.active {
+      background-color: rgb(161, 123, 27);
+      color: white;
+    }
+  }
 }
 
 h2 {
@@ -469,8 +497,8 @@ h2 {
   text-align: center;
   font-weight: bold;
   margin-left: -12%;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  // text-transform: uppercase;
+  // letter-spacing: 2px;
   top: 10px;
   left: 50px;
   position: relative;
@@ -481,8 +509,115 @@ h2::after {
   position: absolute;
   width: 21%;
   height: 3px;
-  background-color: #4CAF50;
+  // background-color: #4CAF50;
   bottom: -10px;
   left: 50%;
   transform: translateX(-50%);
+}
+
+/* Modal backdrop */
+.custom-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1050;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal box */
+.custom-modal {
+  background-color: #fff;
+  padding: 20px 25px;
+  // width: 90%;
+  max-width: 900px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  z-index: 1060;
+  position: relative;
+  animation: fadeInScale 0.3s ease-in-out;
+}
+
+/* Header of the modal */
+.custom-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 16px;
+}
+
+.custom-modal-header h5 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #333;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #333;
+  transition: color 0.2s;
+}
+
+.close-button:hover {
+  color: red;
+}
+
+/* Modal body content */
+.custom-modal-body p {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.custom-modal-body img {
+  border: 2px solid #ccc;
+  object-fit: cover;
+}
+
+/* Animation for modal appearance */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Highlight clickable employee names */
+.employee-name {
+  cursor: pointer;
+  color: #007bff;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.employee-name:hover {
+  color: #0056b3;
+}
+
+/* Responsive tweaks */
+@media (max-width: 576px) {
+  .custom-modal {
+    padding: 15px 20px;
+  }
+
+  .custom-modal-body p {
+    font-size: 0.85rem;
+  }
+
+  .custom-modal-header h5 {
+    font-size: 1.1rem;
+  }
 }

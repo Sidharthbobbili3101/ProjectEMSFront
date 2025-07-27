@@ -925,9 +925,22 @@ updateEvent(eventId: number, event: any): Observable<any> {
     });
   }
 
+  
+  getEmployeedetailsByName(firstName: string, lastName: string): Observable<any> {
+    return this.http.get(`${this.baseurl}/employeedetails/by-name`, {
+      params: { firstName, lastName }
+    });
+  }
+
+
 getLatestEmployeePerformances(employeeId: string): Observable<EmployeeDto[]> {
   return this.http.get<EmployeeDto[]>(`${this.baseurl}/performance-latest/${employeeId}`);
 }
+
+getLatestPerformances(employeeId: string): Observable<EmployeeDto[]> {
+  return this.http.get<EmployeeDto[]>(`${this.baseurl}/latestperformance/${employeeId}`);
+}
+
 
 getAllSubcourses(): Observable<SubCourse[]> {
   return this.http.get<SubCourse[]>(`${this.baseurl}/allSubcourses`);

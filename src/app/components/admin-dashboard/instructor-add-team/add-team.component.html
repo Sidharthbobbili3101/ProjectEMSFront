@@ -1,125 +1,89 @@
-
 <app-admin-navbar></app-admin-navbar>
 
 <div class="body">
   <div class="container">
     <div class="title">Add Team</div>
-    <div class="content">
-      <form [formGroup]="teamForm" (ngSubmit)="onSubmit()">
+    <form [formGroup]="teamForm" (ngSubmit)="onSubmit()">
 
-        <!-- Team Name -->
-        <div class="form-group">
+      <!-- Team Name & Course Name -->
+      <div class="form-row">
+        <div class="form-group flex-child">
           <label for="teamName" class="form-label">Team Name</label>
-          <input id="teamName" type="text" class="form-control" formControlName="teamName" (input)="validateTeamName()">
+          <input id="teamName" type="text" class="form-control" formControlName="teamName" (input)="validateTeamName()" />
+          <div *ngIf="teamForm.get('teamName')?.invalid && (teamForm.get('teamName')?.touched || teamForm.get('teamName')?.dirty)">
+            <small class="text-danger" *ngIf="teamForm.get('teamName')?.errors?.required">Required</small>
+            <small class="text-danger" *ngIf="teamForm.get('teamName')?.errors?.dirtyData">Invalid characters</small>
+            <small class="text-danger" *ngIf="teamForm.get('teamName')?.errors?.minlength">Min 4 chars</small>
+            <small class="text-danger" *ngIf="teamForm.get('teamName')?.errors?.maxlength">Max 20 chars</small>
+          </div>
+          <div class="text-danger" *ngIf="teamNameStatus">Team Name already in use</div>
         </div>
-        <div
-        *ngIf="teamForm.controls['teamName'].invalid && (teamForm.controls['teamName'].dirty || teamForm.controls['teamName'].touched)">
-        <small class="text-danger" *ngIf="teamForm.controls['teamName'].errors?.required">
-          team Name is required.
-        </small>
-        <small class="text-danger" *ngIf="teamForm.get('teamName')?.errors?.dirtyData">teamName does not contain invalid characters </small>
-        <small class="text-danger" *ngIf="teamForm.controls['teamName'].errors?.minlength">
-          team Name must be at least 4 characters.
-          </small>
-          <small class="text-danger" *ngIf="teamForm.controls['teamName'].errors?.maxlength">
-            team Name cannot be more than 20 characters.
-          </small>
-        
-    </div>
-    <div class="text-danger" *ngIf="teamNameStatus">
-      TeamName Already in use.
-    </div>
-    <!-- <div class="text-danger" *ngIf="teamNameStatus">
-      TeamName Already in use.
-    </div> -->
 
-        <!-- Course Name -->
-        <div class="form-group">
+        <div class="form-group flex-child">
+          <label class="form-label">Course Name</label>
           <div formArrayName="course">
-            <div *ngFor="let cr of course.controls; let i = index" [formGroupName]="i" class="form-group">
-              <label for="courseName" class="form-label">Course Name</label>
+            <div *ngFor="let cr of course.controls; let i = index" [formGroupName]="i">
               <select id="courseName{{i}}" class="form-select" formControlName="courseName">
                 <option *ngFor="let c of courses" [value]="c.courseName">{{ c.courseName }}</option>
               </select>
             </div>
           </div>
         </div>
-        <div  class="form-group">
+      </div>
 
-          <label for="teamLead"  class="form-label">Team Lead:</label>
-          <select id="teamLeadId" name="teamLeadId" class="form-select" formControlName="teamLeadId">
-            <option *ngFor="let lead of teamLeads" [value]="lead.employeeId">{{ lead.firstName }} {{ lead.lastName }}</option>
+      <!-- Meeting Link & Team Lead -->
+      <div class="form-row">
+        <div class="form-group flex-child">
+          <label for="meetingLink" class="form-label">Meeting Link</label>
+          <input id="meetingLink" type="text" class="form-control" formControlName="meetingLink" />
+        </div>
+
+        <div class="form-group flex-child">
+          <label for="teamLead" class="form-label">Team Lead</label>
+          <select id="teamLeadId" class="form-select" formControlName="teamLeadId">
+            <option *ngFor="let lead of teamLeads" [value]="lead.employeeId">
+              {{ lead.firstName }} {{ lead.lastName }}
+            </option>
           </select>
         </div>
+      </div>
 
-        <!-- Meeting Link -->
-        <div class="form-group">
-          <label for="meetingLink" class="form-label">Meeting Link</label>
-          <input id="meetingLink" type="text" class="form-control" formControlName="meetingLink">
-        </div>
-
-        <!-- Employee ID List -->
-        <div class="form-group">
-          <div formArrayName="employee">
-            <div *ngFor="let emp of employee.controls; let i = index" [formGroupName]="i" class="form-group">
-              <label for="employeeId{{i}}" class="form-label">Employee ID</label>
-              <div class="input-container">
-                <input id="employeeId{{i}}" type="text" class="form-control" formControlName="employeeId">
-                <button type="button" class="btn delete-button" (click)="removeEmployee(i)">
-                  <i class="bi bi-trash"></i>
-                </button>
-              </div>
+      <!-- Employee ID List -->
+      <div class="form-group">
+        <div formArrayName="employee">
+          <div *ngFor="let emp of employee.controls; let i = index" [formGroupName]="i" class="form-group">
+            <label for="employeeId{{i}}" class="form-label">Employee ID</label>
+            <div class="input-container">
+              <input id="employeeId{{i}}" type="text" class="form-control" formControlName="employeeId" />
+              <button type="button" class="btn delete-button" (click)="removeEmployee(i)">
+                <i class="ri-delete-bin-6-line"></i>
+              </button>
             </div>
           </div>
         </div>
+      </div>
 
-      <!-- Add Employee Button -->
-      <!-- <div class="button-container">
-        <button type="button" class="btn btn-success button" (click)="addTeamMember()">
+      <!-- Buttons -->
+      <div class="button-row">
+        <button type="button" class="btn btn-success" (click)="addTeamMember()">
           <i class="ri-add-circle-line"></i> Add Employee
         </button>
+        <button type="submit" class="btn btn-primary" [disabled]="teamForm.invalid || teamNameStatus">
+          Add Team
+        </button>
+      </div>
+    </form>
 
-        <button type="submit" class=" btn btn-primary button">Add Team</button>
-
-      </div> -->
-       <!-- Add Employee Button -->
-       <!-- <div class="row mb-3">
-        <div class="col-lg-6 col-sm-12">
-            <button type="button" class="btn btn-success btn-block" (click)="addTeamMember()"><i
-                    class="ri-add-circle-line"></i> Add Employee</button>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-lg-6 col-md-12">
-            <div class="form-group">
-                <button type="submit" class="btn btn-primary btn-block">Add Team</button>
-            </div>
-        </div>
-    </div> -->
-   <!-- Add Employee Button -->
-   <div class="button">
-    <button type="button" class="btn btn-success btn-block" (click)="addTeamMember()">
-      <i class="ri-add-circle-line"></i> Add Employee
-    </button>
-  </div>
-
-  <!-- Submit Button -->
-  <div class="button">
-    <button type="submit" class="btn btn-primary btn-block" [disabled]="teamForm.invalid||teamNameStatus">Add Team</button>
-  </div>
-  </form>
-
+    <!-- Popup -->
     <div class="popup-overlay" *ngIf="popupMessage">
       <div class="popup" [ngClass]="popupType">
         <div class="popup-content">
-          <!-- <img [src]="popupIcon" alt="Popup Icon"> -->
           <div [class]="isSuccess ? 'icon' : 'icon1'" [innerHtml]="popupIcon"></div>
           <h2 [style.color]="textcolor">{{popupTitle}}</h2>
           <p [style.color]="textcolor" [style.fontSize.px]="20">{{popupMessage}}</p>
-          <button [style.background-color]="textcolor" type="button" (click)="closePopup()">OK</button>
+          <button [style.backgroundColor]="textcolor" type="button" (click)="closePopup()">OK</button>
         </div>
       </div>
-    </div>
     </div>
   </div>
 </div>

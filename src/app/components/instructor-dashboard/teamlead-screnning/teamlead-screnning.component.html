@@ -1,46 +1,14 @@
-<!-- <app-instructor-navbar></app-instructor-navbar>
-
-<div class="admin-reportcard">
-    <h2>Employee Screening</h2>
-    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
-    <table *ngIf="interviews.length > 0" class="interview-table">
-        <thead>
-            <tr>
-                <th>Interview Id</th>
-                <th>Employee Id</th>
-                <th>Meeting Link</th>
-                <th>Interview Time</th>
-                <th>Interview End Time</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr *ngFor="let interview of interviews">
-                <td>{{ interview.interviewId }}</td>
-                <td>{{ interview.employeeId }}</td>
-                <td><a [href]="interview.meetingLink" target="_blank">Join</a></td>
-                <td>{{ interview.interviewTime }}</td>
-                <td>{{ interview.interviewEndTime }}</td>
-                <td>{{ interview.status }}</td>
-            </tr>
-        </tbody>
-    </table>
-    <p *ngIf="!errorMessage && interviews.length === 0">No interviews found for this employee.</p>
-</div> -->
-
 <app-instructor-navbar></app-instructor-navbar>
 
-<div class="container-box">
-  <div class="scrollable-table">
-    <h3>Screening and Performance Data</h3>
+<div class="db-main-content-area">
+  <div class="table-scroll-container">
+    <h3 class="name">Screening and Performance</h3>
 
-    <!-- Error message -->
     <div *ngIf="errorMessage" class="alert alert-danger">
       {{ errorMessage }}
     </div>
 
-    <!-- Team data table -->
-    <table class="table table-bordered table-striped table-sm" *ngIf="teams.length > 0">
+    <table *ngIf="teams.length > 0">
       <thead>
         <tr>
           <th>Team Name</th>
@@ -53,7 +21,7 @@
       <tbody>
         <tr *ngFor="let team of teams">
           <td>{{ team.teamName }}</td>
-          <td>{{ team.screeningDate }}</td>
+          <td>{{ team.screeningDate | date }}</td>
           <td>{{ team.teamLeadName }}</td>
           <td>
             <span [ngClass]="{
@@ -64,24 +32,24 @@
             </span>
           </td>
           <td>
-            <button class="btn btn-sm btn-info" (click)="viewPerformance(team)">View</button>
+            <button class="view-btn" (click)="viewPerformance(team)">View</button>
           </td>
         </tr>
       </tbody>
     </table>
 
-    <!-- No data message -->
     <p *ngIf="!errorMessage && teams.length === 0">No teams found.</p>
+  </div>
+</div>
 
-    <!-- Modal popup -->
-    <div *ngIf="isPopupVisible && selectedTeam" class="modal-backdrop">
-      <div class="modal-content p-3">
-        <h4>Performance for {{ selectedTeam.teamName }}</h4>
-        <p><strong>Screening Date:</strong> {{ selectedTeam.screeningDate }}</p>
-        <p><strong>Team Lead:</strong> {{ selectedTeam.teamLeadName }}</p>
-        <p><strong>Status:</strong> {{ selectedTeam.status }}</p>
-        <button class="btn btn-secondary mt-3" (click)="closePopup()">Close</button>
-      </div>
-    </div>
+<!-- Popup -->
+<div class="popup" *ngIf="isPopupVisible && selectedTeam">
+  <div class="popup-content">
+    <button class="close-popup-btn" (click)="closePopup()">×</button>
+    <h2>Performance Summary</h2>
+    <p><strong>Team:</strong> {{ selectedTeam.teamName }}</p>
+    <p><strong>Screening Date:</strong> {{ selectedTeam.screeningDate }}</p>
+    <p><strong>Team Lead:</strong> {{ selectedTeam.teamLeadName }}</p>
+    <p><strong>Status:</strong> {{ selectedTeam.status }}</p>
   </div>
 </div>

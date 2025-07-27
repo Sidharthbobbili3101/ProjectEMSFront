@@ -1,43 +1,85 @@
 <app-user-navbar></app-user-navbar>
-<div class="admin-reportcard">
-    <h2>Employee Screening</h2>
-    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
-    <table *ngIf="interviews.length > 0" class="interview-table">
-        <thead>
-            <tr>
-                <th>Interview Id</th>
-                <th>Employee Id</th>
-                <th>Meeting Link</th>
-                <th>Interview Time</th>
-                <th>Interview End Time</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr *ngFor="let interview of interviews">
-                <td>{{ interview.interviewId }}</td>
-                <td>{{ interview.employeeId }}</td>
 
+<div class="screening-container">
+    <div class="header-section">
+        <h2><i class="ri-file-search-line"></i> My Screening Interviews</h2>
+        <button class="refresh-btn" (click)="refreshInterviews()">
+            <i class="ri-refresh-line"></i> Refresh
+        </button>
+    </div>
 
-                <!-- <td><a [href]="interview.meetingLink" target="_blank">Join</a></td> -->
-                <td><a [href]="interview.meetingLink" target="_blank" class="join-button">Join</a></td>
+    <div *ngIf="isLoading" class="loading-spinner">
+        <i class="ri-loader-4-line spin"></i> Loading interviews...
+    </div>
 
-                <!-- <td>
-                      <a [href]="interview.meetingLink" target="_blank" class="join-button">
-                      <i class="fas fa-video"></i>
-                      </a>
-<               </td> -->
+    <div *ngIf="errorMessage" class="error-message">
+        <i class="ri-error-warning-line"></i> {{ errorMessage }}
+        <button *ngIf="errorMessage" class="retry-btn" (click)="fetchInterviews(employeeId!)">
+            <i class="ri-restart-line"></i> Retry
+        </button>
+    </div>
 
+    <div *ngIf="!isLoading && interviews.length === 0 && !errorMessage" class="no-data">
+        <i class="ri-information-line"></i> No screening interviews found for your account.
+    </div>
 
-                <!-- Only show the "Join" link if the interview is scheduled -->
-                <!-- <a *ngIf="interview.status === 'Scheduled'" [href]="interview.meetingLink" target="_blank">Join</a>
-                 <span *ngIf="interview.status === 'Completed'">Completed</span> -->
+    <div class="table-responsive" *ngIf="!isLoading && interviews.length > 0">
+        <table class="interview-table">
+            <thead>
+                <tr>
+                    <th>Interview ID</th>
+                    <th>Type</th>
+                    <th>Meeting Link</th>
+                    <th>Date & Time</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let interview of interviews">
+                    <td>{{ interview.interviewId || 'N/A' }}</td>
+                    <td>{{ interview.interviewType || 'Screening' }}</td>
+                    <td>
+                        <a *ngIf="interview.status === 'Scheduled' && interview.meetingLink" 
+                           [href]="interview.meetingLink" 
+                           target="_blank" 
+                           class="join-btn">
+                            <i class="ri-video-line"></i> Join
+                        </a>
+                        <span *ngIf="interview.status !== 'Scheduled' || !interview.meetingLink">
+                            {{ interview.status === 'Completed' ? 'Completed' : 'Link not available' }}
+                        </span>
+                    </td>
+                    <td>
+                        <div>{{ interview.interviewTime | date:'mediumDate' }}</div>
+                        <div class="time">{{ interview.interviewTime | date:'shortTime' }}</div>
+                    </td>
+                    <td>
+                        {{ calculateDuration(interview.interviewTime, interview.interviewEndTime) }}
+                    </td>
+                    <td>
+                        <span [class]="'status-badge ' + getStatusClass(interview.status)">
+                            {{ interview.status || 'N/A' }}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="details-btn" (click)="viewInterviewDetails(interview.interviewId)">
+                            <i class="ri-eye-line"></i> Details
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
-                <td>{{ interview.interviewTime }}</td>
-                <td>{{ interview.interviewEndTime }}</td>
-                <td>{{ interview.status }}</td>
-            </tr>
-        </tbody>
-    </table>
-    <p *ngIf="!errorMessage && interviews.length === 0">No interviews found for this employee.</p>
+    <div class="pagination-controls" *ngIf="interviews.length > 0">
+        <button [disabled]="currentPage === 1" (click)="previousPage()">
+            <i class="ri-arrow-left-line"></i> Previous
+        </button>
+        <span>Page {{ currentPage }} of {{ totalPages }}</span>
+        <button [disabled]="currentPage === totalPages" (click)="nextPage()">
+            Next <i class="ri-arrow-right-line"></i>
+        </button>
+    </div>
 </div>

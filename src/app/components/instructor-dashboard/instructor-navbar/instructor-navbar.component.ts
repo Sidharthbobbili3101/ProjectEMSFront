@@ -18,8 +18,13 @@ export class InstructorNavbarComponent implements OnInit {
   switcherClassApplied = false;
   sidebarSwitcherClassApplied = false;
 
+
+   isModalOpen = false;  // Modal open state
+  isSidebarCollapsed = false;
+
   teamsCoursesOpen = false;
   requestsOpen = false;
+  
 
   constructor(
     private auth: AuthService,
@@ -40,19 +45,33 @@ export class InstructorNavbarComponent implements OnInit {
     }
   }
 
+  hoverMenu: string = '';
+
+toggleTeamsCourses() {
+  this.teamsCoursesOpen = !this.teamsCoursesOpen;
+}
+
+
   updateTime(): void {
     const now = new Date();
     this.currentTime = now.toLocaleTimeString();
   }
+
+  
+   toggleSidebar() {
+    this.isSidebarCollapsed = !this.isSidebarCollapsed;
+    this.sidebarSwitcherClassApplied = !this.isSidebarCollapsed;
+  }
+
 
   toggleSubMenu(event: Event): void {
     event.preventDefault();
     this.submenuOpen = !this.submenuOpen;
   }
 
-  toggleTeamsCourses(): void {
-    this.teamsCoursesOpen = !this.teamsCoursesOpen;
-  }
+  // toggleTeamsCourses(): void {
+  //   this.teamsCoursesOpen = !this.teamsCoursesOpen;
+  // }
 
   toggleRequests(): void {
     this.requestsOpen = !this.requestsOpen;
@@ -62,11 +81,17 @@ export class InstructorNavbarComponent implements OnInit {
     return routes.some(route => this.router.isActive(route, false));
   }
 
+ 
   logout(): void {
     this.auth.userLogout();
     localStorage.removeItem('photoUrl');
   }
 
+  confirmLogout() {
+    this.auth.userLogout();
+    this.router.navigate(['/login']);
+    this.isModalOpen = false;
+  }
   switcherToggleClass(): void {
     this.switcherClassApplied = !this.switcherClassApplied;
   }
@@ -129,4 +154,13 @@ export class InstructorNavbarComponent implements OnInit {
       }
     );
   }
+  
+  openModal() {
+    this.isModalOpen = true;
+  }
+
+  closeModal() {
+    this.isModalOpen = false;
+  }
+
 }

@@ -38,15 +38,35 @@ export interface TeamScreeningDto {
   screeningCount: number;
   employees: EmployeePerformanceDto[];
 }
-
+// employee-performance.dto.ts
 export interface EmployeePerformanceDto {
-  name: string;
-  performanceStatus: 'Good' | 'Average' | 'Bad';
+  employeeId: string;
+  firstName: string;
+  lastName: string;
+  employeeEmail: string;
+  phoneNumber: string;
+  jobRole: string;
+  experience: string;
+  status: string;
+  teamName: string;
+  deploymentStatus: string;
+  interviewTime: string;
+  roleName: string;
+  teamLeadName?: string;
+  interviewStatus?: string;
+  name?:string;
+  performanceStatus?: 'Good' | 'Average' | 'Bad';
+  screeningDate?: string;
 }
 
+// employee-screening-report.dto.ts
 export interface EmployeeScreeningReport {
+  employeeName: string;
   performanceStatus: 'Good' | 'Average' | 'Bad';
   screeningDate: string;
   status: string;
   teamLeadName: string;
+  jobRole: string;
+  teamName: string;
+  interviewMode?: string;
 }

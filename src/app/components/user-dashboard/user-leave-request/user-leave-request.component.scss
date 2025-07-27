@@ -161,33 +161,76 @@
 
 
 
-
 .employee-interview-details-container {
-  padding: 20px;
-  padding-top: 160px;
-  padding-left: 290px;
+  padding: 120px 20px 40px 290px;
+  background-color: rgb(255, 252, 245);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.apply-button-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.name {
+  font-size: 24px;
+  font-weight: bold;
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  color: #010e1f;
+  position: relative;
+  margin-top: 20px;
+}
+
+.name::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40%;
+  // border-bottom: 2px solid #4caf50;
+}
+
+.apply-btn {
+  background-color: #021e42;
+  color: white;
+  padding: 10px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.apply-btn:hover {
+  background-color: #010e1f;
 }
 
 .table-scroll-container {
   width: 100%;
-  max-width: 1250px;
+  max-width: 1100px;
   overflow-x: auto;
-  border: 1px solid #ddd;
-  white-space: nowrap;
-  margin-bottom: 30px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
 table {
   width: 100%;
+  min-width: 600px;
   border-collapse: collapse;
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
-  border-radius: 10px;
-  overflow: hidden;
-  background-color: #fff;
 }
 
 thead {
-  background-color: #4caf50;
+  background-color: #010e1f;
   color: white;
 }
 
@@ -198,59 +241,6 @@ tbody tr:nth-child(even) {
 td, th {
   padding: 15px;
   text-align: left;
-}
-
-td button {
-  padding: 10px 20px;
-  background-color: #348a37;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  margin: 2px;
-  cursor: pointer;
-  font-size: 16px;
-  transition: background-color 0.3s ease;
-}
-
-td button:hover {
-  background-color: #388e3c;
-}
-
-// .apply-button-container {
-//   display: flex;
-//   justify-content: flex-end;
-//   margin-bottom: 10px;
-//   padding-right: 20px;
-//   position: relative; /* Added for positioning */
-//   top: -30px; /* Moves the button slightly up */
-//   left: 0px; /* Moves the button slightly left */
-// }
-
-.apply-button-container {
-  display: flex;
-  justify-content: center; /* Centers the button horizontally */
-  align-items: center; /* Centers the button vertically */
-  position: relative; /* Allows precise placement */
-  // top: 20px; 
-  left: 45%; 
-  font-weight: bold;
-  transform: translate(-50%, -50%); /* Adjusts the position for exact centering */
-}
-
-
-.apply-btn {
-  background-color: #4caf50;
-  color: white;
-  padding: 10px 25px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  font-size: 18px;
-}
-
-.apply-btn:hover {
-  background-color: #388e3c;
 }
 
 .popup {
@@ -279,7 +269,6 @@ td button:hover {
   padding: 30px;
   border-radius: 12px;
   width: 400px;
-  margin-top: 50px;
   max-width: 90%;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
   text-align: center;
@@ -287,23 +276,7 @@ td button:hover {
 
 .popup-content h2 {
   margin-bottom: 15px;
-  color: #4caf50;
-}
-
-.popup-content button {
-  padding: 10px 20px;
-  background-color: #4caf50;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  margin: 5px;
-}
-
-.popup-content button:hover {
-  background-color: #388e3c;
+  color: #010e1f;
 }
 
 .form-group {
@@ -314,82 +287,79 @@ td button:hover {
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 8px;
+  display: block;
+  text-align: left;
 }
 
 .form-control {
   width: 100%;
   padding: 10px;
+  font-size: 14px;
   border: 1px solid #ccc;
   border-radius: 5px;
-  font-size: 14px;
   box-sizing: border-box;
-  margin-bottom: 10px;
 }
 
 .form-control:focus {
   border-color: #4caf50;
 }
 
+.button {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
 .btn {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  background-color: #4caf50;
-  color: white;
-  font-size: 16px;
-  border: none;
+  padding: 10px 20px;
+  font-size: 15px;
   border-radius: 5px;
+  font-weight: bold;
   cursor: pointer;
+  border: none;
   transition: background-color 0.3s ease;
 }
 
-.btn:hover {
+.btn-primary {
+  background-color: #4caf50;
+  color: white;
+}
+
+.btn-primary:hover {
   background-color: #388e3c;
 }
-// .name {
-//   text-align: center; /* Centers the text horizontally */
-//   font-size: 24px; /* Makes the font larger */
-//   font-weight: bold; /* Adds bold text for emphasis */
-//   color: #4caf50; /* Sets the text color to a nice green */
-//   margin-bottom: 30px; /* Adds space below the heading */
-//   margin-top: 20px; /* Adds space upper the heading */
-//   text-transform: uppercase; /* Makes the text uppercase for better visibility */
-//   letter-spacing: 2px; /* Adds spacing between letters for a stylish look */
-//   font-family: 'Arial', sans-serif; /* Optional: adds a clean font */
-//   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow for depth */
-//   border-bottom: 2px solid #4caf50; /* Adds a green border under the heading */
-//   padding-bottom: 10px; /* Adds padding below the text for space between border */
-// }
 
-
-.button {
-  display: flex;
-  justify-content: center; /* Centers the buttons horizontally */
-  gap: 10px; /* Adds space between the buttons */
+.btn-secondary {
+  background-color: gray;
+  color: white;
 }
 
-
-.name {
-  text-align: center; /* Centers the text horizontally */
-  margin-left: -100px;
-  font-size: 24px; /* Makes the font larger */
-  font-weight: bold; /* Adds bold text for emphasis */
-  color: #000; /* Sets the text color to a nice green */
-  margin-bottom: 30px; /* Adds space below the heading */
-  margin-top: 20px; /* Adds space above the heading */
-  text-transform: uppercase; /* Makes the text uppercase for better visibility */
-  letter-spacing: 2px; /* Adds spacing between letters for a stylish look */
-  font-family: 'Arial', sans-serif; /* Adds a clean font */
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow for depth */
-  position: relative; /* Required for the absolute positioning of the pseudo-element */
+.btn-secondary:hover {
+  background-color: darkgray;
+  color: black;
 }
 
-.name::after {
-  content: ''; /* Empty content to create the line */
-  position: absolute; /* Position it absolutely */
-  bottom: -5px; /* Position it slightly below the text */
-  left: 50%; /* Center the line horizontally */
-  transform: translateX(-50%) translateY(5px); /* Center the line and add a gap between text and line */
-  width: 18%; /* Make it span 50% of the text width */
-  border-bottom: 3px solid #4caf50; /* Adds a black underline */
+/* RESPONSIVE STYLES */
+@media (max-width: 991px) {
+  .employee-interview-details-container {
+    padding: 120px 20px 40px 20px;
+  }
+
+  .apply-button-container {
+    flex-direction: column;
+  }
+
+  .name {
+    margin-left: 0;
+    font-size: 22px;
+  }
+
+  table {
+    font-size: 14px;
+  }
+
+  .form-control,
+  .form-label {
+    font-size: 13px;
+  }
 }

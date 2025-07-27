@@ -139,102 +139,6 @@
     <div class="container-fluid">
 
         <!-- Carousel Section -->
-<<<<<<< HEAD
-                <div class="carousel-wrapper">
-                <div class="db-card-container">
-                    <div class="db-single-courses" (click)="navigateToCourses()">
-                    <i class="ri-book-open-line"></i>
-                    <h2>{{ totalCourses }}</h2>
-                    <span>Total Courses</span>
-                    </div>
-
-                    <div class="db-single-courses" (click)="navigateToTeamLeads()">
-                    <i class="ri-user-star-fill"></i>
-                    <h2>{{ totalTeamLeads }}</h2>
-                    <span>Total Instructors</span>
-                    </div>
-
-                    <div class="db-single-courses" (click)=" navigateToEmployees()">
-                    <i class="ri-user-star-fill"></i>
-                    <h2>{{ totalEmployees }}</h2>
-                    <span>Total Employees</span>
-                    </div>
-
-                    <div class="db-single-courses" (click)="navigateToDevelopers()">
-                    <i class="bi bi-file-code"></i>
-                    <h2>{{ totalDevelopers }}</h2>
-                    <span>Total Developers</span>
-                    </div>
-
-                    <div class="db-single-courses" (click)="navigateToTesters()">
-                    <i class="ri-shield-user-line"></i>
-                    <h2>{{ totalTesters }}</h2>
-                    <span>Total Testers</span>
-                    </div>
-
-                    <div class="db-single-courses" (click)="navigateToTeams()">
-                    <i class="ri-book-open-line"></i>
-                    <h2>{{ totalTeams }}</h2>
-                    <span>Total Teams</span>
-                    </div>
-                </div>
-                </div>
-        </div>
-
-        <div class="d-flex justify-content-center my-4">
-            <button style="font-weight: bold;" class="btn toggle-button mx-2" [class.active]="activeTable === 'users'"
-                (click)="toggleTable('users')">
-                <i class="ri-user-line me-2"></i> Recent Employees
-            </button>
-            <button style="font-weight: bold;" class="btn toggle-button mx-2" [class.active]="activeTable === 'instructors'"
-                (click)="toggleTable('instructors')">
-                <i class="ri-team-line me-2"></i> Recent Instructors
-            </button>
-        </div>
-
-
-        <!-- Table Section -->
-        <div *ngIf="activeTable === 'users'" class="box">
-            <!-- <h3 class="text-center">Recent Users</h3> -->
-            <div class="scrollable-table">
-                <table class="table table-bordered custom-table">
-                    <thead>
-                        <tr>
-                            <th>EmployeeID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Date Of Join</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let emp of employees">
-                            <!-- <td>
-                                <div class="d-flex align-items-center justify-content-center">
-                                  
-                                    <span class="ms-2">{{emp.employeeId}}</span>
-                                </div>
-                            </td> -->
-                            <td class=" text-center">
-                    
-                                <button
-                                    class="btn but-img"
-                                    (click)="showEmployeeDetails(emp)"
-                                    style="margin: auto; display: block; width: fit-content;">
-                                    <img [src]="photoUrl || '/assets/images/user1.jpg'" alt="Employee Image"
-                                        class="img-thumbnail rounded-circle employee-img" />
-                                    <span>{{ emp.employeeId }}</span>
-                                </button>
-                            </td>
-                            <td>{{emp.firstName}} {{emp.lastName}}</td>
-                            <td>{{emp.employeeEmail}}</td>
-                            <td>{{emp.dateOfJoin}}</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-=======
         <div class="carousel-wrapper">
             <div class="related-courses-slider">
                 <owl-carousel-o [options]="relatedCoursesSlides">
@@ -291,7 +195,7 @@
         <div class="d-flex justify-content-center my-4">
             <button style="font-weight: bold;" class="btn toggle-button mx-2" [class.active]="activeTable === 'users'"
                 (click)="toggleTable('users')">
-                <i class="ri-user-line me-2"></i> Recent Users
+                <i class="ri-user-line me-2"></i> Recent Employees
             </button>
             <button style="font-weight: bold;" class="btn toggle-button mx-2" [class.active]="activeTable === 'instructors'"
                 (click)="toggleTable('instructors')">
@@ -324,11 +228,11 @@
                             <td class=" text-center">
                     
                                 <button
-                                    class="btn btn-outline-primary btn-xs d-flex justify-content-center align-items-center gap-1 custom-button"
+                                    class="btn but-img"
                                     (click)="showEmployeeDetails(emp)"
                                     style="margin: auto; display: block; width: fit-content;">
                                     <img [src]="photoUrl || '/assets/images/user1.jpg'" alt="Employee Image"
-                                        class="img-thumbnail rounded-circle" style="width: 30px; height: 30px; border: 1px solid gray;" />
+                                        class="employee-img" />
                                     <span>{{ emp.employeeId }}</span>
                                 </button>
                             </td>
@@ -371,19 +275,11 @@
                             <td class=" text-center">
                     
                                 <button
-<<<<<<< HEAD
-                                    class="btn btn-img custom-button"
-                                    (click)="showEmployeeDetails(emp)"
-                                    style="margin: auto; display: block; width: fit-content;">
-                                    <img [src]="photoUrl || '/assets/images/user1.jpg'" alt="Employee Image"
-                                        class="img-thumbnail rounded-circle employee-img" />
-=======
                                     class="btn btn-outline-primary btn-xs d-flex justify-content-center align-items-center gap-1 custom-button"
                                     (click)="showEmployeeDetails(emp)"
                                     style="margin: auto; display: block; width: fit-content;">
                                     <img [src]="photoUrl || '/assets/images/user1.jpg'" alt="Employee Image"
                                         class="img-thumbnail rounded-circle" style="width: 30px; height: 30px; border: 1px solid gray;" />
->>>>>>> 3d1f88cb41c54647097dfbda905d4c32cf355622
                                     <span>{{ emp.employeeId }}</span>
                                 </button>
                             </td>
@@ -401,4 +297,3 @@
 =======
     </div>
 </div>
->>>>>>> 3d1f88cb41c54647097dfbda905d4c32cf355622

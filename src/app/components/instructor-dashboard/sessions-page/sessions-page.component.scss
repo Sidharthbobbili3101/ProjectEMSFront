@@ -1,14 +1,19 @@
-.body{
-  padding-top: 120px;
-  padding-left: 120px;
+.db-main-content-area {
+  padding: {
+    left: 270px;
+    right: 16px;
+    top: 80px;
+  }
+  background-color: rgb(255, 252, 246);
+  min-height: 100vh;
 }
 .container {
   max-width: 800px;
   width: 100%;
-  background-color: #fff;
+  // background-color: #fff;
   padding: 20px;
   border-radius: 10px;
-  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  // box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
   display: flex;
   justify-content: center;
   flex-direction: column;
@@ -21,6 +26,7 @@
   margin-bottom: 20px;
   text-align: center;
   position: relative;
+  color: #010e1f;
 }
 
 .title::before {
@@ -31,7 +37,7 @@
   height: 3px;
   width: 155px;
   border-radius: 5px;
-  background: linear-gradient(135deg, #68ee0f, #89e018);
+  // background: linear-gradient(135deg, #68ee0f, #89e018);
 }
 
 .content {
@@ -59,7 +65,8 @@ form {
 }
 
 .form-label {
-  font-weight: bold;
+  font-size: small;
+  // font-weight: bold;
   margin-bottom: 0.5rem;
 }
 
@@ -84,9 +91,16 @@ button.btn-danger {
 }
 
 .button {
-  height: 45px;
-  width: 100%;
-  padding-left: 290px;
+  padding: 5px 18px; /* Adjust padding for rectangle size */
+  border: none;
+  background-color: #03264b; /* Green background */
+  color: white;
+  border-radius: 5px; /* Rounded corners */
+  font-size: 16px;
+  font-weight: 500; /* Slightly bolder text */
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s; /* Smooth transitions */
+  text-align: center; 
 }
 
 .button[_ngcontent-ng-c2498877044] input[_ngcontent-ng-c2498877044] {
@@ -95,11 +109,11 @@ button.btn-danger {
   border-radius: 5px;
   border: none;
   color: #fff;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
-  background: linear-gradient(135deg, #305c13, #a9ee50);
+  background: linear-gradient(135deg, #01224e, #abcfff);
 }
 
 @media (max-width: 768px) {
