@@ -19,23 +19,51 @@ table {
   box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-thead {
-  background-color: #4caf50;
-  color: white;
-}
+// thead {
+//   background-color: #4caf50;
+//   color: white;
+// }
+
 
 td, th {
   padding: 15px;
   text-align: left;
+      font-size: 14px;
+
 }
 
 tbody tr:nth-child(even) {
   background-color: #f2f2f2;
 }
 
+// .update-btn {
+//   padding: 10px 15px;
+//   background-color: #4caf50;
+//   color: white;
+//   border: none;
+//   border-radius: 5px;
+//   cursor: pointer;
+//   font-size: 10px;
+//   transition: background-color 0.3s ease;
+// }
+
+// .update-btn:hover {
+//   background-color: #388e3c;
+// }
+
+thead {
+  background-color: #010e1f;
+  color: white;
+
+  // th {
+  //   font-size: 25px;
+  // }
+}
+
 .update-btn {
   padding: 10px 15px;
-  background-color: #4caf50;
+  background-color: #010e1f;
+
   color: white;
   border: none;
   border-radius: 5px;
@@ -45,7 +73,8 @@ tbody tr:nth-child(even) {
 }
 
 .update-btn:hover {
-  background-color: #388e3c;
+  background-color: #0a1a33;
+
 }
 
 .no-content {

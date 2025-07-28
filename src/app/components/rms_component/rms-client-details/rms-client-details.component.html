@@ -23,7 +23,7 @@
   <tbody>
     <tr *ngFor="let client of clients  | paginate: { itemsPerPage: 5, currentPage: currentPage }">
       <td>{{ client.companyName }}</td>
-      <td>{{ client.location }}</td>
+      <td>{{ client.clientLocation }}</td>
       <td>{{ client.companyStrength }}</td>
       <td>{{ client.companyRole }}</td>
       <td>{{ client.contactNumber }}</td>

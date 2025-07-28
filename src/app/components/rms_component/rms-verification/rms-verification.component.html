@@ -3,14 +3,16 @@
   <div class="employee-container">
     <h2>Employee and Document Verification</h2>
 
+    <div class="table-responsive-container">
+
     <table class="table table-bordered">
       <thead>
         <tr>
           <th>Candidate Name</th>
           <th>Email</th>
-          <th>PAN Card</th>
-          <th>Aadhar Card</th>
-          <th>Degree Certificate</th>
+          <th>PAN</th>
+          <th>Aadhar</th>
+          <th>Degree</th>
           <th>Status</th>
           <th>Action</th>
         </tr>
@@ -22,35 +24,19 @@
           </td>
           <td>{{ applicant.email }}</td>
 
-         <!-- <td>
-  <button class="btn btn-outline-primary btn-sm"
-          (click)="viewDocument(applicant.id, 'pan')">
-    View PAN
-  </button>
-</td>
 
 <td>
-  <button class="btn btn-outline-primary btn-sm"
-          (click)="viewDocument(applicant.id, 'aadhaar')">
-    View Aadhaar
-  </button>
+  <button class="btn-view-icon" (click)="viewDocument(applicant.id, 'pan')">  <i class="fas fa-eye"></i>
+</button>
 </td>
+<td>
+  <button class="btn-view-icon" (click)="viewDocument(applicant.id, 'aadhaar')">  <i class="fas fa-eye"></i>
+</button>
+</td>
+<td>
+  <button class="btn-view-icon" (click)="viewDocument(applicant.id, 'degreecertificate')">  <i class="fas fa-eye"></i>
+</button>
 
-<td>
-  <button class="btn btn-outline-primary btn-sm"
-          (click)="viewDocument(applicant.id, 'degreecertificate')">
-    View Degree
-  </button>
-</td> -->
-
-<td>
-  <button class="btn btn-outline-primary btn-sm" (click)="viewDocument(applicant.id, 'pan')">View PAN</button>
-</td>
-<td>
-  <button class="btn btn-outline-primary btn-sm" (click)="viewDocument(applicant.id, 'aadhaar')">View Aadhaar</button>
-</td>
-<td>
-  <button class="btn btn-outline-primary btn-sm" (click)="viewDocument(applicant.id, 'degreecertificate')">View Degree</button>
 </td>
           <td>{{ applicant.status }}</td>
           <td>
@@ -59,6 +45,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
   </div>
 
   <!-- Document Verification Popup -->
@@ -91,6 +78,7 @@
     </div>
   </div>
 </div>
+
 
 
 
