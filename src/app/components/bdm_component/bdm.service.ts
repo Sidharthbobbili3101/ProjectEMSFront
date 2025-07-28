@@ -10,6 +10,7 @@ import { DeploymentStatus } from 'src/app/Models/deployment-status';
 
 import { Employee } from 'src/app/Models/Employee';
 import { RejectedCandidates } from 'src/app/Models/RejectedCandidates';
+import { ClientRequirements } from 'src/app/Models/client-requirements';
 
 @Injectable({
   providedIn: 'root',
@@ -312,6 +313,22 @@ deleteDeploymentStatus(deploymentId: number): Observable<void> {
       return this.http.get<any[]>('http://localhost:8082/api/employees'); 
     }
     
+    saveClientRequirements(requirements: ClientRequirements): Observable<any>{
+      return this.http.post(`${this.baseurl}/Createclientrequirements`,requirements);
+    }
+
+    getAllRequirements():Observable<ClientRequirements[]>{
+      return this.http.get<ClientRequirements[]>(`${this.baseurl}/allClientrequirements`);
+    }
+
+    updateClientRequirement(requirements: ClientRequirements):Observable<any>{
+      const id = requirements.id;
+      return this.http.put(`${this.baseurl}/updateRequirements/${id}`,requirements);
+    }
+
+    deleteClientRequirement(id:number):Observable<void>{
+      return this.http.delete<void>(`${this.baseurl}/deleteClientRequirements/${id}`);
+    }
 
 }
 

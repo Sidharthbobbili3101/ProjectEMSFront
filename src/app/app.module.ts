@@ -202,6 +202,7 @@ import { InstructorSubCoursesComponent } from './components/instructor-dashboard
 import { AdminSubCoursesComponent } from './components/admin-dashboard/admin-sub-courses/admin-sub-courses.component';
 import { InstructorUpdateprofileComponent } from './components/instructor-dashboard/instructor-updateprofile/instructor-updateprofile.component';
 import { InstructorResetpasswordComponent } from './components/instructor-dashboard/instructor-resetpassword/instructor-resetpassword.component';
+import { BdmClientRequirementsComponent } from './components/bdm_component/bdm-client-requirements/bdm-client-requirements.component';
 // import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
 // import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
 // =======
@@ -389,7 +390,8 @@ import { InstructorResetpasswordComponent } from './components/instructor-dashbo
 // <<<<<<< HEAD
           AdminSubCoursesComponent,
           InstructorUpdateprofileComponent,
-          InstructorResetpasswordComponent
+          InstructorResetpasswordComponent,
+          BdmClientRequirementsComponent
  
 
 

@@ -15,12 +15,12 @@
         </thead>
         <tbody>
             <tr *ngFor="let interview of interviews">
-                <td>{{ interview.interviewId }}</td>
+                <td>{{ interview.screeningid }}</td>
                 <td>{{ interview.employeeId }}</td>
 
 
                 <!-- <td><a [href]="interview.meetingLink" target="_blank">Join</a></td> -->
-                <td><a [href]="interview.meetingLink" target="_blank" class="join-button">Join</a></td>
+                <td><a [href]="interview.link" target="_blank" class="join-button">Join</a></td>
 
                 <!-- <td>
                       <a [href]="interview.meetingLink" target="_blank" class="join-button">

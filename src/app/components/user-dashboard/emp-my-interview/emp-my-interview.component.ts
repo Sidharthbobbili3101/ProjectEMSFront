@@ -27,7 +27,7 @@ export class EmpMyInterviewComponent implements OnInit {
     }
   
     fetchInterviews(employeeId: string): void {
-      this.employeeService.getInterviewsByEmployeeId(employeeId).subscribe({
+      this.employeeService.getScreeningByEmployeeId(employeeId).subscribe({
         next: (response) => {
           this.interviews = response;
         },

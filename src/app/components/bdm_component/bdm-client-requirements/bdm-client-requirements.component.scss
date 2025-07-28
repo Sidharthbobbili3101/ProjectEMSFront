@@ -1,0 +1,62 @@
+/* Reduce padding and font sizes inside the cards */
+.card {
+  padding: 20px;
+  font-size: 0.875rem; /* smaller font size */
+  border-radius: 200px; /* rounded corners */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* softer shadow */
+  margin-left: 80px;
+  max-width: 800px;
+}
+
+/* Card body adjustments */
+.card-body {
+  padding: 1rem;
+}
+
+/* Title and badge adjustments */
+.card-title {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.35em 0.6em;
+}
+
+/* List item adjustments */
+.list-group-item {
+  padding: 0.4rem 0.75rem;
+}
+
+table th, table td {
+  vertical-align: middle;
+}
+
+
+/* Description text */
+.card .fst-italic {
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+/* Margin between rows of cards */
+.row.g-4 > .col {
+  margin-bottom: 1rem;
+}
+
+/* Responsive adjustment for max width */
+@media (min-width: 768px) {
+  .col {
+    max-width: 48%; /* keep 2 cards per row with some space */
+  }
+}
+
+/* Optional: shrink icons a bit */
+.bi {
+  font-size: 1rem;
+}
+
+.row.g-3 > .col-12 {
+  margin-bottom: 1rem;
+}

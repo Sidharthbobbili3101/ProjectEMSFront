@@ -46,6 +46,13 @@ export class UserReqComponent implements OnInit {
     this.fetchPaySlipRequests();
   }
 
+   showSuccessPopup: boolean = false;
+
+closeSuccessPopup(): void {
+  this.showSuccessPopup = false;
+     }
+
+
   noDirtyDataValidator(): ValidatorFn {
     return (control: AbstractControl): { [key: string]: any } | null => {
       const forbidden = /[^a-zA-Z0-9 ]/.test(control.value); // Example regex to forbid special characters

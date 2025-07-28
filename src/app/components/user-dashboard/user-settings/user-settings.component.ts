@@ -65,7 +65,7 @@ export class UserSettingsComponent implements OnInit {
 
     this.resetPasswordForm = this.fb.group(
       {
-        currentPassword: ['', [Validators.required, Validators.minLength(8)]],
+        currentPassword: ['', [Validators.required, Validators.minLength(1)]],
         newPassword: ['',
           [Validators.required,
           Validators.minLength(8),
