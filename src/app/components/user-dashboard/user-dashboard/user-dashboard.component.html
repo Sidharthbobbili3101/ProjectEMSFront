@@ -1,49 +1,135 @@
 <app-user-navbar></app-user-navbar>
 
 <div class="db-main-content-area">
-  <div class="container-fluid" style="margin-top: 60px; margin-left: 50px;">
-    <div class="row justify-content-center">
-      <!-- <div class="col-xl-4 col-lg-4 col-md-4 col-6">
-        <div class="db-single-courses">
-          <i class="ri-movie-line"></i>
-          <h2>1</h2>
-          <span>Active Courses</span>
+  <div class="dashboard-content">
+    <!-- Performance Metrics -->
+    <div class="metrics-section">
+      <div class="metrics-grid">
+        <div class="metric-card" (click)="navigateToTaskTrack()">
+          <div class="metric-icon total"><i class="ri-task-line"></i></div>
+          <div class="metric-info">
+            <div class="metric-value">{{ totalTasks }}</div>
+            <div class="metric-label">Total Tasks</div>
+          </div>
         </div>
-      </div> -->
-      <!-- <div class="col-xl-4 col-lg-4 col-md-4 col-6">
-        <div class="db-single-courses">
-            <i class="ri-movie-line"></i>
-            <h2>{{ totalTasks }}</h2>
-            <span> Total Tasks</span>
+
+        <div class="metric-card" (click)="navigateToTaskTrack()">
+          <div class="metric-icon completed"><i class="ri-check-double-line"></i></div>
+          <div class="metric-info">
+            <div class="metric-value">{{ completedTasks }}</div>
+            <div class="metric-label">Completed</div>
+          </div>
         </div>
-    </div> -->
 
+        <div class="metric-card" (click)="navigateToTaskTrack()">
+          <div class="metric-icon pending"><i class="ri-close-circle-line"></i></div>
+          <div class="metric-info">
+            <div class="metric-value">{{ incompleteTasks }}</div>
+            <div class="metric-label">Pending</div>
+          </div>
+        </div>
 
-      <div class="col-xl-4 col-lg-4 col-md-4 col-6">
-        <div class="db-single-courses" style="cursor: pointer;" (click)="navigateToTaskTrack()">
-          <i class="ri-task-line"></i> <!-- Icon for Total Tasks -->
-          <h2>{{ totalTasks }}</h2> <!-- Displays the total task count for the employee -->
-          <span>Total Tasks</span>
+        <div class="metric-card" (click)="navigateToAttendance()">
+          <div class="metric-icon attendance"><i class="bi bi-calendar2-check"></i></div>
+          <div class="metric-info">
+            <div class="metric-value">{{ attendancePercentage }}%</div>
+            <div class="metric-label">Attendance</div>
+          </div>
         </div>
       </div>
-      
-      <div class="col-xl-4 col-lg-4 col-md-4 col-6">
-        <div class="db-single-courses" style="cursor: pointer;" (click)="navigateToTaskTrack()">
-          <i class="ri-check-double-line"></i> <!-- Icon for Completed Tasks -->
-          <h2>{{ completedTasks }}</h2> <!-- Displays the completed task count -->
-          <span>Completed Tasks</span>
-        </div>
-      </div>
-      
-      <div class="col-xl-4 col-lg-4 col-md-4 col-6">
-        <div class="db-single-courses" style="cursor: pointer;" (click)="navigateToTaskTrack()">
-          <i class="ri-close-circle-line"></i> <!-- Icon for Incomplete Tasks -->
-          <h2>{{ incompleteTasks }}</h2> <!-- Displays the incomplete task count -->
-          <span>Incomplete Tasks</span>
-        </div>
-      </div>
-      
+    </div>
 
+    <!-- Row Section: Profile & Screening Report -->
+    <div class="row-section">
+      <!-- My Profile -->
+      <div class="table-cell">
+        <div class="profile-section">
+          <div class="profile-header">
+            <h2><i class="ri-user-line"></i> My Profile</h2>
+          </div>
+          <div class="profile-card">
+            <table class="profile-table">
+              <tr>
+                <th>Employee ID</th>
+                <td>{{ employeeId }}</td>
+              </tr>
+              <tr>
+                <th>Name</th>
+                <td>{{ employee.firstName }} {{ employee.lastName }}</td>
+              </tr>
+              <tr>
+                <th>Email</th>
+                <td>{{ employee.employeeEmail }}</td>
+              </tr>
+              <tr>
+                <th>WebEmail</th>
+                <td>{{ employee.webMail }}</td>
+              </tr>
+              <tr>
+                <th>Phone</th>
+                <td><a href="tel:{{ employee.phoneNumber }}">{{ employee.phoneNumber }}</a></td>
+              </tr>
+              <tr>
+                <th>Team Name</th>
+                <td>{{ employee.teamName }}</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screening Report -->
+      <div class="table-cell">
+        <div class="screening-details-section">
+          <h2><i class="ri-file-list-line"></i> Latest Screening Report</h2>
+          <div *ngIf="latestScreening" class="screening-details-card">
+            <table class="screening-table">
+              <tr>
+                <th>Employee Performance</th>
+                <td [ngClass]="{
+                  'text-success': latestScreening.performanceStatus === 'Good',
+                  'text-warning': latestScreening.performanceStatus === 'Average',
+                  'text-danger': latestScreening.performanceStatus === 'Bad'
+                }">
+                  {{ latestScreening?.performanceStatus || 'Not Rated' }}
+                </td>
+              </tr>
+              <tr>
+                <th>Screening Date</th>
+                <td>{{ (latestScreening?.screeningDate | date:'mediumDate') || 'Not Scheduled' }}</td>
+              </tr>
+              <tr>
+                <th>Interview Status</th>
+                <td>{{ latestScreening?.status || 'Not Started' }}</td>
+              </tr>
+              <tr>
+                <th>Job Role</th>
+                <td>{{ latestScreening?.jobRole }}</td>
+              </tr>
+              <tr>
+                <th>Team</th>
+                <td>{{ latestScreening?.teamName }}</td>
+              </tr>
+              <tr>
+                <th>Team Lead</th>
+                <td>{{ latestScreening?.teamLeadName }}</td>
+              </tr>
+              <tr>
+                <th>Interview Mode</th>
+                <td>{{ latestScreening?.interviewMode }}</td>
+              </tr>
+            </table>
+          </div>
+
+          <div *ngIf="!latestScreening && !isLoading" class="no-screening">
+            <p>No screening report available</p>
+          </div>
+
+          <div *ngIf="isLoading" class="loading-indicator">
+            <i class="ri-loader-4-line spin"></i> Loading screening data...
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>

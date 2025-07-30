@@ -1,21 +1,34 @@
 <app-rms-navbar></app-rms-navbar>
-<div class="container-box">
-  <div class="table-container">
-    <div class="d-flex justify-content-center mb-4" style="margin-top: 70px;">
-      <button class="tester-btn" (click)="showTable('tester')">
-        <i class="fa fa-bug" aria-hidden="true"></i> Tester
-      </button>
-      <button class="developer-btn" (click)="showTable('developer')">
-        <i class="fa fa-laptop-code" aria-hidden="true"></i> Developer
-      </button>
-    </div>
-    <div class="chat-box">
-        <input type="date" />
-        <button>Search</button>
-      </div>
-      
 
-    <h2>Daily Status</h2>
+<div class="rms-status-container">
+
+  <!-- Button Group -->
+  <div class="button-group">
+    <button
+      class="developer-btn"
+      [ngClass]="{ 'active': selectedTable === 'developer' }"
+      (click)="showTable('developer')"
+    >
+      Developer
+    </button>
+    <button
+      class="tester-btn"
+      [ngClass]="{ 'active': selectedTable === 'tester' }"
+      (click)="showTable('tester')"
+    >
+      Tester
+    </button>
+  </div>
+
+  <!-- Date Filter -->
+  <div class="filter-section">
+    <label for="filterDate">Filter by Date:</label>
+    <input type="date" id="filterDate" [(ngModel)]="selectedDate" />
+  </div>
+
+  <!-- Table Container -->
+  <div class="table-container">
+
     <!-- Developer Table -->
     <table *ngIf="selectedTable === 'developer'" class="data-table">
       <thead>
@@ -27,23 +40,14 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>Anu</td>
-          <td>Java</td>
-          <td>Completed</td>
-          <td>12-12-2024</td>
+        <tr *ngFor="let task of getTasksByRole('Developer')">
+          <td>{{ task.employeeName }}</td>
+          <td>{{ task.taskName }}</td>
+          <td>{{ task.status }}</td>
+          <td>{{ task.date | date: 'yyyy-MM-dd' }}</td>
         </tr>
-        <tr>
-          <td>Prabhas</td>
-          <td>Angular Crud</td>
-          <td>Inprogress</td>
-          <td>12-12-2024</td>
-        </tr>
-        <tr>
-          <td>Ranbir</td>
-          <td>Postman</td>
-          <td>Completed</td>
-          <td>12-12-2024</td>
+        <tr *ngIf="getTasksByRole('Developer').length === 0">
+          <td colspan="4" class="no-content">No tasks found for selected date</td>
         </tr>
       </tbody>
     </table>
@@ -59,25 +63,17 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>Manu</td>
-          <td>Java</td>
-          <td>Completed</td>
-          <td>12-12-2024</td>
+        <tr *ngFor="let task of getTasksByRole('Tester')">
+          <td>{{ task.employeeName }}</td>
+          <td>{{ task.taskName }}</td>
+          <td>{{ task.status }}</td>
+          <td>{{ task.date | date: 'yyyy-MM-dd' }}</td>
         </tr>
-        <tr>
-          <td>Mohan</td>
-          <td>Selenium</td>
-          <td>Inprogress</td>
-          <td>12-12-2024</td>
-        </tr>
-        <tr>
-          <td>Rana</td>
-          <td>Apis</td>
-          <td>Completed</td>
-          <td>12-12-2024</td>
+        <tr *ngIf="getTasksByRole('Tester').length === 0">
+          <td colspan="4" class="no-content">No tasks found for selected date</td>
         </tr>
       </tbody>
     </table>
+
   </div>
 </div>

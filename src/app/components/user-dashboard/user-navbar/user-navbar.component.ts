@@ -19,7 +19,7 @@ export class UserNavbarComponent implements OnInit {
   currentTime: string = '';
   submenuOpen = false;
   isModalOpen = false;  // Modal open state
-
+  isSidebarCollapsed = false; 
 
 
   switcherClassApplied = false;
@@ -55,7 +55,12 @@ export class UserNavbarComponent implements OnInit {
     this.getEmployeeDetails();
   }
 
-  
+   toggleSidebar() {
+    this.isSidebarCollapsed = !this.isSidebarCollapsed;
+    this.sidebarSwitcherClassApplied = !this.isSidebarCollapsed;
+  }
+
+
   toggleSubMenu(event: Event) {
     event.preventDefault();
     this.submenuOpen = !this.submenuOpen;

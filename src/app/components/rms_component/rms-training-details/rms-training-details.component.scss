@@ -490,3 +490,8 @@ h2::after {
     left: 50%;
     transform: translateX(-50%);
 }
+.pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}

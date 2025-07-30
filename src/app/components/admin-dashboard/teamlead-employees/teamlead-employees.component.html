@@ -70,20 +70,20 @@
 <app-admin-navbar></app-admin-navbar>
 
 <div class="db-main-content-area">
-
+<div class="div-container">
     <div class="button-container">
-        <button [ngClass]="{'active': isActive('/admin-employees')}" class="btn button" routerLink="/admin-employees">
+        <button [ngClass]="{'active': isActive('/admin-employees')}" class="btn button btn-emp" routerLink="/admin-employees">
             <i class="bi bi-people-fill"></i> All Employees
         </button>
 
-        <button class="btn button" [ngClass]="{'active': isActive('/teamlead-employees')}"
+        <button class="btn button btn-team" [ngClass]="{'active': isActive('/teamlead-employees')}"
             routerLink="/teamlead-employees">
             <i class="bi bi-person-badge-fill"></i> Team Leads
         </button>
-        <button [ngClass]="{'active': isActive('/developers')}" class="btn button" (click)="gotoDeveloper()">
+        <button [ngClass]="{'active': isActive('/developers')}" class="btn button btn-dev" (click)="gotoDeveloper()">
             <i class="bi bi-code-slash"></i> Developers
         </button>
-        <button [ngClass]="{'active': isActive('/testers')}" class="btn button" (click)="gotoTester()">
+        <button [ngClass]="{'active': isActive('/testers')}" class="btn button btn-tester" (click)="gotoTester()">
             <i class="bi bi-bug-fill"></i> Testers
         </button>
     </div>
@@ -114,14 +114,13 @@
                         </td> -->
                         <td class=" text-center" >
                             <button
-                            class="btn btn-outline-primary btn-xs d-flex justify-content-center align-items-center gap-1 custom-button"
-                            (click)="showEmployeeDetails(emp)"
-                            style="margin: auto; display: block; width: fit-content;">
-                            <img [src]="photoUrl || '/assets/images/user1.jpg'" alt="Employee Image"
-                                class="img-thumbnail rounded-circle" style="width: 30px; height: 30px; border: 1px solid gray;" />
-                            <span>{{ emp.employeeId }}</span>
-                        </button>
-
+                                class="btn btn-xs d-flex justify-content-center align-items-center gap-1 custom-button"
+                                (click)="showEmployeeDetails(emp)"
+                                style="margin: auto; display: block; width: fit-content;">
+                                <img [src]="photoUrl || '/assets/images/user1.jpg'" alt="Employee Image"
+                                    class="img-thumbnail rounded-circle emp-img" style="width: 30px; height: 30px; border: 1px solid gray;" />
+                                <span>{{ emp.employeeId }}</span>
+                            </button>
                           </td>
                         <td class="text-center">{{ emp.firstName }} {{ emp.lastName }}</td>
                         <td class="text-center">{{ emp.employeeEmail }}</td>
@@ -156,5 +155,5 @@
         </div>
 
     </div>
-
+</div>
 </div>

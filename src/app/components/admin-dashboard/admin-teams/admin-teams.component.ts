@@ -112,6 +112,7 @@ export class AdminTeamsComponent implements OnInit {
   }
 
   setUpdatingTeam(team: Team): void {
+    console.log('Edit clicked for team:', team.teamName);
    this.updatingTeam=true;
    this.currentTeam=team;
    this.updatingTeamForm.patchValue({

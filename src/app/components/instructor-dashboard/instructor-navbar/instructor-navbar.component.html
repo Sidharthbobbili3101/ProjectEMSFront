@@ -8,13 +8,6 @@
       <h3 class="centered">TEAMLEAD DASHBOARD</h3>
     </div>
 
-    <button class="navbar-toggler" type="button" (click)="sidebarSwitcherToggleClass()">
-      <span class="burger-menu">
-        <span class="top-bar"></span>
-        <span class="middle-bar"></span>
-        <span class="bottom-bar"></span>
-      </span>
-    </button>
     <ul class="db-others-option d-flex mb-0 align-items-center">
       <li class="db-dropdown">
         <div class="db-option" [class.active]="switcherClassApplied">
@@ -43,86 +36,112 @@
 </nav>
 
 <!-- Sidebar Menu -->
-<div class="db-left-sidebar-area" [class.active]="sidebarSwitcherClassApplied">
+ <div class="sidebar-container">
+<div class="db-left-sidebar-area" [ngClass]="{ 'collapsed': isSidebarCollapsed }">
   <ul>
     <li><a routerLink="/instructor-dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      <i class="ri-dashboard-line"></i> Dashboard</a>
+      <i class="ri-dashboard-line"></i> <span *ngIf="!isSidebarCollapsed"> Dashboard</span></a>
     </li>
 
     <li><a routerLink="/instructor-dashboard-profile" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      <i class="ri-user-line"></i> My Profile</a>
+      <i class="ri-user-line"></i><span *ngIf="!isSidebarCollapsed">  My Profile  </span></a>
     </li>
 
     <!-- Group: Teams & Courses -->
     <li class="has-submenu">
       <a class="submenu-toggle" (click)="toggleTeamsCourses()">
-        <i class="ri-team-line"></i> Teams & Courses
-        <span [ngClass]="{ 'rotate': teamsCoursesOpen }" class="submenu-icon ri-arrow-down-s-line"></span>
+        <i class="ri-team-line"></i> <span *ngIf="!isSidebarCollapsed"> Teams & Courses</span>
+        <span [ngClass]="{ 'rotate': teamsCoursesOpen}" class="submenu-icon ri-arrow-down-s-line"></span>
       </a>
       <ul class="submenu" [ngClass]="{ 'active': teamsCoursesOpen }" style="margin-left: 25px;">
         <li><a routerLink="/instructor-courses" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <i class="ri-book-open-line"></i> My Courses</a></li>
+          <i class="ri-book-open-line"></i><span *ngIf="!isSidebarCollapsed">  My Courses</span>
+        </a></li>
         <li><a routerLink="/sessions-page" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <i class="ri-calendar-event-line"></i> Add Sessions</a></li>
+          <i class="ri-calendar-event-line"></i><span *ngIf="!isSidebarCollapsed">  Add Sessions</span></a></li>
         <li><a routerLink="/assign-tasks" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <i class="ri-task-line"></i> Add Tasks</a></li>
+          <i class="ri-task-line"></i> <span *ngIf="!isSidebarCollapsed"> Add Tasks</span></a></li>
         <li><a routerLink="/instructor-employees" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <i class="ri-group-2-line"></i> My Teams</a></li>
+          <i class="ri-group-2-line"></i><span *ngIf="!isSidebarCollapsed">  My Teams</span></a></li>
         <li><a routerLink="/meetings" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <i class="ri-group-line"></i> Sessions</a></li>
+          <i class="ri-group-line"></i><span *ngIf="!isSidebarCollapsed">  Sessions</span></a></li>
       </ul>
     </li>
 
     <!-- Group: Requests -->
     <li class="has-submenu">
       <a class="submenu-toggle" (click)="toggleRequests()">
-        <i class="ri-file-list-line"></i> Requests
+        <i class="ri-file-list-line"></i> <span *ngIf="!isSidebarCollapsed"> Requests</span>
         <span [ngClass]="{ 'rotate': requestsOpen }" class="submenu-icon ri-arrow-down-s-line"></span>
       </a>
       <ul class="submenu" [ngClass]="{ 'active': requestsOpen }" style="margin-left: 25px;">
         <li><a routerLink="/teamlead-attendance-track" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <i class="ri-calendar-check-line"></i> Attendance</a></li>
+          <i class="ri-calendar-check-line"></i> <span *ngIf="!isSidebarCollapsed"> Attendance</span></a></li>
         <li><a routerLink="/leave-request" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <i class="ri-file-list-2-line"></i> Leave Request</a></li>
+          <i class="ri-file-list-2-line"></i><span *ngIf="!isSidebarCollapsed">  Leave Request</span></a></li>
         <li><a routerLink="/instr-req" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <i class="ri-currency-line"></i> Payslip Request</a></li>
+          <i class="ri-currency-line"></i><span *ngIf="!isSidebarCollapsed">  Payslip Request</span></a></li>
         <li><a routerLink="/instr-payslip" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <i class="ri-file-info-line"></i> Relieving Request</a></li>
+          <i class="ri-file-info-line"></i> <span *ngIf="!isSidebarCollapsed"> Relieving Request </span></a></li>
         <li><a routerLink="/teamlead-screnning" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <i class="ri-search-eye-line"></i> Screening Report</a></li>
+          <i class="ri-search-eye-line"></i> <span *ngIf="!isSidebarCollapsed"> Screening Report </span></a></li>
       </ul>
     </li>
 
     <li><a routerLink="/teamlead-client" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      <i class="ri-settings-3-line"></i> Client Detail</a></li>
+      <i class="ri-settings-3-line"></i><span *ngIf="!isSidebarCollapsed"> Client Detail </span> </a></li>
 
     <li><a routerLink="/tl-data" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      <i class="ri-settings-3-line"></i> Employee Leaves</a></li>
+      <i class="ri-settings-3-line"></i> <span *ngIf="!isSidebarCollapsed"> Employee Leaves </span></a></li>
 
     <!-- Settings Group -->
     <li class="has-submenu">
       <a class="submenu-toggle" (click)="toggleSubMenu($event)">
-        <i class="bi bi-menu-button" style="color: black;"></i> Settings
+        <i class="bi bi-menu-button"></i> <span *ngIf="!isSidebarCollapsed"> Settings </span>
         <span [ngClass]="{ 'rotate': submenuOpen }" class="submenu-icon ri-arrow-down-s-line"></span>
       </a>
       <ul class="submenu" [ngClass]="{ 'active': submenuOpen || isActiveRoute(['/instructor-updateprofile', '/instructor-resetpassword']) }" style="margin-left: 25px;">
         <li><a routerLink="/instructor-updateprofile" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <i class="fa-solid fa-circle-user"></i> Update Profile</a></li>
+          <i class="fa-solid fa-circle-user"></i> <span *ngIf="!isSidebarCollapsed"> Update Profile</span></a></li>
         <li><a routerLink="/instructor-resetpassword" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <i class="fa-solid fa-lock"></i> Reset Password</a></li>
+          <i class="fa-solid fa-lock"></i><span *ngIf="!isSidebarCollapsed"> Reset Password</span></a></li>
       </ul>
     </li>
 
     <!-- Logout -->
-    <li><a routerLink="/" (click)="logout()" type="submit"><i class="ri-logout-circle-r-line"></i> Logout</a></li>
-  </ul>
+ <li>
+                <a (click)="openModal()">
+                  <i class="ri-logout-circle-r-line" style="color: rgb(255, 255, 255);"></i><span *ngIf="!isSidebarCollapsed"> Logout</span>
+                </a>
+              </li>  </ul>
 
   <!-- Collapse Button for small screens -->
-  <button class="navbar-toggler" type="button" (click)="sidebarSwitcherClassApplied = !sidebarSwitcherClassApplied">
-    <span class="burger-menu">
-      <span class="top-bar"></span>
-      <span class="middle-bar"></span>
-      <span class="bottom-bar"></span>
-    </span>
-  </button>
 </div>
+
+<div class="Hamburger-div">
+        <div class="hamburger-container" [class.active]="isSidebarCollapsed">
+      <button class="sidebar-toggle" (click)="toggleSidebar()">
+            <span class="burger-menu">
+              <span class="top-bar"></span>
+              <span class="middle-bar"></span>
+              <span class="bottom-bar"></span>
+            </span>
+          </button>
+        </div>
+  </div>
+</div>
+
+<div class="custom-modal" *ngIf="isModalOpen">
+    <div class="custom-modal-content">
+      <div class="custom-modal-header">
+        <h2 class="modal-title">Logout Confirmation</h2>
+      </div>
+      <div class="custom-modal-body">
+        <h4 class="modal-message">Are you sure want to log out?</h4>
+      </div>
+      <div class="custom-modal-footer">
+        <button class="btn btn-logout" (click)="confirmLogout()">YES</button>
+        <button class="btn btn-cancel" (click)="closeModal()">NO</button>
+      </div>
+    </div>
+  </div>

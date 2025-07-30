@@ -1,9 +1,14 @@
 <app-admin-navbar></app-admin-navbar>
 
 <div class="table-container">
-  <div class="d-flex justify-content-center mb-4" style="margin-top: 70px;">
-    <button class="tester-btn"><i class="fa fa-bug"></i> Tester</button>
-    <button class="developer-btn"><i class="fa fa-laptop-code"></i> Developer</button>
+  <div class="d-flex mb-4" style="margin-top: 70px;display:flex;justify-content:space-evenly;align-items: center;">
+    <button class="btn btn-secondary ms-3" (click)="resetFilter()">All</button>
+    <button class="tester-btn" (click)="filterByRole('Tester')">
+      <i class="fa fa-bug"></i> Tester
+    </button>
+    <button class="developer-btn" (click)="filterByRole('Developer')">
+      <i class="fa fa-laptop-code"></i> Developer
+    </button>
   </div>
 
   <h2 class="text-center">Clients History</h2>
@@ -18,13 +23,18 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let client of clients">
+      <tr *ngIf="isFiltering">
+        <td colspan="4" class="text-center">
+          <i class="fa fa-spinner fa-spin"></i> Filtering by role...
+        </td>
+      </tr>
+      <tr *ngFor="let client of filteredClients">
         <td>{{ client.companyName }}</td>
         <td>{{ client.interviewStatus }}</td>
         <td>
           <ul *ngIf="client.employeeNames?.length" class="employee-list">
             <li *ngFor="let emp of client.employeeNames">
-              <span class="employee-name" (click)="onEmployeeClick(emp, $event)">
+              <span class="employee-name" (click)="onEmployeeClick(emp)">
                 {{ emp }}
               </span>
             </li>
@@ -35,76 +45,51 @@
       </tr>
     </tbody>
   </table>
+</div>
 
-  <!-- Employee details tooltip -->
-  <div *ngIf="hoveredEmployee || isLoadingEmployee" 
-       class="employee-tooltip" 
-       [style.left.px]="hoverPosition.x + 20" 
-       [style.top.px]="hoverPosition.y + 20">
-       
-    <div *ngIf="isLoadingEmployee" class="loading-spinner">
-      <i class="fa fa-spinner fa-spin"></i> Loading...
+<!-- Employee Modal Popup -->
+<!-- Employee Modal Popup -->
+<div *ngIf="hoveredEmployee && !isLoadingEmployee" class="custom-modal-backdrop">
+  <div class="custom-modal">
+    <div class="custom-modal-header">
+      <h5 class="modal-title">
+        {{ hoveredEmployee.firstName }} {{ hoveredEmployee.lastName }}
+      </h5>
+      <button class="close-button" (click)="hoveredEmployee = null">&times;</button>
     </div>
-
-    <div *ngIf="hoveredEmployee && !isLoadingEmployee" class="employee-details">
-      <button class="btn-close float-end" (click)="hoveredEmployee = null"></button>
-
-      <div class="employee-header">
-        <img *ngIf="hoveredEmployee.imagePath" 
-             [src]="hoveredEmployee.imagePath" 
-             alt="Employee Photo" 
-             class="employee-photo" />
-        <div class="employee-name-role">
-          <h5>{{ hoveredEmployee.firstName }} {{ hoveredEmployee.lastName }}</h5>
-          <p class="role">{{ hoveredEmployee.jobRole }}</p>
+    <div class="custom-modal-body">
+      <div class="row align-items-center">
+        <div class="col-md-3 text-center">
+          <img
+            *ngIf="hoveredEmployee.imagePath"
+            [src]="hoveredEmployee.imagePath"
+            class="img-fluid rounded-circle mb-2"
+            style="width: 100px; height: 100px; object-fit: cover"
+          />
         </div>
-      </div>
-
-      <div class="employee-info">
-        <div class="info-row">
-          <span class="label">Employee ID:</span>
-          <span class="value">{{ hoveredEmployee.employeeId }}</span>
-        </div>
-        <div class="info-row">
-          <span class="label">Email:</span>
-          <span class="value">{{ hoveredEmployee.employeeEmail }}</span>
-        </div>
-        <div class="info-row" *ngIf="hoveredEmployee.phoneNumber">
-          <span class="label">Phone:</span>
-<!-- <<<<<<< HEAD -->
-          <span class="value">{{ hoveredEmployee.phoneNumber }}</span>
-<!-- =======
-          <span class="value">{{ formatPhoneNumber(hoveredEmployee.phoneNumber) }}</span>
->>>>>>> 36abd1b798fde905289a15073290cfe09243b1d2 -->
-        </div>
-        <div class="info-row">
-          <span class="label">Experience:</span>
-          <span class="value">{{ hoveredEmployee.experience }}</span>
-        </div>
-        <div class="info-row">
-          <span class="label">Status:</span>
-          <span class="value" [ngClass]="{
+        <div class="col-md-9">
+          <p><strong>Employee ID:</strong> {{ hoveredEmployee.employeeId }}</p>
+          <p><strong>Email:</strong> {{ hoveredEmployee.employeeEmail }}</p>
+          <p *ngIf="hoveredEmployee.phoneNumber"><strong>Phone:</strong> {{ hoveredEmployee.phoneNumber }}</p>
+          <p><strong>Experience:</strong> {{ hoveredEmployee.experience }}</p>
+          <p><strong>Status:</strong>
+            <span [ngClass]="{
               'text-success': hoveredEmployee.status === 'Active',
               'text-danger': hoveredEmployee.status === 'Inactive'
             }">
-            {{ hoveredEmployee.status }}
-          </span>
+              {{ hoveredEmployee.status }}
+            </span>
+          </p>
+          <p><strong>Team:</strong> {{ hoveredEmployee.teamName || 'Not assigned' }}</p>
+          <p><strong>Role:</strong> {{ hoveredEmployee.role || 'Not assigned' }}</p>
+          <p *ngIf="hoveredEmployee.error" class="text-danger">{{ hoveredEmployee.error }}</p>
         </div>
-        <div class="info-row">
-          <span class="label">Team:</span>
-          <span class="value">{{ hoveredEmployee.teamName || 'Not assigned' }}</span>
-        </div>
-        <div class="info-row">
-          <span class="label">Role:</span>
-          <span class="value">{{ hoveredEmployee.role || 'Not assigned' }}</span>
-        </div>
-
-<!-- >>>>>>> 36abd1b798fde905289a15073290cfe09243b1d2 -->
       </div>
-
-      <p *ngIf="hoveredEmployee.error" class="text-danger error-message">
-        {{ hoveredEmployee.error }}
-      </p>
     </div>
   </div>
+</div>
+
+<!-- Loading Spinner -->
+<div *ngIf="isLoadingEmployee" class="text-center my-3">
+  <i class="fa fa-spinner fa-spin"></i> Loading employee details...
 </div>

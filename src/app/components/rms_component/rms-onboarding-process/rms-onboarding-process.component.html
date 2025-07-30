@@ -16,14 +16,31 @@
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let employee of employees">
+              <tr *ngFor="let employee of employees | paginate: { itemsPerPage: 5, currentPage: currentPage }">
                 <td class="text-center">{{ employee.name }}</td>
                 <td class="text-center">{{ employee.email }}</td>
                 <td class="text-center">{{ employee.status }}</td>
                 <td class="text-center">{{ employee.interviewDate | date: 'dd/MM/yyyy' }}</td>
                 <td class="text-center">
-                  <button class="btn btn-primary btn-sm" (click)="openEditPopup(employee)">Proceed</button>
-                </td>
+  <div class="d-flex flex-column gap-1">
+    <div>
+      <label class="btn btn-outline-secondary btn-sm">
+        Upload PAN <input type="file" hidden (change)="onFileSelected($event, employee, 'panCard')">
+      </label>
+    </div>
+    <div>
+      <label class="btn btn-outline-secondary btn-sm">
+        Upload Aadhar <input type="file" hidden (change)="onFileSelected($event, employee, 'aadharCard')">
+      </label>
+    </div>
+    <div>
+      <label class="btn btn-outline-secondary btn-sm">
+        Upload Degree <input type="file" hidden (change)="onFileSelected($event, employee, 'educationCertificates')">
+      </label>
+    </div>
+  </div>
+</td>
+
               </tr>
             </tbody>
           </table>
@@ -61,4 +78,14 @@
       <button class="btn btn-primary" (click)="submitDocuments()">Submit</button>
     </div>
   </div>
+</div>
+
+<!-- Pagination Controls -->
+<div class="pagination-wrapper">
+  <pagination-controls
+    (pageChange)="currentPage = $event"
+    [autoHide]="true"
+    [directionLinks]="true"
+    [maxSize]="7"
+  ></pagination-controls>
 </div>

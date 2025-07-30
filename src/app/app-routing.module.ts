@@ -137,6 +137,7 @@ import { RmsDailyStatusComponent } from './components/rms_component/rms-daily-st
 import { RmsEmployeeDataComponent } from './components/rms_component/rms-employee-data/rms-employee-data.component';
 import { RmsScreeningsComponent } from './components/rms_component/rms-screenings/rms-screenings.component';
 import { RmsTrainingDetailsComponent } from './components/rms_component/rms-training-details/rms-training-details.component';
+
 // <<<<<<< HEAD
 import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
 import { CourseDetailModalComponent } from './components/instructor-dashboard/course-detail-modal/course-detail-modal.component';
@@ -149,6 +150,7 @@ import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-
 import { BdmResetpasswordComponent } from './components/bdm_component/bdm-resetpassword/bdm-resetpassword.component';
 import { BdmUpdateprofileComponent } from './components/bdm_component/bdm-updateprofile/bdm-updateprofile.component';
 import { BdmClientRequirementsComponent } from './components/bdm_component/bdm-client-requirements/bdm-client-requirements.component';
+import { UpdateInterviewStatusComponent } from './components/rms_component/update-interview-status/update-interview-status.component';
 // import { CourseDetailModalComponent } from './components/instructor-dashboard/course-detail-modal/course-detail-modal.component';
 // import { InstructorResetpasswordComponent } from './components/instructor-dashboard/instructor-resetpassword/instructor-resetpassword.component';
 // import { InstructorUpdateprofileComponent } from './components/instructor-dashboard/instructor-updateprofile/instructor-updateprofile.component';
@@ -773,8 +775,10 @@ const routes: Routes = [
     component:GeneratedOfferComponent ,
     canActivate: [rmsAdminGuard],
   },
-  { path: 'notfound', component: NotFoundComponent }, // This line will remain down from the whole pages component list
-];
+  { path: 'notfound', component: NotFoundComponent },
+   // This line will remain down from the whole pages component list
+{ path: 'update-interview-status', component: UpdateInterviewStatusComponent },
+  ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes, { useHash: true })],

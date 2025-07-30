@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { EmployeeService } from 'src/app/employee.service';
-import { Employee } from 'src/app/Models/Employee';
+import { EmployeeDTO } from 'src/app/Models/EmployeeDTO';
 
 @Component({
   selector: 'app-rms-employee-list',
@@ -9,9 +9,12 @@ import { Employee } from 'src/app/Models/Employee';
   styleUrls: ['./rms-employee-list.component.scss']
 })
 export class RmsEmployeeListComponent implements OnInit {
-  employees: Employee[] = [];
-  selectedEmployee: Employee | null = null;
+  employees: EmployeeDTO[] = [];
+  filteredEmployees: EmployeeDTO[] = [];
+  selectedEmployee: EmployeeDTO | null = null;
   isLoading: boolean = false;
+  activeRole: string = 'All';
+  currentPage: number = 1;
 
   constructor(private employeeService: EmployeeService, private router: Router) {}
 
@@ -19,29 +22,36 @@ export class RmsEmployeeListComponent implements OnInit {
     this.getAllRMSEmployees();
   }
 
-
-  navigateToEmployeeData(): void {
-      this.router.navigate(['/app-rms-employee-data']);
-  }
   getAllRMSEmployees(): void {
     this.isLoading = true;
     this.employeeService.getAllRMSEmployees().subscribe(
-      (res: Employee[]) => {
+      (res: EmployeeDTO[]) => {
         this.employees = res;
-        console.log('All RMS Employees:', this.employees);
-        this.employees.forEach(employee => {
-          this.loadPhoto(employee);
-        });
+        this.filteredEmployees = res;
+        this.employees.forEach(employee => this.loadPhoto(employee));
         this.isLoading = false;
       },
-      (error: any) => {
+      (error) => {
         console.error('Error fetching employees:', error);
         this.isLoading = false;
       }
     );
   }
 
-  showEmployeeDetails(employee: Employee): void {
+  filterByRole(role: string): void {
+    this.activeRole = role;
+    if (role === 'All') {
+      this.filteredEmployees = this.employees;
+    } else {
+      this.filteredEmployees = this.employees.filter(emp => emp.roleName === role);
+    }
+  }
+
+  isActive(role: string): boolean {
+    return this.activeRole === role;
+  }
+
+  showEmployeeDetails(employee: EmployeeDTO): void {
     this.selectedEmployee = employee;
   }
 
@@ -49,7 +59,7 @@ export class RmsEmployeeListComponent implements OnInit {
     this.selectedEmployee = null;
   }
 
-  loadPhoto(employee: Employee): void {
+  loadPhoto(employee: EmployeeDTO): void {
     this.employeeService.getPhotoAdmin(employee.employeeId).subscribe(
       (data: Blob) => {
         const reader = new FileReader();
@@ -58,27 +68,10 @@ export class RmsEmployeeListComponent implements OnInit {
         };
         reader.readAsDataURL(data);
       },
-      (error: any) => {
+      (error) => {
         console.error('Error loading photo:', error);
-        employee.photoUrl = 'assets/default-profile.png'; // Default image for missing photos
+        employee.photoUrl = 'assets/default-profile.png';
       }
     );
   }
-
-  isActive(route: string): boolean {
-    return this.router.url.includes(route);
-  }
-
-  gotoDeveloper(): void {
-    this.router.navigate(['/developer-employees']);
-  }
-
-  gotoTeamLead(): void {
-    this.router.navigate(['/teamlead-employees']);
-  }
-
-  gotoTester(): void {
-    this.router.navigate(['/tester-employees']);
-  }
-
 }

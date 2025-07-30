@@ -24,7 +24,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let detail of interviewDetails">
+        <tr *ngFor="let detail of interviewDetails | paginate: { itemsPerPage: 5, currentPage: currentPage }">
           <td>{{ detail.employeeName }}</td>
           <td>{{ detail.employeeEmail }}</td>
           <td>{{ detail.reference }}</td>
@@ -53,10 +53,10 @@
     <h3>Update Status</h3>
     <div class="action-buttons">
       <button class="select1-btn" (click)="confirmUpdate('Send Confirmation Mail')">Confirmation Mail</button>
-      <button class="confirm1-btn" (click)="confirmUpdate('Reject')">Reject</button>
     </div>
   </div>
 </div>
+
 
 <!-- Confirmation Dialog -->
 <div *ngIf="showConfirmation" class="confirmation-dialog">

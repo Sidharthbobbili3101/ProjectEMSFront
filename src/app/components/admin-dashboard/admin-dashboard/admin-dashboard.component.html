@@ -195,7 +195,7 @@
         <div class="d-flex justify-content-center my-4">
             <button style="font-weight: bold;" class="btn toggle-button mx-2" [class.active]="activeTable === 'users'"
                 (click)="toggleTable('users')">
-                <i class="ri-user-line me-2"></i> Recent Users
+                <i class="ri-user-line me-2"></i> Recent Employees
             </button>
             <button style="font-weight: bold;" class="btn toggle-button mx-2" [class.active]="activeTable === 'instructors'"
                 (click)="toggleTable('instructors')">
@@ -228,11 +228,11 @@
                             <td class=" text-center">
                     
                                 <button
-                                    class="btn btn-outline-primary btn-xs d-flex justify-content-center align-items-center gap-1 custom-button"
+                                    class="btn but-img"
                                     (click)="showEmployeeDetails(emp)"
                                     style="margin: auto; display: block; width: fit-content;">
                                     <img [src]="photoUrl || '/assets/images/user1.jpg'" alt="Employee Image"
-                                        class="img-thumbnail rounded-circle" style="width: 30px; height: 30px; border: 1px solid gray;" />
+                                        class="employee-img" />
                                     <span>{{ emp.employeeId }}</span>
                                 </button>
                             </td>
@@ -292,4 +292,6 @@
         </div>
 
     </div>
+
 </div>
+

@@ -306,7 +306,7 @@ openEditModal(eventId: number): void {
   showEventDetails(): void {
     if (this.event) {
       Swal.fire({
-        title: `<h3 style="background-color: #4caf50; color: white;padding: 10px; border-radius: 5px; margin: 0;">Event Details</h3>`,
+        title: `<h3 style="background-color: #010e1f; color: white;padding: 10px; border-radius: 5px; margin: 0;border-top-left-radius: 4px;border-top-right-radius: 4px;">Event Details</h3>`,
         html: `
           <p><b>Subject:</b> ${this.event.subject}</p>
           <p><b>Date and Time:</b> ${this.event.dateTime}</p>
@@ -324,7 +324,7 @@ openEditModal(eventId: number): void {
           // Apply custom styles to the title and remove padding from the title div
           const swalTitle = document.querySelector('.swal2-title');
           if (swalTitle) {
-            swalTitle.setAttribute('style', 'padding: 5px; background-color: #4caf50; color: white; margin-bottom:15px;  text-align: center;');
+            swalTitle.setAttribute('style', 'padding: 5px; background-color: #010e1f; color: white; margin-bottom:15px;  text-align: center;');
           }
 
           // Apply inline styles after the modal has opened to remove padding from the body
@@ -336,6 +336,43 @@ openEditModal(eventId: number): void {
       });
     }
   }
+
+  onSave(): void {
+  if (this.addEventForm.valid) {
+    const newEvent = {
+      ...this.addEventForm.value,
+      status: this.addEventForm.value.status.toUpperCase().replace(' ', '_')
+    };
+
+    this.employeeService.addEvent(newEvent).subscribe(
+      (response: any) => {
+        console.log('Event created:', response);
+        this.showSuccess('Event created successfully!');
+        this.loadSupportRequests(); // refresh list
+        this.closeAddEventModal();  // close modal
+      },
+      (error: any) => {
+        console.error('Error creating event:', error);
+        this.showError('Failed to create event. Please try again.');
+      }
+    );
+  } else {
+    this.showError('Please fill the form correctly.');
+    this.addEventForm.markAllAsTouched();
+  }
+}
+
+
+  isAddModalOpen: boolean = false;
+
+openAddEventModal(): void {
+  this.isAddModalOpen = true;
+}
+
+closeAddEventModal(): void {
+  this.isAddModalOpen = false;
+  this.addEventForm.reset();
+}
 
 }
 

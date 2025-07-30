@@ -1,8 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { Router } from '@angular/router';
-import { Employee } from 'src/app/Models/Employee';
 import { EmployeeService } from 'src/app/employee.service';
 import Swal from 'sweetalert2';
+import { Employee } from 'src/app/Models/Employee';
+import { AdminNavbarComponent } from '../admin-navbar/admin-navbar.component';
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -10,6 +14,13 @@ import Swal from 'sweetalert2';
   styleUrls: ['./admin-dashboard.component.scss']
 })
 export class AdminDashboardComponent implements OnInit {
+@ViewChild(AdminNavbarComponent) navbarComponent!: AdminNavbarComponent;
+   isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)
+    .pipe(map(result => result.matches));
+  
+  sidebarOpened: boolean = true;
+  hamburgerActive: boolean = false;
+
   totalEmployees: number;
   totalTeamLeads: number;
   totalDevelopers: number;
@@ -18,15 +29,18 @@ export class AdminDashboardComponent implements OnInit {
   totalTeams: number;
   teamLeads: Employee[];
   employees: Employee[];
+  recentEmployees: Employee[];
   photo: any;
   // photoUrl: string | undefined;
   photoUrl: string = '/assets/images/humaaan-3.png';
   isLoading: boolean | undefined;
   activeTable: string = 'users'; 
 
-  constructor(private employeeService: EmployeeService, private router: Router) { }
+  constructor(  private breakpointObserver: BreakpointObserver,private employeeService: EmployeeService, private router: Router) { }
   ngOnInit(): void {
 
+    // this.getTotalEmployees();
+    this.loadEmployeeCounts();
     this.getTotalCourses();
     this.getTotalTeams();
     this.getTotalEmployeesByRole("TeamLead", (data) => this.totalTeamLeads = data);
@@ -61,6 +75,21 @@ export class AdminDashboardComponent implements OnInit {
   };
 
 
+toggleSidebar() {
+    this.sidebarOpened = !this.sidebarOpened;
+    this.hamburgerActive = this.sidebarOpened;
+    
+    if (this.navbarComponent) {
+      this.navbarComponent.isSidebarCollapsed = !this.sidebarOpened;
+    }
+  }
+
+  onSidebarToggled(isCollapsed: boolean) {
+    this.sidebarOpened = !isCollapsed;
+    this.hamburgerActive = this.sidebarOpened;
+  }
+
+
   switcherClassApplied = false;
   switcherToggleClass() {
     this.switcherClassApplied = !this.switcherClassApplied;
@@ -70,6 +99,7 @@ export class AdminDashboardComponent implements OnInit {
   sidebarSwitcherToggleClass() {
     this.sidebarSwitcherClassApplied = !this.sidebarSwitcherClassApplied;
   }
+
   navigateToCourses(): void {
     this.router.navigate(['/admin-courses']);
   }
@@ -85,7 +115,9 @@ export class AdminDashboardComponent implements OnInit {
   navigateToTeams(): void {
     this.router.navigate(['/admin-teams']);
   }
-
+  navigateToEmployees(): void {
+    this.router.navigate(['/admin-employees']);
+  }
 
 
   getTotalEmployeesByRole(roleName: string, callback: (data: number) => void): void {
@@ -121,6 +153,20 @@ export class AdminDashboardComponent implements OnInit {
       }
     );
   }
+
+    getTotalEmployees(): void {
+    this.employeeService.getAllEmployees().subscribe(
+      (data: any) => {
+        this.totalEmployees= data;
+        console.log("Total Employees: ", this.totalEmployees);
+      },
+      (error) => {
+        console.error('Error fetching total employees', error);
+      }
+    );
+  }
+
+
   getEmployeesByRole(roleName: string): void {
 
 
@@ -147,8 +193,22 @@ export class AdminDashboardComponent implements OnInit {
           this.employees.forEach(employee => {
             this.loadPhoto(employee);
           });
-          console.log("employees details are", this.employees?.length);
-        }
+          
+        }else {
+        // Merge Developers and Testers into all employees
+// <<<<<<< HEAD
+//         // this.employees = this.employees.concat(data);
+// =======
+//         this.employees = this.employees.concat(data);
+// >>>>>>> 3d1f88cb41c54647097dfbda905d4c32cf355622
+
+        // Sort and limit to latest 5 for recentUsers table
+        const sorted = this.employees.sort((a, b) =>
+          new Date(b.dateOfJoin).getTime() - new Date(a.dateOfJoin).getTime()
+        );
+        this.recentEmployees = sorted.slice(0, 3);
+        this.recentEmployees.forEach(emp => this.loadPhoto(emp));
+      }
       },
       (error) => {
         console.error('Error in fetching employees', error);
@@ -219,6 +279,38 @@ export class AdminDashboardComponent implements OnInit {
       },
     });
   }
+
+  loadEmployeeCounts(): void {
+  let teamLeads = 0;
+  let developers = 0;
+  let testers = 0;
+
+  this.getTotalEmployeesByRole("TeamLead", (data) => {
+    this.totalTeamLeads = data;
+    teamLeads = data;
+    updateTotal();
+  });
+
+  this.getTotalEmployeesByRole("Developer", (data) => {
+    this.totalDevelopers = data;
+    developers = data;
+    updateTotal();
+  });
+
+  this.getTotalEmployeesByRole("Tester", (data) => {
+    this.totalTesters = data;
+    testers = data;
+    updateTotal();
+  });
+
+  const updateTotal = () => {
+    // Check if all roles are loaded
+    if (teamLeads !== 0 || developers !== 0 || testers !== 0) {
+      this.totalEmployees = teamLeads + developers + testers;
+      console.log("Total Employees (calculated):", this.totalEmployees);
+    }
+  };
+}
 
 
 }

@@ -1,3 +1,4 @@
+
 // // <!-- For Perticular EmployeeID -->
 // // import { Component, OnInit } from '@angular/core';
 // // import { AuthService } from 'src/app/auth/auth.service';
@@ -127,10 +128,8 @@
 //   }
 // }
  
- 
- 
- 
- 
+
+
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from 'src/app/auth/auth.service';
 import { EmployeeService } from 'src/app/employee.service';
@@ -181,5 +180,3 @@ export class AdminReportcardComponent implements OnInit {
     this.selectedTeam = null;
   }
 }
- 
- 

@@ -139,7 +139,7 @@ export class BdmDeploymentstatusComponent implements OnInit {
                 if (clientData) {
                   // Use type assertion to add clientName and clientLocation dynamically
                   (this.interviews[index] as any).clientName = clientData.companyName;
-                  (this.interviews[index] as any).clientLocation = clientData.location;
+                  (this.interviews[index] as any).clientLocation = clientData.clientLocation;
                 }
               },
               (error) => {

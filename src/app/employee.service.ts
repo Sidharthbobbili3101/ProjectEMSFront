@@ -20,6 +20,7 @@ import { Deployment } from './Models/deployment';
 import { EmailConfirmationDto } from './Models/email-confirmation-dto';
 import { EmployeeInterview } from './Models/EmplopyeeInterview';
 import { RelievingCandidate } from './Models/RelievingCandidate';
+import { EmployeeDTO } from './Models/EmployeeDTO';
 import { ClientHistory } from './Models/ClientHistory';
 
 
@@ -110,10 +111,13 @@ export class EmployeeService {
   getEmployeesNotAdmin(): Observable<Employee[]> {
     return this.http.get<Employee[]>(`${this.baseurl}/employees/notAdmin`);
   }
-  getAllRMSEmployees(): Observable<Employee[]> {
-    return this.http.get<Employee[]>(`${this.baseurl}/getAllRMSEmployees`);
-  }
+  // getAllRMSEmployees(): Observable<Employee[]> {
+  //   return this.http.get<Employee[]>(`${this.baseurl}/getAllRMSEmployees`);
+  // }
 
+  getAllRMSEmployees(): Observable<EmployeeDTO[]> {
+    return this.http.get<EmployeeDTO[]>(`${this.baseurl}/getAllRMSEmployeeList`);
+  }
   public addCourse(course: Course): Observable<Course> {
     return this.http.post<Course>(`${this.baseurl}/addCourse`, course);
   }
@@ -925,9 +929,22 @@ updateEvent(eventId: number, event: any): Observable<any> {
     });
   }
 
+  
+  getEmployeedetailsByName(firstName: string, lastName: string): Observable<any> {
+    return this.http.get(`${this.baseurl}/employeedetails/by-name`, {
+      params: { firstName, lastName }
+    });
+  }
+
+
 getLatestEmployeePerformances(employeeId: string): Observable<EmployeeDto[]> {
   return this.http.get<EmployeeDto[]>(`${this.baseurl}/performance-latest/${employeeId}`);
 }
+
+getLatestPerformances(employeeId: string): Observable<EmployeeDto[]> {
+  return this.http.get<EmployeeDto[]>(`${this.baseurl}/latestperformance/${employeeId}`);
+}
+
 
 getAllSubcourses(): Observable<SubCourse[]> {
   return this.http.get<SubCourse[]>(`${this.baseurl}/allSubcourses`);

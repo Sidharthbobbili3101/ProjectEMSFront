@@ -17,4 +17,5 @@ export interface Leave {
     reason: string;
     status: string;
     replyMsg: string;
+      selected?: boolean; // <--- ADDED
   }

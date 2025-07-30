@@ -317,31 +317,33 @@
 
 
 .employee-interview-details-container {
-  padding: 20px;
-  padding-top: 160px;
-  padding-left: 290px;
+  padding: 120px 20px 40px 290px;
+  background-color: rgb(255, 252, 245);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .table-scroll-container {
-  width: 100%;
+  width: 90%;
   max-width: 1250px;
   overflow-x: auto;
-  border: 1px solid #ddd;
+  // border: 1px solid #ddd;
   white-space: nowrap;
   margin-bottom: 30px;
 }
 
 table {
-  width: 100%;
+  width: 90%;
   border-collapse: collapse;
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  // box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
   border-radius: 10px;
   overflow: hidden;
   background-color: #fff;
 }
 
 thead {
-  background-color: #4caf50;
+  background-color: #010e1f;
   color: white;
 }
 
@@ -392,7 +394,7 @@ td button:hover {
 }
 
 .apply-btn {
-  background-color: #4caf50;
+  background-color: #012757;
   color: white;
   padding: 10px 25px;
   border: none;
@@ -404,7 +406,7 @@ td button:hover {
 
 
 .apply-btn:hover {
-  background-color: #388e3c;
+  background-color: #010e1f;
 }
 
 .popup {
@@ -441,12 +443,12 @@ td button:hover {
 
 .popup-content h2 {
   margin-bottom: 15px;
-  color: #4caf50;
+  color: #010e1f;
 }
 
 .popup-content button {
   padding: 10px 20px;
-  background-color: #4caf50;
+  background-color: #012a60;
   color: white;
   border: none;
   border-radius: 5px;
@@ -457,7 +459,7 @@ td button:hover {
 }
 
 .popup-content button:hover {
-  background-color: #388e3c;
+  background-color: #010e1f;
 }
 
 .form-group {
@@ -481,14 +483,14 @@ td button:hover {
 }
 
 .form-control:focus {
-  border-color: #4caf50;
+  border-color: #010e1f;
 }
 
 .btn {
   display: block;
   width: 100%;
   padding: 12px;
-  background-color: #4caf50;
+  background-color: #011f47;
   color: white;
   font-size: 16px;
   border: none;
@@ -498,7 +500,7 @@ td button:hover {
 }
 
 .btn:hover {
-  background-color: #388e3c;
+  background-color: #010e1f;
 }
 // .name {
 //   text-align: center; /* Centers the text horizontally */
@@ -529,8 +531,8 @@ td button:hover {
   color: #000; /* Sets the text color to a nice green */
   margin-bottom: 30px; /* Adds space below the heading */
   margin-top: 20px; /* Adds space above the heading */
-  text-transform: uppercase; /* Makes the text uppercase for better visibility */
-  letter-spacing: 2px; /* Adds spacing between letters for a stylish look */
+  // text-transform: uppercase; /* Makes the text uppercase for better visibility */
+  // letter-spacing: 2px; /* Adds spacing between letters for a stylish look */
   font-family: 'Arial', sans-serif; /* Adds a clean font */
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow for depth */
   position: relative; /* Required for the absolute positioning of the pseudo-element */
@@ -543,5 +545,5 @@ td button:hover {
   left: 50%; /* Center the line horizontally */
   transform: translateX(-50%) translateY(5px); /* Center the line and add a gap between text and line */
   width: 21%; /* Make it span 50% of the text width */
-  border-bottom: 3px solid #4caf50; /* Adds a black underline */
+  // border-bottom: 3px solid #4caf50; /* Adds a black underline */
 }

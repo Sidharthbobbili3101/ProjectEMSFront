@@ -2,8 +2,113 @@
 @import "../../common/courses/courses.component.scss";
 
   
-  .row1 {
-    // text-align: center; /* Centers text within the container */
-    padding-left: 340px;
+//  @import "../admin-dashboard/admin-dashboard.component.scss";
+// @import "../../common/courses/courses.component.scss";
+ .single-course-item {
+  position: relative;
+     .courses-content {
+      
+       .progress-container {
+         position: relative;
+         width: 60px;
+         height: 60px;
+         justify-content: center;
+       }
+
+
+     }
+   }
+   h1{
+    color: #001f49;
+    font-family: sans-serif;
+   }
+
+ .size {
+ font-size: 16px;
+ }
+.single-course-item {
+     .courses-content {
+         .status {
+             margin-bottom: 0;
+             justify-content: center;
+        }
+     }
+ }
+ 
+.db-main-content-area {
+  padding: {
+    left: 270px;
+    right: 16px;
+    top: 80px;
+  }
+  background-color: rgb(255, 252, 246);
+  min-height: 100vh;
+}
+
+  .no-courses {
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+    margin-top: 20px;
+    }
+    .course-duration{
+      margin-right: 5px;
+     }
+     .course-name-overlay {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      color: white;
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      text-align: center;
+      
+  }
+ 
+  .title {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+    position: relative;
+    display: inline-block; /* Ensures underline is only as wide as the text */
+
   }
   
+  .title::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    bottom: 0;
+    height: 3px;
+    width: 102px;
+    border-radius: 5px;
+    // background: linear-gradient(135deg, #68ee0f, #89e018);
+  }
+  .shadow-box {
+    // background: #fff; /* White background */
+    padding: 20px;
+    // box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1); /* Page shadow */
+    // border-radius: 8px;
+    margin: 20px auto; /* Center the container */
+    max-width: 90%; /* Limit the max-width */
+    max-height: 90%;
+  }
+  .scrollable-table {
+    max-height: 300px; /* Adjust this value based on your layout */
+    overflow-y: auto;  /* Enable vertical scrolling */
+  }
+  
+  .scrollable-table table {
+    width: 100%; /* Ensure the table takes full width of the container */
+  
+  }
+  a{
+    border-radius: 4px;
+  }
+  h3{
+    font-size: 12px;
+  }

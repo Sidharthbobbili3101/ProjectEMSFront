@@ -61,87 +61,69 @@
     </div>
 </div> 
  -->
-
 <app-admin-navbar></app-admin-navbar>
 
 <div class="db-main-content-area">
-
+  <div class="div-container">
     <div class="button-container">
-        <button [ngClass]="{'active': isActive('/admin-employees')}" class="btn button" routerLink="/admin-employees">
-            <i class="bi bi-people-fill"></i> All Employees
-        </button>
-        <button [ngClass]="{'active': isActive('/team-leads')}" class="btn button" (click)="gotoTeamLead()">
-            <i class="bi bi-person-badge-fill"></i> Team Leads
-        </button>
-        <button [ngClass]="{'active': isActive('/developers')}" class="btn button" (click)="gotoDeveloper()">
-            <i class="bi bi-code-slash"></i> Developers
-        </button>
-        <button [ngClass]="{'active': isActive('/testers')}" class="btn button" (click)="gotoTester()">
-            <i class="bi bi-bug-fill"></i> Testers
-        </button>
+      <button [ngClass]="{'active': isActive('/admin-employees')}" class="btn button btn-emp" routerLink="/admin-employees">
+        <i class="bi bi-people-fill"></i> All Employees
+      </button>
+      <button [ngClass]="{'active': isActive('/team-leads')}" class="btn button btn-team" (click)="gotoTeamLead()">
+        <i class="bi bi-person-badge-fill"></i> Team Leads
+      </button>
+      <button [ngClass]="{'active': isActive('/developers')}" class="btn button btn-dev" (click)="gotoDeveloper()">
+        <i class="bi bi-code-slash"></i> Developers
+      </button>
+      <button [ngClass]="{'active': isActive('/testers')}" class="btn button btn-tester" (click)="gotoTester()">
+        <i class="bi bi-bug-fill"></i> Testers
+      </button>
     </div>
 
-    <div class="container-fluid " style="  border-radius: 10px; ">
-        <div class="scrollable-table">
-            <table class="table table-bordered table-striped table-sm">
-                <thead>
-                    <tr>
-                        <th class="text-center" style="color: white;" scope="col">Employee ID</th>
-                        <th class="text-center" style="color: white;" scope="col">Name</th>
-                        <th class="text-center" style="color: white;" scope="col">Email</th>
-                        <th class="text-center" style="color: white;" scope="col">Role</th>
-                        <th class="text-center" style="color: white;" scope="col">Team</th>
-                        <th class="text-center" style="color: white;" scope="col">Join Date</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let emp of employees">
-                        <!-- <td class="text-center">
-                            <a href="javascript:void(0)" (click)="showEmployeeDetails(emp)">
-                                <img [src]="photoUrl || '/assets/images/user1.jpg'" alt="Image"
-                                    class="img-thumbnail rounded-circle" style="width: 40px; height: 40px;">
-                                <span class="ml-2">{{ emp.employeeId }}</span>
-                            </a>
-                        </td> -->
+    <div class="container-fluid" style="border-radius: 10px;">
+      <div class="scrollable-table">
+        <table class="table table-bordered table-striped table-sm">
+          <thead>
+            <tr>
+              <th class="text-center" style="color: white;" scope="col">Employee ID</th>
+              <th class="text-center" style="color: white;" scope="col">Name</th>
+              <th class="text-center" style="color: white;" scope="col">Email</th>
+              <th class="text-center" style="color: white;" scope="col">Role</th>
+              <th class="text-center" style="color: white;" scope="col">Team</th>
+              <th class="text-center" style="color: white;" scope="col">Join Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let emp of paginatedEmployees">
+              <td class="text-center">
+                <button
+                    class="btn btn-xs d-flex justify-content-center align-items-center gap-1 custom-button"
+                    (click)="showEmployeeDetails(emp)"
+                    style="margin: auto; display: block; width: fit-content;">
+                    <img [src]="photoUrl || '/assets/images/user1.jpg'" alt="Employee Image"
+                        class="img-thumbnail rounded-circle emp-img" style="width: 30px; height: 30px; border: 1px solid gray;" />
+                    <span>{{ emp.employeeId }}</span>
+                </button>
+              </td>
+              <td class="text-center">{{ emp.firstName }} {{ emp.lastName }}</td>
+              <td class="text-center">{{ emp.employeeEmail }}</td>
+              <td class="text-center">{{ emp.roles[0].roleName }}</td>
+              <td class="text-center">{{ emp.team?.teamName || 'N/A' }}</td>
+              <td class="text-center">{{ emp.dateOfJoin | date: 'dd/MM/yyyy' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-                        <td class=" text-center">
-                    
-                            <button
-                                class="btn btn-outline-primary btn-xs d-flex justify-content-center align-items-center gap-1 custom-button"
-                                (click)="showEmployeeDetails(emp)"
-                                style="margin: auto; display: block; width: fit-content;">
-                                <img [src]="photoUrl || '/assets/images/user1.jpg'" alt="Employee Image"
-                                    class="img-thumbnail rounded-circle" style="width: 30px; height: 30px; border: 1px solid gray;" />
-                                <span>{{ emp.employeeId }}</span>
-                            </button>
-                        </td>
-                        <td class="text-center">{{ emp.firstName }} {{ emp.lastName }}</td>
-                        <td class="text-center">{{ emp.employeeEmail }}</td>
-                        <td class="text-center">{{ emp.roles[0].roleName }}</td>
-                        <td class="text-center">{{ emp.team?.teamName || 'N/A' }}</td>
-                        <td class="text-center">{{ emp.dateOfJoin | date: 'dd/MM/yyyy' }}</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="details-box" *ngIf="selectedEmployee">
-            <div class="details-header">
-
-                <h3>Employee Details</h3>
-                <button class="close" (click)="hideEmployeeDetails()">×</button>
-            </div>
-            <div class="details-body">
-                <p><strong>ID:</strong> {{ selectedEmployee.employeeId }}</p>
-                <p><strong>Name:</strong> {{ selectedEmployee.firstName }} {{ selectedEmployee.lastName }}</p>
-                <p><strong>Email:</strong> {{ selectedEmployee.employeeEmail }}</p>
-                <p><strong>Role:</strong> {{ selectedEmployee.roles[0].roleName }}</p>
-                <p><strong>Address:</strong>{{ selectedEmployee.address }}</p>
-                <p><strong>WebMail:</strong>{{ selectedEmployee.webMail }}</p>
-                <p><strong>Team:</strong>{{ selectedEmployee.team?.teamName }}</p>
-                <p><strong>Date of Join:</strong> {{ selectedEmployee.dateOfJoin | date: 'dd/MM/yyyy' }}</p>
-            </div>
-        </div>
-
+      <!-- Pagination Buttons -->
+      <div class="pagination-container text-center mt-3">
+        <button class="btn-page"
+                *ngFor="let page of [].constructor(totalPages); let i = index"
+                (click)="goToPage(i + 1)"
+                [class.active]="currentPage === i + 1">
+          {{ i + 1 }}
+        </button>
+      </div>
     </div>
+  </div>
 </div>

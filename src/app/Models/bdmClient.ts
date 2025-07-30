@@ -1,17 +1,16 @@
+// bdm-client.model.ts
 export class BdmClient {
-  companyId: string;
+  companyId: number;
   companyPassword: string;
   companyName: string;
   companyStrength: string;
   companyRole: string;
-  portalLink: string;
+  referencePerson: string;
   companyLink: string;
   experience: string;
   jobDescription: string;
   contactNumber: number;
-  location: string;
   referencePersonEmail: string;
-  referencePerson: string;
   clientName: any;
   clientLocation: any;
   countryCode: any;

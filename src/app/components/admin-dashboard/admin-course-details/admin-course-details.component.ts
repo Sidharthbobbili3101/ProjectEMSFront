@@ -69,27 +69,6 @@ export class AdminCourseDetailsComponent implements OnInit {
       this.course.subCourses = [...(this.course.subCourses || []), ...newSubCourses];
 // <<<<<<< HEAD
       this.calculateTotalSubCourseDuration(); // Recalculate on add
-// =======
-// >>>>>>> 36abd1b798fde905289a15073290cfe09243b1d2
     }
   }
 }
-
-//   course:Course;
-//   courseName:string;
-//   constructor(private employeeService:EmployeeService,private  router:Router,private route:ActivatedRoute) { }
-//   ngOnInit(): void {
-//     this.courseName=this.route.snapshot.params['courseName'];
-//     this.getCourseDetails(this.courseName);
-//   }
-// getCourseDetails(courseName:string){
-// this.employeeService.getCourseByCourseName(courseName).subscribe(
-//   (data:Course)=>{
-//     this.course=data;
-//     console.log(this.course);
-//   },
-//   (error:any)=>{
-//     console.log("error in fetching course details",error);
-//   });
-// }
-// }

@@ -1,29 +1,26 @@
 <app-rms-navbar></app-rms-navbar>
 
 <div class="employee-interview-details-container">
-  <!-- Loading Spinner (Optional) -->
+  <h2>Pending Relieve Requests</h2>
+
   <div *ngIf="isLoading" class="loading-spinner">Loading...</div>
 
-  <!-- Relieving Employee Button -->
-  <button class="action-btn" (click)="openRelievingForm()">Relieve Employee</button>
-
-  <!-- Interview Details Table -->
-  <div class="interview-details-table">
+  <div class="interview-details-table" *ngIf="!isLoading && pendingRequests.length > 0">
     <table>
       <thead>
         <tr>
-          <th>EmployeeId</th>
+          <th>Employee ID</th>
           <th>Candidate Name</th>
-          <th>Date Of Joining</th>
+          <th>Joining Date</th>
           <th>Resignation Date</th>
-          <th>Date of Relieving</th>
+          <th>Relieving Date</th>
           <th>Reason</th>
           <th>Status</th>
           <th>Action</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let detail of relieve">
+        <tr *ngFor="let detail of pendingRequests">
           <td>{{ detail.employeeId }}</td>
           <td>{{ detail.employeeName }}</td>
           <td>{{ detail.joiningDate }}</td>
@@ -32,115 +29,26 @@
           <td>{{ detail.reason }}</td>
           <td>{{ detail.status }}</td>
           <td>
-            <button class="action-btn" (click)="openStatusPopup(detail.relieveId)">Update</button>
+            <button class="edit-icon-btn" (click)="openConfirmationPopup(detail.relieveId)">
+              ✏️
+            </button>
           </td>
         </tr>
       </tbody>
     </table>
   </div>
-</div>
 
-<div *ngIf="showStatusPopup" class="status-popup">
-  <div class="status-popup-content">
-    <h2>Update Status</h2>
-    <p>Are you sure you want to update the status?</p>
-    <div class="popup-buttons">
-      <button class="btn-approve" (click)="updateRelievingStatus('Approved', selectedRelieveId)">Approve</button>
-      <button class="btn-reject" (click)="updateRelievingStatus('Rejected', selectedRelieveId)">Reject</button>
-    </div>
-    <button class="btn-close" (click)="closeStatusPopup()"> </button>
+  <div *ngIf="!isLoading && pendingRequests.length === 0">
+    <p>No pending relieve requests found.</p>
   </div>
 </div>
 
-<!-- Relieving Letter Form Popup -->
-<div *ngIf="showPopup" class="relieving-form-popup">
-  <div class="relieving-form-content">
-    <h2>Relieving Letter Form</h2>
-    <form [formGroup]="leaveForm" (ngSubmit)="submitRelievingForm()">
-      <div class="form-column-container">
-        <div class="form-column">
-          <div class="form-group">
-            <label for="employeeId" class="form-label">Employee ID</label>
-            <input
-              type="text"
-              id="employeeId"
-              class="form-control"
-              formControlName="employeeId"
-              placeholder="Enter Employee ID"
-              required
-            />
-            <div *ngIf="leaveForm.get('employeeId')?.invalid && leaveForm.get('employeeId')?.touched" class="error">
-              Employee ID is required and must follow the format W3SXXXX.
-            </div>
-            
-          </div>
-        </div>
-
-        <div class="form-column">
-          <div class="form-group">
-            <label for="resignDate">Released Date</label>
-            <input
-              type="date"
-              id="resignDate"
-              class="form-control"
-              formControlName="resignDate"
-              [min]="todayDate"
-              required
-            />
-            <div *ngIf="leaveForm.get('resignDate')?.hasError('pastDate') && leaveForm.get('resignDate')?.touched" class="error">
-              Released date cannot be in the past.
-            </div>
-            <div *ngIf="leaveForm.get('resignDate')?.invalid && leaveForm.get('resignDate')?.touched" class="error">
-              Released Date is required.
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="reason">Reason</label>
-            <textarea
-              id="reason"
-              class="form-control"
-              formControlName="reason"
-              rows="1"
-              required
-            ></textarea>
-            <div *ngIf="leaveForm.get('reason')?.invalid && leaveForm.get('reason')?.touched" class="error">
-              Reason must be at least 3 characters long.
-            </div>
-          </div>
-          <button type="submit" class="action-btn" [disabled]="leaveForm.invalid">Relieve Employee</button>
-        </div>
-
-        <div class="form-column">
-          <div class="form-group">
-            <label for="relieveDate">Date of Relieving</label>
-            <input
-              type="date"
-              id="relieveDate"
-              class="form-control"
-              formControlName="relieveDate"
-              [min]="todayDate"
-              required
-            />
-            <div *ngIf="leaveForm.get('relieveDate')?.hasError('pastDate') && leaveForm.get('relieveDate')?.touched" class="error">
-              Relieving date cannot be in the past.
-            </div>
-            <div *ngIf="leaveForm.get('relieveDate')?.invalid && leaveForm.get('relieveDate')?.touched" class="error">
-              Relieving Date is required.
-            </div>
-          </div>
-
-          <button type="button" class="close-popup" (click)="closepopup()">X</button>
-        </div>
-      </div>
-    </form>
-  </div>
-</div>
-
-
-<!-- Success Popup -->
-<div *ngIf="showSuccessPopup" class="success-popup-overlay">
-  <div class="success-popup-content">
-    <p>Relieving Form submitted successfully!</p>
-    <button class="close-btn" (click)="closeSuccessPopup()">Close</button>
+<!-- Confirmation Popup -->
+<div *ngIf="showConfirmationPopup" class="popup-overlay">
+  <div class="popup-content">
+    <h3>Confirm Approval</h3>
+    <p>Are you sure you want to approve this relieve request?</p>
+    <button (click)="updateRelievingStatus()" class="btn btn-success">OK</button>
+    <button (click)="closePopup()" class="btn btn-danger">Cancel</button>
   </div>
 </div>

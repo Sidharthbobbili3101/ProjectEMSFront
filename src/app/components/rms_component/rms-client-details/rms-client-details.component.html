@@ -1,79 +1,45 @@
 <app-rms-navbar></app-rms-navbar>
+
 <div class="table-container">
   <div class="d-flex justify-content-center mb-4" style="margin-top: 70px;">
-    <button class="tester-btn"><i class="fa fa-bug" aria-hidden="true"></i>  Tester</button>
-    <button class="developer-btn"><i class="fa fa-laptop-code" aria-hidden="true"></i> Developer</button>
+    <!-- <button class="tester-btn"><i class="fa fa-bug" aria-hidden="true"></i> Tester</button>
+    <button class="developer-btn"><i class="fa fa-laptop-code" aria-hidden="true"></i> Developer</button> -->
   </div>
 
   <h2>Clients History</h2>
-  <!-- Table -->
-  <table class="data-table">
-    <thead>
-      <tr>
-        <th>Client Name</th>
-        <th>Employees</th>
-        <th>Interview Status</th>
-        <th>Rejection Reason</th>
-        <th>Date</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>infosys</td>
-        <td>
-          <ul>
-            <li>John</li>
-            <li>doe</li>
-          </ul>
-        </td>
-        <td>
-          <ul>
-            <li>
-             Selected
-            </li>
-            <li>Rejected</li>
-          </ul>
-        </td>
-        <td>
-          <ul>
-            <li>
-             NA
-            </li> 
-            <li>Coding not upto mark</li>
-          </ul>
-        </td>
-        <td>12-12-2024</td>
-      </tr>
 
-      <tr>
-        <td>infosys</td>
-        <td>
-          <ul>
-            <li>Kumar</li>
-            <li>anjali</li>
-            <li>anu</li>
-          </ul>
-        </td>
-        <td>
-          <ul>
-            <li>
-             Selected
-            </li>
-            <li>Rejected</li>
-            <li>pending</li>
-          </ul>
-        </td>
-        <td>
-          <ul>
-            <li>
-             NA
-            </li>
-            <li>Cummunication bad</li>
-            <li>NA</li>
-          </ul>
-        </td>
-        <td>12-12-2024</td>
-      </tr>
-    </tbody>
-  </table>
+  <table class="data-table">
+  <thead>
+    <tr>
+      <th>Client Name</th>
+      <th>Location</th>
+      <th>Strength</th>
+      <th>Role</th>
+      <th>Contact</th>
+      <th>Reference Person</th>
+      <th>Email</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let client of clients  | paginate: { itemsPerPage: 5, currentPage: currentPage }">
+      <td>{{ client.companyName }}</td>
+      <td>{{ client.clientLocation }}</td>
+      <td>{{ client.companyStrength }}</td>
+      <td>{{ client.companyRole }}</td>
+      <td>{{ client.contactNumber }}</td>
+      <td>{{ client.referencePerson }}</td>
+      <td>{{ client.referencePersonEmail }}</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+<!-- Pagination Controls -->
+<div class="pagination-wrapper">
+  <pagination-controls
+    (pageChange)="currentPage = $event"
+    [autoHide]="true"
+    [directionLinks]="true"
+    [maxSize]="7"
+  ></pagination-controls>
 </div>

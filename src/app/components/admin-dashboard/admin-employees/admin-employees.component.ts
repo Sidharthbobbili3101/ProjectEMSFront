@@ -12,177 +12,140 @@ import { EmployeeScreeningReport } from 'src/app/Models/Team';
   styleUrls: ['./admin-employees.component.scss']
 })
 export class AdminEmployeesComponent implements OnInit {
-  employeeId: string;
-  photo: any;
-  // photoUrl: string | undefined;
+  employeeList: Employee[] = [];
+  employees: Employee[] = [];
   photoUrl: string = '/assets/images/humaaan-3.png';
-  isLoading: boolean | undefined;
-  employeeList: Employee[];
-  employees: Employee[];
-  selectedEmployee: any;
-  constructor(private employeeService: EmployeeService, private authService: AuthService,
-    private router: Router) { }
+
+  // Pagination logic
+  currentPage: number = 1;
+  itemsPerPage: number = 5;
+
+  constructor(
+    private employeeService: EmployeeService,
+    private authService: AuthService,
+    private router: Router
+  ) {}
+
   ngOnInit(): void {
     this.getAllEmployeeDetails();
-
-  }
-  // showEmployeeDetails(employee: any) {
-  //   this.selectedEmployee = employee;
-  // }
-
-  hideEmployeeDetails() {
-    this.selectedEmployee = null;
   }
 
-  switcherClassApplied = false;
-  switcherToggleClass() {
-    this.switcherClassApplied = !this.switcherClassApplied;
+  get paginatedEmployees(): Employee[] {
+    const start = (this.currentPage - 1) * this.itemsPerPage;
+    const end = start + this.itemsPerPage;
+    return this.employees.slice(start, end);
   }
 
-  sidebarSwitcherClassApplied = false;
-  sidebarSwitcherToggleClass() {
-    this.sidebarSwitcherClassApplied = !this.sidebarSwitcherClassApplied;
-  }
-  isActive(route: string): boolean {
-    return this.router.url.includes(route);
+  get totalPages(): number {
+    return Math.ceil(this.employees.length / this.itemsPerPage);
   }
 
+  goToPage(page: number): void {
+    this.currentPage = page;
+  }
 
-  gotoDeveloper() {
-    this.router.navigate(['/developer-employees']);
-  }
-  gotoTeamLead() {
-    this.router.navigate(['/teamlead-employees']);
-  }
-  gotoTester() {
-    this.router.navigate(['/tester-employees']);
-  }
-  getAllEmployeeDetails() {
-
+  getAllEmployeeDetails(): void {
     this.employeeService.getEmployeesNotAdmin().subscribe(
       (res: Employee[]) => {
         this.employeeList = res;
+        console.log("Raw response:", res);
         this.employees = this.employeeList.filter(employee =>
           employee.roles.some(role =>
-            role.roleName === 'Developer' || role.roleName === 'Tester' || role.roleName === 'TeamLead'
+            ['Developer', 'Tester', 'TeamLead'].includes(role.roleName)
           )
         );
-        console.log(" no of employees", this.employees.length);
-        this.employees.forEach(employee => {
-          this.loadPhoto(employee);
-        });
 
-        console.log("employee details", this.employees.length);
+        this.employees.forEach(employee => this.loadPhoto(employee));
       },
       (error: any) => {
-        console.log("error in fetching employees ", error);
-
+        console.error("Error fetching employees: ", error);
       }
     );
   }
-
-  getEmployeesByRole(roleName: string): void {
-    this.employeeService.getEmployeesByRole(roleName).subscribe(
-      (data: Employee[]) => {
-        this.employees = data;
-
-      },
-      (error) => {
-        console.error('Error fetching employees', error);
-      }
-    );
-  }
-
 
   loadPhoto(employee: Employee): void {
     this.employeeService.getPhotoAdmin(employee.employeeId).subscribe(
       (data: Blob) => {
-        console.log('Photo data:', data);
-
         const reader = new FileReader();
         reader.onload = () => {
           employee.photoUrl = reader.result as string;
-          console.log('Photo URL:', this.photoUrl);
-          this.isLoading = false;
         };
         reader.readAsDataURL(data);
       },
       (error: any) => {
-        console.error('Error loading photo:', error);
-        this.isLoading = false;
+        console.error("Error loading photo:", error);
       }
     );
   }
 
-showEmployeeDetails(emp: any) {
-  this.employeeService.getLatestEmployeePerformances(emp.employeeId).subscribe(
-    (data: EmployeeDto[]) => {
-      if (!data || data.length === 0) {
-        // Handle empty array: show only basic employee info
+  showEmployeeDetails(emp: Employee): void {
+    this.employeeService.getLatestEmployeePerformances(emp.employeeId).subscribe(
+      (data: EmployeeDto[]) => {
+        if (!data || data.length === 0) {
+          Swal.fire({
+            title: 'Employee Details',
+            html: `
+              <div style="text-align: left;">
+                <p><strong>Employee ID:</strong> ${emp.employeeId}</p>
+                <p><strong>Name:</strong> ${emp.firstName} ${emp.lastName}</p>
+                <p><strong>Email:</strong> ${emp.employeeEmail}</p>
+                <p><strong>Phone:</strong> ${emp.phoneNumber}</p>
+                <p><strong>Team:</strong> ${emp.team?.teamName || 'N/A'}</p>
+                <p><strong>Role:</strong> ${emp.roles?.map(r => r.roleName).join(', ')}</p>
+                <hr>
+                <h5>No screening report available.</h5>
+              </div>
+            `,
+            showCloseButton: true,
+            confirmButtonText: 'Close'
+          });
+          return;
+        }
+
+        const perf = data[0];
+        const htmlContent = `
+          <div style="text-align: left;">
+            <p><strong>Employee ID:</strong> ${perf.employeeId}</p>
+            <p><strong>Name:</strong> ${perf.firstName} ${perf.lastName}</p>
+            <p><strong>Email:</strong> ${perf.employeeEmail}</p>
+            <p><strong>Phone:</strong> ${perf.phoneNumber}</p>
+            <p><strong>Team:</strong> ${perf.teamName || 'N/A'}</p>
+            <p><strong>Job Role:</strong> ${perf.jobRole}</p>
+            <hr>
+            <h5>Latest Screening Report</h5>
+            <p><strong>Deployment Status:</strong> ${perf.deploymentStatus}</p>
+            <p><strong>Screening Date:</strong> ${perf.interviewTime?.split('T')[0]}</p>
+            <p><strong>Status:</strong> ${perf.status}</p>
+          </div>
+        `;
+
         Swal.fire({
           title: 'Employee Details',
-          html: `
-            <div style="text-align: left;">
-              <p><strong>Employee ID:</strong> ${emp.employeeId}</p>
-              <p><strong>Name:</strong> ${emp.firstName} ${emp.lastName}</p>
-              <p><strong>Email:</strong> ${emp.employeeEmail}</p>
-              <p><strong>Phone:</strong> ${emp.phoneNumber}</p>
-              <p><strong>Team:</strong> ${emp.team?.teamName || 'N/A'}</p>
-              <p><strong>Role:</strong> ${emp.roles?.map((r: any) => r.roleName).join(', ')}</p>
-              <hr>
-              <h5>No screening report available.</h5>
-            </div>
-          `,
+          html: htmlContent,
           showCloseButton: true,
-          confirmButtonText: 'Close',
-          customClass: {
-            popup: 'custom-popup',
-          }
+          confirmButtonText: 'Close'
         });
-        return;
+      },
+      error => {
+        console.error("Error fetching performance data:", error);
+        Swal.fire('Error', 'Could not load performance details.', 'error');
       }
+    );
+  }
 
-      const performanceData = data[0];
-      const hasPerformanceData =
-        performanceData.deploymentStatus !== null &&
-        performanceData.interviewTime !== null;
+  isActive(route: string): boolean {
+    return this.router.url.includes(route);
+  }
 
-      let htmlContent = `
-        <div style="text-align: left;">
-          <p><strong>Employee ID:</strong> ${performanceData.employeeId}</p>
-          <p><strong>Name:</strong> ${performanceData.firstName} ${performanceData.lastName}</p>
-          <p><strong>Email:</strong> ${performanceData.employeeEmail}</p>
-          <p><strong>Phone:</strong> ${performanceData.phoneNumber}</p>
-          <p><strong>Team:</strong> ${performanceData.teamName || 'N/A'}</p>
-          <p><strong>Job Role:</strong> ${performanceData.jobRole}</p>
-      `;
+  gotoDeveloper() {
+    this.router.navigate(['/developer-employees']);
+  }
 
-      if (hasPerformanceData) {
-        htmlContent += `
-          <hr>
-          <h5>Latest Screening Report</h5>
-          <p><strong>Deployment Status:</strong> ${performanceData.deploymentStatus}</p>
-          <p><strong>Screening Date:</strong> ${performanceData.interviewTime?.split('T')[0]}</p>
-          <p><strong>Status:</strong> ${performanceData.status}</p>
-        `;
-      }
+  gotoTeamLead() {
+    this.router.navigate(['/teamlead-employees']);
+  }
 
-      htmlContent += `</div>`;
-
-      Swal.fire({
-        title: 'Employee Details',
-        html: htmlContent,
-        showCloseButton: true,
-        confirmButtonText: 'Close',
-        customClass: {
-          popup: 'custom-popup',
-        }
-      });
-    },
-    (error) => {
-      console.error('Error fetching performance data:', error);
-      Swal.fire('Error', 'Could not load performance details.', 'error');
-    }
-  );
-}
+  gotoTester() {
+    this.router.navigate(['/tester-employees']);
+  }
 }

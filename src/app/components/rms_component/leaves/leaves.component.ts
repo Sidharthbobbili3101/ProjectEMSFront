@@ -1,10 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { EmployeeService } from 'src/app/employee.service';
 import { Leave } from 'src/app/Models/Leave';
 import { RmsServiceService } from '../rms-service.service';
-interface data {
-  value: string;
-}
+
 @Component({
   selector: 'app-rms-leaves',
   templateUrl: './leaves.component.html',
@@ -12,31 +9,26 @@ interface data {
 })
 export class LeavesComponent implements OnInit {
   leave: Leave[] = [];
-  selectedList1: data[] = [
-    { value: 'Approved' },
-    { value: 'Rejected' },
-    { value: 'Pending' },
-  ];
-  public tlApproval: string = '';
-  public hrApproval: string = '';
   showPopup = false;
   isLoading: boolean = false;
   showSuccessPopup: boolean = false;
-  leaveId:number;
+  leaveId: number;
+  tlApproval: string = '';
+  hrApproval: string = '';
+      currentPage: number = 1; // 👈 Add this line
 
-  constructor(
-    private leaveService: EmployeeService,
-    private rmsLeaveService: RmsServiceService
-  ) {}
+
+  constructor(private rmsLeaveService: RmsServiceService) {}
 
   ngOnInit(): void {
     this.fetchLeaves();
   }
 
   fetchLeaves(): void {
-    this.leaveService.getLeavesTypes().subscribe(
+    this.rmsLeaveService.getAllLeaves().subscribe(
       (data: Leave[]) => {
         this.leave = data;
+        console.log('All leaves:', data);
       },
       (error: any) => {
         console.error('Error fetching leaves:', error);
@@ -44,35 +36,22 @@ export class LeavesComponent implements OnInit {
     );
   }
 
-  closePopup(): void {
-    this.showPopup = false;
-    this.tlApproval = '';  // Reset TL Approval
-  this.hrApproval = ''; 
-  }
   openEditPopup(request: Leave): void {
-    this.leaveId=request.leaveId;
+    this.leaveId = request.leaveId;
     this.showPopup = true;
   }
-  confirmEdit() {
-    this.leaveService
-      .updateLeaveRequest(this.leaveId, this.tlApproval, this.hrApproval)
-      .subscribe(
-        (data) => {
-          console.log(this.leaveId,this.tlApproval,this.hrApproval);
-          this.fetchLeaves();
-          alert('Updated succesfully..!!');
-          this.showPopup = false;
-        },
-        (error) => {
-          console.log(error);
-        }
-      );
+
+  closePopup(): void {
+    this.showPopup = false;
+    this.tlApproval = '';
+    this.hrApproval = '';
   }
- 
 
-isFormValid(): boolean {
-  return this.tlApproval !== '' && this.hrApproval !== '';
-}
+  confirmEdit(): void {
+    // Implement update logic here if needed
+  }
 
-  
+  isFormValid(): boolean {
+    return this.tlApproval !== '' && this.hrApproval !== '';
+  }
 }

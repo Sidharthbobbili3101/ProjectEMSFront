@@ -1,22 +1,18 @@
-
 <app-rms-navbar></app-rms-navbar>
+
 <div class="employee-interview-details-container">
-  <!-- Loading spinner -->
-  <!-- <div *ngIf="isLoading" class="loading-spinner">Loading...</div> -->
+  <div *ngIf="isLoading" class="loading-spinner">Loading...</div>
+  <div *ngIf="showError" class="error-message">Error loading relieved candidates.</div>
 
-  <!-- Error message -->
-  <!-- <div *ngIf="showError" class="error-message">Error loading interview details.</div> -->
-
-  <!-- Interview details table -->
-  <div class="interview-details-table">
+  <div class="interview-details-table" *ngIf="!isLoading && !showError">
     <table>
       <thead>
         <tr>
-          <th>EmployeeId</th>
+          <th>Employee ID</th>
           <th>Candidate Name</th>
           <th>Date Of Joining</th>
           <th>Resignation Date</th>
-          <th>Date of Relieving</th>
+          <th>Relieve Date</th>
           <th>Reason</th>
           <th>Status</th>
         </tr>
@@ -35,5 +31,3 @@
     </table>
   </div>
 </div>
-
-

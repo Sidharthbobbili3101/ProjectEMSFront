@@ -62,7 +62,7 @@ h4 {
     
     text-align: center;
     border-radius: 10px;
-    background:  #357e04;
+    background:  #415db0;
     color: #ffffff;
 
     border: none;
@@ -72,7 +72,7 @@ h4 {
 }
 
 .button:hover {
-    background: linear-gradient(135deg, #305c13, #a9ee50);
+    background: linear-gradient(135deg, #030b23, #7e93d2);
     transform: translateY(-3px);
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
 }
@@ -214,6 +214,6 @@ width:600px;
     height: 3px;
     width: 155px;
     border-radius: 5px;
-    background: linear-gradient(135deg, #68ee0f, #89e018);
+    // background: linear-gradient(135deg, #68ee0f, #89e018);
   }
   
