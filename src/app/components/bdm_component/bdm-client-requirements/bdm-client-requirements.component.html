@@ -1,0 +1,304 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- 
+
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">Client Requirements</h2>
+
+  <div *ngIf="clientRequirements.length === 0" class="text-center text-muted">
+    No requirements available.
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    <div class="col" *ngFor="let req of clientRequirements">
+      <div class="card shadow-sm border-primary h-100">
+        <div class="card-body">
+          <h5 class="card-title text-primary">{{ req.requiredRole }}</h5>
+          <h6 class="card-subtitle mb-2 text-muted">{{ req.clientName }} - {{ req.clientLocation }}</h6>
+
+          <ul class="list-group list-group-flush mt-2">
+            <li class="list-group-item"><strong>Experience:</strong> {{ req.experience }} years</li>
+            <li class="list-group-item"><strong>Skills:</strong> {{ req.skills }}</li>
+            <li class="list-group-item"><strong>Openings:</strong> {{ req.openings }}</li>
+            <li class="list-group-item"><strong>Notice Period:</strong> {{ req.noticePeriod }}</li>
+            <li class="list-group-item"><strong>Budget:</strong> ₹{{ req.budget }} LPA</li>
+            <li class="list-group-item"><strong>Description:</strong> {{ req.description }}</li>
+            <li class="list-group-item"><strong>Posted On:</strong> {{ req.createdDate | date: 'medium' }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ -->
+ <!-- <app-bdm-navbar></app-bdm-navbar> -->
+
+
+ <!-- <div class="container-fluid px-4 mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="text-dark fw-bold">📋 Client Requirements</h3>
+  </div>
+
+  <div *ngIf="clientRequirements.length === 0" class="alert alert-warning text-center">
+    No client requirements found.
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <div class="col" *ngFor="let req of clientRequirements">
+      <div class="card shadow h-100 border-start border-4 border-primary rounded-3">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <h5 class="card-title text-primary fw-bold">{{ req.requiredRole }}</h5>
+            <span class="badge bg-info text-dark">{{ req.experience }} yrs</span>
+          </div>
+          <h6 class="text-muted mb-3">{{ req.clientName }} | {{ req.clientLocation }}</h6>
+
+          <ul class="list-group list-group-flush small">
+            <li class="list-group-item"><i class="bi bi-tools me-2 text-secondary"></i><strong>Skills:</strong> {{ req.skills }}</li>
+            <li class="list-group-item"><i class="bi bi-people-fill me-2 text-secondary"></i><strong>Openings:</strong> {{ req.openings }}</li>
+            <li class="list-group-item"><i class="bi bi-clock me-2 text-secondary"></i><strong>Notice:</strong> {{ req.noticePeriod }}</li>
+            <li class="list-group-item"><i class="bi bi-currency-rupee me-2 text-secondary"></i><strong>Budget:</strong> ₹{{ req.budget }} LPA</li>
+            <li class="list-group-item"><i class="bi bi-calendar-event me-2 text-secondary"></i><strong>Posted:</strong> {{ req.createdDate | date:'mediumDate' }}</li>
+          </ul>
+
+          <div class="mt-3">
+            <p class="text-secondary small fst-italic">"{{ req.description }}"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<!-- <app-bdm-navbar></app-bdm-navbar> -->
+
+<div class="container d-flex justify-content-center mt-5">
+  <div class="w-100" style="max-width: 1200px;">
+
+    <!-- Page Title and Add Button -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="text-dark fw-bold">Client Requirements</h3>
+      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addRequirementModal">
+        <i class="bi bi-plus-circle me-1"></i> Add Client Requirement
+      </button>
+    </div>
+
+    <!-- No Requirements Message -->
+    <div *ngIf="clientRequirements.length === 0" class="alert alert-warning text-center">
+      No client requirements found.
+    </div>
+
+    <!-- Requirements Table -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle">
+        <thead class="text-white text-center" style="background-color: #007bff;">
+          <tr>
+            <th>Role</th>
+            <th>Experience</th>
+            <th>Client</th>
+            <th>Skills</th>
+            <th>Openings</th>
+            <th>Notice Period</th>
+            <th>Budget (LPA)</th>
+            <th>Posted Date</th>
+            <th>Description</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let req of paginatedRequirements" class="text-center">
+            <td><strong>{{ req.requiredRole }}</strong></td>
+            <td>{{ req.experience }} yrs</td>
+            <td>{{ req.clientName }}<br><small class="text-muted">{{ req.clientLocation }}</small></td>
+            <td>{{ req.skills }}</td>
+            <td>{{ req.openings }}</td>
+            <td>{{ req.noticePeriod }}</td>
+            <td>₹{{ req.budget }}</td>
+            <td>{{ req.createdDate | date:'mediumDate' }}</td>
+            <td><em class="text-secondary small">"{{ req.description }}"</em></td>
+            <td>
+              <button class="btn btn-sm btn-warning me-2" (click)="editRequirement(req)" data-bs-toggle="modal" data-bs-target="#updateRequirementModal">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="deleteRequirement(req)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="d-flex justify-content-center mt-4">
+      <nav>
+        <ul class="pagination">
+          <li class="page-item" [class.disabled]="currentPage === 1">
+            <a class="page-link" (click)="goToPage(currentPage - 1)">Previous</a>
+          </li>
+          <li
+            class="page-item"
+            *ngFor="let page of [].constructor(totalPages); let i = index"
+            [class.active]="currentPage === i + 1"
+          >
+            <a class="page-link" (click)="goToPage(i + 1)">{{ i + 1 }}</a>
+          </li>
+          <li class="page-item" [class.disabled]="currentPage === totalPages">
+            <a class="page-link" (click)="goToPage(currentPage + 1)">Next</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<!-- Add Requirement Modal -->
+<div class="modal fade" id="addRequirementModal" tabindex="-1" aria-labelledby="addRequirementModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="addRequirementModalLabel">Add New Client Requirement</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="submitRequirement()" #reqForm="ngForm">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Role</label>
+              <input type="text" class="form-control" [(ngModel)]="newReq.requiredRole" name="requiredRole" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Experience (Years)</label>
+              <input type="number" class="form-control" [(ngModel)]="newReq.experience" name="experience" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Client Name</label>
+              <input type="text" class="form-control" [(ngModel)]="newReq.clientName" name="clientName" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Client Location</label>
+              <input type="text" class="form-control" [(ngModel)]="newReq.clientLocation" name="clientLocation" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Skills</label>
+              <input type="text" class="form-control" [(ngModel)]="newReq.skills" name="skills" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Openings</label>
+              <input type="number" class="form-control" [(ngModel)]="newReq.openings" name="openings" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Notice Period</label>
+              <input type="text" class="form-control" [(ngModel)]="newReq.noticePeriod" name="noticePeriod" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Budget (LPA)</label>
+              <input type="number" class="form-control" [(ngModel)]="newReq.budget" name="budget" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Posted Date</label>
+              <input type="date" class="form-control" [(ngModel)]="newReq.createdDate" name="createdDate" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" rows="3" [(ngModel)]="newReq.description" name="description" required></textarea>
+            </div>
+          </div>
+          <div class="mt-4 d-flex justify-content-end">
+            <button type="submit" class="btn btn-success me-2" [disabled]="!reqForm.form.valid" data-bs-dismiss="modal">
+              Submit
+            </button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Update Requirement Modal -->
+<div class="modal fade" id="updateRequirementModal" tabindex="-1" aria-labelledby="updateRequirementModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-warning text-dark">
+        <h5 class="modal-title" id="updateRequirementModalLabel">Update Client Requirement</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="updateRequirement()" #updateForm="ngForm">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Role</label>
+              <input type="text" class="form-control" [(ngModel)]="selectedReq.requiredRole" name="editRole" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Experience (Years)</label>
+              <input type="number" class="form-control" [(ngModel)]="selectedReq.experience" name="editExperience" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Client Name</label>
+              <input type="text" class="form-control" [(ngModel)]="selectedReq.clientName" name="editClientName" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Client Location</label>
+              <input type="text" class="form-control" [(ngModel)]="selectedReq.clientLocation" name="editClientLocation" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Skills</label>
+              <input type="text" class="form-control" [(ngModel)]="selectedReq.skills" name="editSkills" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Openings</label>
+              <input type="number" class="form-control" [(ngModel)]="selectedReq.openings" name="editOpenings" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Notice Period</label>
+              <input type="text" class="form-control" [(ngModel)]="selectedReq.noticePeriod" name="editNoticePeriod" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Budget (LPA)</label>
+              <input type="number" class="form-control" [(ngModel)]="selectedReq.budget" name="editBudget" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Posted Date</label>
+              <input type="date" class="form-control" [(ngModel)]="selectedReq.createdDate" name="editCreatedDate" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" rows="3" [(ngModel)]="selectedReq.description" name="editDescription" required></textarea>
+            </div>
+          </div>
+          <div class="mt-4 d-flex justify-content-end">
+            <button type="submit" class="btn btn-success me-2" [disabled]="!updateForm.form.valid" data-bs-dismiss="modal">
+              Update
+            </button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteRequirementModal" tabindex="-1" aria-labelledby="deleteRequirementModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title" id="deleteRequirementModalLabel">Confirm Deletion</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete the requirement for 
+        <strong>{{ selectedReq.requiredRole }}</strong> at 
+        <strong>{{ selectedReq.clientName }}</strong>?
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" (click)="confirmDelete()">Yes, Delete</button>
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+

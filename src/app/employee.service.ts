@@ -903,6 +903,10 @@ updateEvent(eventId: number, event: any): Observable<any> {
     return this.http.get<any[]>(`${this.baseurl}/getInterviewsByEmployeeId/${employeeId}`);
   }
 
+  getScreeningByEmployeeId(employeeId:string):Observable<any[]>{
+    return this.http.get<any[]>(`${this.baseurl}/getemployeeScreening/${employeeId}`)
+  }
+
   getAllInterviewDetails(): Observable<EmployeeInterview[]> {
     return this.http.get<EmployeeInterview[]>(this.baseurl);
   }
@@ -958,7 +962,7 @@ addSubcoursesToCourse(courseName: string, subCourses: SubCourse[]): Observable<S
   }
 
     getAllClients(): Observable<ClientHistory[]> {
-    return this.http.get<ClientHistory[]>(`${this.baseurl}/AllClientHistory`);
+    return this.http.get<ClientHistory[]>(`${this.baseurl}/getAllClient`);
   }
 
    getAllClientsbyTeamlead(employeeId:string): Observable<ClientHistory[]> {

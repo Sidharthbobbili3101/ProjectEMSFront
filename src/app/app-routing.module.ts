@@ -149,6 +149,7 @@ import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-
 // import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
 import { BdmResetpasswordComponent } from './components/bdm_component/bdm-resetpassword/bdm-resetpassword.component';
 import { BdmUpdateprofileComponent } from './components/bdm_component/bdm-updateprofile/bdm-updateprofile.component';
+import { BdmClientRequirementsComponent } from './components/bdm_component/bdm-client-requirements/bdm-client-requirements.component';
 import { UpdateInterviewStatusComponent } from './components/rms_component/update-interview-status/update-interview-status.component';
 // import { CourseDetailModalComponent } from './components/instructor-dashboard/course-detail-modal/course-detail-modal.component';
 // import { InstructorResetpasswordComponent } from './components/instructor-dashboard/instructor-resetpassword/instructor-resetpassword.component';
@@ -730,6 +731,12 @@ const routes: Routes = [
     path: 'document-verification',
     component: RmsDocumentVerificationComponent,
     canActivate: [rmsAdminGuard],
+  },
+
+  {
+    path: 'client-requirements',
+    component: BdmClientRequirementsComponent,
+    canActivate:[bdmGuard],
   },
 
   {

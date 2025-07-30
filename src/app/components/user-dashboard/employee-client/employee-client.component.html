@@ -7,7 +7,7 @@
 
   <h2>Clients History</h2>
   <!-- Table -->
-  <table class="data-table">
+   <table class="data-table">
     <thead>
       <tr>
         <th>Client Name</th>
@@ -18,7 +18,7 @@
     </thead>
     <tbody>
       <tr>
-        <td>infosys</td>
+        <td>Sidhu Solutions pvt lmtd</td>
         <td>
           <ul>
             <li>John</li>
@@ -37,7 +37,7 @@
       </tr>
 
       <tr>
-        <td>infosys</td>
+        <td>Sidhu Solutions</td>
         <td>
           <ul>
             <li>Kumar</li>
@@ -58,4 +58,45 @@
       </tr>
     </tbody>
   </table>
-</div>
+</div> 
+
+<!-- <app-user-navbar></app-user-navbar>
+<div class="table-container">
+  <div class="d-flex justify-content-center mb-4" style="margin-top: 70px;">
+    <button class="tester-btn">
+      <i class="fa fa-bug" aria-hidden="true"></i> Tester
+    </button>
+    <button class="developer-btn">
+      <i class="fa fa-laptop-code" aria-hidden="true"></i> Developer
+    </button>
+  </div>
+
+  <h2>Clients History</h2>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Client Name</th>
+        <th>Employees</th>
+        <th>Interview Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let client of clientHistoryData">
+        <td>{{ client.companyName }}</td>
+        <td>
+          <ul>
+            <li *ngFor="let emp of client.employees">{{ emp.employeeName }}</li>
+          </ul>
+        </td>
+        <td>
+          <ul>
+            <li *ngFor="let emp of client.employees">{{ emp.interviewStatus }}</li>
+          </ul>
+        </td>
+        <td>{{ client.createdDate }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div> -->

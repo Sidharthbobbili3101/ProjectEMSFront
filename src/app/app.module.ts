@@ -194,12 +194,12 @@ import { BdmUpdateprofileComponent } from './components/bdm_component/bdm-update
 import { BdmResetpasswordComponent } from './components/bdm_component/bdm-resetpassword/bdm-resetpassword.component';
 import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
 import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
-// =======
 import { InstructorSubCoursesComponent } from './components/instructor-dashboard/instructor-sub-courses/instructor-sub-courses.component';
 // <<<<<<< HEAD
 import { AdminSubCoursesComponent } from './components/admin-dashboard/admin-sub-courses/admin-sub-courses.component';
 import { InstructorUpdateprofileComponent } from './components/instructor-dashboard/instructor-updateprofile/instructor-updateprofile.component';
 import { InstructorResetpasswordComponent } from './components/instructor-dashboard/instructor-resetpassword/instructor-resetpassword.component';
+import { BdmClientRequirementsComponent } from './components/bdm_component/bdm-client-requirements/bdm-client-requirements.component';
 import { UpdateInterviewStatusComponent } from './components/rms_component/update-interview-status/update-interview-status.component';
 // import { AdminResetPasswordComponent } from './components/admin-dashboard/admin-reset-password/admin-reset-password.component';
 // import { AdminUpdateprofileComponent } from './components/admin-dashboard/admin-updateprofile/admin-updateprofile.component';
@@ -387,7 +387,11 @@ import { UpdateInterviewStatusComponent } from './components/rms_component/updat
 // <<<<<<< HEAD
           AdminSubCoursesComponent,
           InstructorUpdateprofileComponent,
-          InstructorResetpasswordComponent
+
+          InstructorResetpasswordComponent,
+          BdmClientRequirementsComponent
+ 
+
   ],
   imports: [
     MatDialogModule,

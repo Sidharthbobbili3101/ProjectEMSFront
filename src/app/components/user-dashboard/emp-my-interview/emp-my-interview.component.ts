@@ -82,6 +82,16 @@ export class EmpMyInterviewComponent implements OnInit {
     }
 
     fetchInterviews(employeeId: string): void {
+    this.employeeService.getScreeningByEmployeeId(employeeId).subscribe({
+        next: (response) => {
+          this.interviews = response;
+        },
+        error: (error) => {
+          this.errorMessage = 'Error fetching interviews. Please try again later.';
+          console.error('Error:', error);
+        },
+      });
+
         this.isLoading = true;
         this.errorMessage = '';
         
