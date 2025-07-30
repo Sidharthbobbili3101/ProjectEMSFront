@@ -1,12 +1,12 @@
-<app-rms-navbar></app-rms-navbar>
-
+<!-- <app-rms-navbar></app-rms-navbar> -->
+ 
 <div class="employee-interview-details-container">
   <!-- Loading -->
   <div *ngIf="isLoading" class="loading-spinner">Loading...</div>
-
+ 
   <!-- Error -->
   <div *ngIf="showError" class="error-message">Error loading interview details.</div>
-
+ 
   <!-- Interview Details Table -->
   <div class="interview-details-table">
     <table *ngIf="!isLoading && !showError && interviewDetails.length > 0">
@@ -37,11 +37,11 @@
         </tr>
       </tbody>
     </table>
-
+ 
     <div *ngIf="!isLoading && interviewDetails.length === 0" class="no-content">No interview details found.</div>
   </div>
 </div>
-
+ 
 <!-- Popup for Shortlist/Reject -->
 <div *ngIf="showPopup" class="popup-overlay" (click)="closePopup()">
   <div class="popup-content" (click)="$event.stopPropagation()">
@@ -53,9 +53,9 @@
     <button class="close-btn" (click)="closePopup()">Cancel</button>
   </div>
 </div>
-
+ 
 <!-- Success Popup -->
-<div *ngIf="successMessage" class="success-popup show">
+<!-- <div *ngIf="successMessage" class="success-popup show">
   <div class="success-content">
     <div class="icon" [ngClass]="{
       'tick-icon': successMessage.includes('Shortlisted'),
@@ -63,4 +63,4 @@
     }"></div>
     <p>{{ successMessage }}</p>
   </div>
-</div>
+</div> -->
