@@ -1,116 +1,152 @@
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
-<!-- <nav class="db-navbar navbar navbar-light bg-light">
-    <div class="container-fluid">
-        <a routerLink="/user-dashboard" class="navbar-brand me-0">
-            <img src="/assets/images/w3-logo.png" alt="Image">
-        </a>
-        <div class="row">
-            <h3 class="centered">BDM DASHBOARD</h3>
-        </div>
+<!--  navbar.html  -->
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
-        <button class="navbar-toggler" type="button" (click)="sidebarSwitcherToggleClass()">
-            <span class="burger-menu">
-                <span class="top-bar"></span>
-                <span class="middle-bar"></span>
-                <span class="bottom-bar"></span>
-            </span>
-        </button>
-        <ul class="db-others-option d-flex mb-0 align-items-center">
-            <li class="db-dropdown">
-                <div class="db-option" [class.active]="switcherClassApplied">
-                    <button class="dropdown-toggle" type="button" (click)="switcherToggleClass()">
-                        <img [src]="photoUrl" alt="Image">
-                    </button>
-                    <div class="dropdown-menu">
-                        <div class="upload-wrapper">
-                            <label for="image" class="upload-label">
-                                <i class="feather icon-upload me-2"></i>Update Image
-                            </label>
-                            <input type="file" id="image" (change)="onFileSelected($event)"
-                                accept="image/jpeg, image/png">
-                        </div>
-                    </div>
-                </div>
-            </li>
-        </ul>
-        <div class="time-display">
-            {{ currentTime }}
-        </div>
+ 
+<!--<nav class="db-navbar navbar navbar-light">
+  <div class="container-fluid">
+    <a routerLink="/user-dashboard" class="navbar-brand me-0">
+      <img src="/assets/images/w3-logo.png" alt="Company Logo">
+    </a>
+    
+    <div class="row">
+      <h3 class="centered">BDM ADMIN DASHBOARD</h3>
     </div>
+    
+    <ul class="db-others-option d-flex mb-0 align-items-center">
+      <li class="db-dropdown">
+        <div class="db-option" [class.active]="switcherClassApplied">
+          <button class="dropdown-toggle d-flex align-items-center" type="button"
+                  (click)="switcherToggleClass()">
+            <img [src]="photoUrl || '/assets/images/user1.jpg'" alt="Profile"
+                 class="profile-photo rounded-circle me-2">
+            <div *ngIf="fullName">
+              <span [ngClass]="{'active-name': switcherClassApplied, 'font-weight-bold': true}" 
+                    class="me-2">
+                {{ fullName }}
+              </span>
+            </div>
+          </button>
+          
+          <div class="dropdown-menu">
+            <a class="dropdown-item" style="font-weight: bold;">
+              <i class="fas fa-id-badge me-2"></i> ID : {{ employeeId }}
+            </a>
+            <a class="dropdown-item text-danger" href="javascript:void(0);" 
+               (click)="openModal()" style="font-weight: bold;">
+              <i class="fas fa-sign-out-alt me-2"></i> Logout
+            </a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
 </nav>
 
-
-<div class="db-left-sidebar-area" [class.active]="sidebarSwitcherClassApplied">
+ Sidebar Menu 
+<div class="sidebar-container">
+  <div class="db-left-sidebar-area" [ngClass]="{ 'collapsed': isSidebarCollapsed }">
     <ul>
-        <li><a routerLink="/bdm-client" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-                    class="ri-user-line"></i> Clients</a></li>
-        <li><a routerLink="/bdm-deal" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-                    class="ri-history-fill"></i> Employees</a></li>
-        <li><a routerLink="/bdm-details" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-                    class="ri-history-fill"></i> Deployment Process</a></li>
-        <li><a routerLink="/bdm-information" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-                    class="ri-money-dollar-box-line"></i>Deployment Details</a></li>
-
-
-
-        <li><a routerLink="/bdm-setting" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i
-                    class="ri-settings-3-line"></i> Settings</a></li>
-        <li><a routerLink="/" (click)="logout()"><i class="ri-logout-circle-r-line"></i> Logout</a></li>
+      <li><a routerLink="/user-dashboard" routerLinkActive="active" 
+             [routerLinkActiveOptions]="{exact: true}">
+        <i class="ri-dashboard-line"></i><span *ngIf="!isSidebarCollapsed"> Dashboard</span></a></li>
+      
+      <li><a routerLink="/user-profile" routerLinkActive="active" 
+             [routerLinkActiveOptions]="{exact: true}">
+        <i class="ri-user-line"></i><span *ngIf="!isSidebarCollapsed"> My Profile</span></a></li>
+      
+      <li><a routerLink="/user-enrolled-courses" routerLinkActive="active" 
+             [routerLinkActiveOptions]="{exact: true}">
+        <i class="ri-book-open-line"></i><span *ngIf="!isSidebarCollapsed"> My Trainings</span></a></li>
+      
+      <li><a routerLink="/attendance-Track" routerLinkActive="active" 
+             [routerLinkActiveOptions]="{exact: true}">
+        <i class="bi bi-calendar2-check"></i><span *ngIf="!isSidebarCollapsed">Attendance</span></a></li>
+      
+      <li class="has-submenu">
+        <a class="submenu-toggle" (click)="toggleSubMenu($event)">
+          <i class="bi bi-menu-button"></i><span *ngIf="!isSidebarCollapsed">Requests</span>
+          <span [ngClass]="{'rotate': submenuOpen}" class="submenu-icon ri-arrow-down-s-line"></span>
+        </a>
+        <ul class="submenu" [ngClass]="{'active': submenuOpen || isActiveRoute(['/user-leave-request', '/user-req','/user-relieve'])}">
+          <li><a routerLink="/user-leave-request" routerLinkActive="active"
+                 (click)="$event.stopPropagation()">
+            <i class="ri-task-line"></i><span *ngIf="!isSidebarCollapsed"> Leave Request</span></a></li>
+          <li><a routerLink="/user-req" routerLinkActive="active"
+                 (click)="$event.stopPropagation()">
+            <i class="ri-information-line"></i> <span *ngIf="!isSidebarCollapsed">PaySlip Request</span></a></li>
+          <li><a routerLink="/user-relieve" routerLinkActive="active"
+                 (click)="$event.stopPropagation()">
+            <i class="ri-forbid-line"></i><span *ngIf="!isSidebarCollapsed"> Relieving Request</span></a></li>
+        </ul>
+      </li>
+      
+      <li><a routerLink="/my-screening" routerLinkActive="active" 
+             [routerLinkActiveOptions]="{exact: true}">
+        <i class="ri-task-line"></i><span *ngIf="!isSidebarCollapsed"> Employee Screening</span></a></li>
+      
+      <li><a routerLink="/employee-client" routerLinkActive="active" 
+             [routerLinkActiveOptions]="{exact: true}">
+        <i class="bi bi-bootstrap-reboot"></i> <span *ngIf="!isSidebarCollapsed">Client Details</span></a></li>
+      
+      <li><a routerLink="/user-request-list" routerLinkActive="active" 
+             [routerLinkActiveOptions]="{exact: true}">
+        <i class="bi bi-headset"></i> <span *ngIf="!isSidebarCollapsed">Support Request</span></a></li>
+      
+      <li><a routerLink="/user-settings" routerLinkActive="active" 
+             [routerLinkActiveOptions]="{exact: true}">
+        <i class="ri-settings-3-line"></i> <span *ngIf="!isSidebarCollapsed">Settings</span></a></li>
+      
+      <li>
+        <a (click)="openModal()">
+          <i class="ri-logout-circle-r-line"></i><span *ngIf="!isSidebarCollapsed"> Logout</span>
+        </a>
+      </li>
     </ul>
+  </div>
 
+  <div class="Hamburger-div">
+        <div class="hamburger-container" [class.active]="isSidebarCollapsed">
+      <button class="sidebar-toggle" (click)="toggleSidebar()">
+            <span class="burger-menu">
+              <span class="top-bar"></span>
+              <span class="middle-bar"></span>
+              <span class="bottom-bar"></span>
+            </span>
+          </button>
+        </div>
+  </div>
+</div> -->
 
-    <button class="navbar-toggler" type="button" (click)="sidebarSwitcherToggleClass()">
-        <span class="burger-menu">
-            <span class="top-bar"></span>
-            <span class="middle-bar"></span>
-            <span class="bottom-bar"></span>
-        </span>
-    </button>
+<!-- Custom Modal -->
+<!-- <div class="custom-modal" *ngIf="isModalOpen">
+  <div class="custom-modal-content">
+    <div class="custom-modal-header">
+      <h2 class="modal-title">Logout Confirmation</h2>
+    </div>
+    <div class="custom-modal-body">
+      <h4 class="modal-message">Are you sure want to log out?</h4>
+    </div>
+    <div class="custom-modal-footer">
+      <button class="btn btn-logout" (click)="confirmLogout()">YES</button>
+      <button class="btn btn-cancel" (click)="closeModal()">NO</button>
+    </div>
+  </div>
 </div> -->
 
 
 
 
-<!-- <nav class="db-navbar navbar">
-    <div class="container-fluid" >
-      <a routerLink="/user-dashboard" class="navbar-brand me-0">
-        <img src="/assets/images/w3-logo.png" alt="Image">
-      </a>
 
-      <div class="row">
-        <h3 class="centered">{{ pageTitle }}</h3>
-      </div>
-      
-  
-      <button class="navbar-toggler" type="button" (click)="sidebarSwitcherToggleClass()">
-        <span class="burger-menu">
-          <span class="top-bar"></span>
-          <span class="middle-bar"></span>
-          <span class="bottom-bar"></span>
-        </span>
-      </button>
-  
-      <ul class="db-others-option d-flex mb-0 align-items-center">
-        <li class="db-dropdown">
-          <div class="db-option" [class.active]="switcherClassApplied">
-            <button class="dropdown-toggle" type="button" (click)="switcherToggleClass()">
-              <img [src]="photoUrl" alt="Image">
-            </button>
-            <div class="dropdown-menu">
-              <div class="upload-wrapper">
-                <label for="image" class="upload-label">
-                  <i class="feather icon-upload me-2"></i>Update Image
-                </label>
-                <input type="file" id="image" (change)="onFileSelected($event)" accept="image/jpeg, image/png">
-              </div>
-            </div>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </nav> -->
+
+
+
+
+
+
+
+
 
 
 
@@ -124,13 +160,13 @@
         <h3 class="centered">BDM Admin Dashboard</h3>
     </div>
 
-      <button class="navbar-toggler" type="button" (click)="sidebarSwitcherToggleClass()">
+      <!-- <button class="navbar-toggler" type="button" (click)="sidebarSwitcherToggleClass()">
         <span class="burger-menu">
           <span class="top-bar"></span>
           <span class="middle-bar"></span>
           <span class="bottom-bar"></span>
         </span>
-      </button>
+      </button> -->
   
       <ul class="db-others-option d-flex mb-0 align-items-center">
         <li class="db-dropdown">
@@ -171,12 +207,12 @@
     <ul class="sidebar-nav">
       <li>
         <li class="has-submenu">
-          <a class="submenu-toggle" (click)="toggleSubMenu($event)">
+          <a class="submenu-toggle" (click)="toggleSubMenu('clients',$event)">
             <i class="ri-git-branch-line" style="color: rgb(0, 0, 0);"></i>Clients 
-            <span [ngClass]="{'rotate': submenuOpen}" class="submenu-icon ri-arrow-down-s-line"></span>
+            <span [ngClass]="{'rotate': submenuStates['clients']}" class="submenu-icon ri-arrow-down-s-line"></span>
           </a>
           <ul style=" margin-left: 25px;" class="submenu"
-            [ngClass]="{'active': submenuOpen || isActiveRoute(['/bdm-client', '/bdm-clienthistory'])}">
+            [ngClass]="{'active': submenuStates['clients'] || isActiveRoute(['/bdm-client', '/bdm-clienthistory'])}">
             <li><a routerLink="/bdm-client" routerLinkActive="active" (click)="$event.stopPropagation()">
                 <i class="ri-task-line" style="color: black;"></i>
                 Registration</a></li>
@@ -196,12 +232,12 @@
       </li>
   
       <li class="has-submenu">
-        <a class="submenu-toggle" (click)="toggleSubMenu($event)">
+        <a class="submenu-toggle" (click)="toggleSubMenu('deployment',$event)">
           <i class="ri-git-branch-line" style="color: black;"></i>Deployment
-          <span [ngClass]="{'rotate': submenuOpen}" class="submenu-icon ri-arrow-down-s-line"></span>
+          <span [ngClass]="{'rotate': submenuStates['deployment']}" class="submenu-icon ri-arrow-down-s-line"></span>
         </a>
         <ul style=" margin-left: 25px;" class="submenu"
-          [ngClass]="{'active': submenuOpen || isActiveRoute(['/bdm-details', '/bdm-information','/bdm-deploymentstatus','/bdm-rejectedcandiates'])}">
+          [ngClass]="{'active': submenuStates['deployment'] || isActiveRoute(['/bdm-details', '/bdm-information','/bdm-deploymentstatus','/bdm-rejectedcandiates'])}">
           <li><a routerLink="/bdm-details" routerLinkActive="active" (click)="$event.stopPropagation()">
               <i class="ri-task-line" style="color: black;"></i>
               Deployment Process</a></li>
@@ -232,17 +268,17 @@
   
        <li>
         <a routerLink="/client-requirements" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
-          <i class="bi bi-envelope-arrow-up-fill" style="color: black;"></i> Posts
+          <i class="bi bi-envelope-plus" style="color: black;"></i> Posts
         </a>
       </li> 
 
       <li class="has-submenu">
-        <a class="submenu-toggle" (click)="toggleSubMenu($event)">
+        <a class="submenu-toggle" (click)="toggleSubMenu('settings',$event)">
     <i class="ri-settings-3-line" style="color: black;"></i> Settings
-    <span [ngClass]="{'rotate': submenuOpen}" class="submenu-icon ri-arrow-down-s-line"></span>
+    <span [ngClass]="{'rotate': submenuStates['settings']}" class="submenu-icon ri-arrow-down-s-line"></span>
   </a>
   <ul style="margin-left: 25px;" class="submenu"
-      [ngClass]="{'active': submenuOpen || isActiveRoute(['/bdm-updateprofile', '/bdm-resetpassword'])}">
+      [ngClass]="{'active': submenuStates['settings'] || isActiveRoute(['/bdm-updateprofile', '/bdm-resetpassword'])}">
     
     <li>
       <a routerLink="/bdm-updateprofile" routerLinkActive="active" (click)="$event.stopPropagation()">
@@ -269,7 +305,7 @@
       <div class="custom-modal" *ngIf="isModalOpen">
         <div class="custom-modal-content">
           <div class="custom-modal-header">
-            <!-- <h2 class="modal-title">Logout Confirmation</h2> -->
+            <h2 class="modal-title">Logout Confirmation</h2>
             <h3 style="color: white;">Logout Confirmation</h3>
           </div>
           <div class="custom-modal-body">
@@ -281,7 +317,7 @@
             <button class="btn btn-logout" (click)="confirmLogout()">YES</button>
   
             <button class="btn btn-cancel" (click)="closeModal()">NO</button>
-          </div>
+          </div> 
         </div>
       </div>
   
@@ -296,6 +332,6 @@
     </button>
   </div>
   
-  
+   
   <!-- Route Content -->
   <router-outlet></router-outlet>

@@ -84,10 +84,12 @@
   <div class="scrollable-table">
     <h3 class="text-center mb-4">Screening and Performance Data</h3>
  
+ 
     <!-- Error message -->
     <div *ngIf="errorMessage" class="alert alert-danger text-center">
       {{ errorMessage }}
     </div>
+ 
  
     <!-- Team data table -->
     <table class="table table-bordered table-striped table-sm" *ngIf="teams.length > 0">
@@ -120,8 +122,10 @@
       </tbody>
     </table>
  
+ 
     <!-- No data fallback -->
     <p *ngIf="!errorMessage && teams.length === 0" class="text-center">No teams found.</p>
+ 
  
     <!-- Modal popup -->
     <div *ngIf="isPopupVisible && selectedTeam" class="modal-backdrop">
@@ -130,6 +134,7 @@
         <p><strong>Screening Date:</strong> {{ selectedTeam.screeningDate }}</p>
         <p><strong>Team Lead:</strong> {{ selectedTeam.teamLeadName }}</p>
         <p><strong>Status:</strong> {{ selectedTeam.status }}</p>
+ 
  
         <h5 class="mt-4">Employee Performance</h5>
         <table class="table table-bordered table-sm mt-2" *ngIf="selectedTeam?.employees?.length">
@@ -154,10 +159,12 @@
         </table>
         <p *ngIf="!selectedTeam.employees?.length">No employee performance data available.</p>
  
+ 
         <button class="btn btn-secondary mt-3" (click)="closePopup()">Close</button>
       </div>
     </div>
   </div>
  
 </div>
-
+ 
+ 

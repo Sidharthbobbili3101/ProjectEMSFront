@@ -28,6 +28,7 @@ currentTime: string = '';
 pageTitle: string = 'BDM DASHBOARD'; 
   employee: { firstName: string; lastName: string; };
   fullName: string;
+submenuStates: { [key: string]: boolean } = {};
 
 
 
@@ -191,10 +192,11 @@ private updateTime(): void {
 
 
 submenuOpen = false;
-toggleSubMenu(event: Event) {
+toggleSubMenu(menu: string, event: Event): void {
   event.preventDefault();
-  this.submenuOpen = !this.submenuOpen;
+  this.submenuStates[menu] = !this.submenuStates[menu];
 }
+
 
 checkActiveRoute() {
   // Keep submenu open if the route matches

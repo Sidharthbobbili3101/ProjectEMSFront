@@ -211,7 +211,7 @@
 .modal-title {
   font-size: 1.2em;
   font-weight: bold;
-  color: #28a745; /* Success green */
+  color: #02424c; /* Success green */
   display: flex;
   align-items: center;
 }
@@ -384,7 +384,7 @@
       margin: 0 10px;
 
       &.checkin-button {
-        background-color: #4CAF50;
+        background-color: #02424c;
         color: #fff;
         font-weight: bold;
 
@@ -442,7 +442,7 @@
         }
 
         th {
-          background-color: #4CAF50;
+          background-color: #0f100f;
           font-weight: bold;
           text-align: center;
           color: white;
