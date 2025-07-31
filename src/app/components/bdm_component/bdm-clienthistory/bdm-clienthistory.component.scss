@@ -31,7 +31,7 @@ th, td {
 }
 
 th {
-    background-color: #4caf50;
+    background-color: #0f100f;
     color: white;
 }
 
@@ -100,7 +100,7 @@ tr.pending {
   }
   
   .data-table th {
-    background-color: #4caf50;
+    background-color: #0f100f;
     color: white;
     text-align: center;
   }
@@ -151,7 +151,7 @@ tr.pending {
   
   /* Active button styling */
   .active {
-    background-color: #4caf50;
+    background-color: #0f100f;
     color: white;
     border-color: whitesmoke;
   }
@@ -171,18 +171,18 @@ tr.pending {
   /* Testers Button Styling */
   .testers-btn {
     background-color: whitesmoke;
-    color: black;
+    color: #0f100f;
   }
   
   /* Developers Button Styling */
   .developers-btn {
     background-color: whitesmoke;
-    color: black;
+    color: #0f100f;
   }
   
   /* Active Button State Styling */
   .active {
-    background-color: #4caf50;
+    background-color: #4e6279;
     color: white;
     border-color: whitesmoke;
   }
