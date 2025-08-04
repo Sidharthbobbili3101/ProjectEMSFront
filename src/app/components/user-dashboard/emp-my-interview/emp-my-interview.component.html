@@ -1,23 +1,5 @@
 <app-user-navbar></app-user-navbar>
-<div class="admin-reportcard">
-    <h2>Employee Screening</h2>
-    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
-    <table *ngIf="interviews.length > 0" class="interview-table">
-        <thead>
-            <tr>
-                <th>Interview Id</th>
-                <th>Employee Id</th>
-                <th>Meeting Link</th>
-                <th>Interview Time</th>
-                <th>Interview End Time</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr *ngFor="let interview of interviews">
-                <td>{{ interview.screeningid }}</td>
-                <td>{{ interview.employeeId }}</td>
-
+<div class="db-main-content-area">
 <div class="screening-container">
     <div class="header-section">
         <h2><i class="ri-file-search-line"></i> My Screening Interviews</h2>
@@ -28,7 +10,7 @@
 
                 <!-- <td><a [href]="interview.meetingLink" target="_blank">Join</a></td> -->
                 <td><a [href]="interview.link" target="_blank" class="join-button">Join</a></td>
-=======
+<!-- ======= -->
     <div *ngIf="isLoading" class="loading-spinner">
         <i class="ri-loader-4-line spin"></i> Loading interviews...
     </div>
@@ -104,4 +86,5 @@
             Next <i class="ri-arrow-right-line"></i>
         </button>
     </div>
+</div>
 </div>

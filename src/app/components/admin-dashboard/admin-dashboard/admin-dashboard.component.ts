@@ -56,10 +56,10 @@ export class AdminDashboardComponent implements OnInit {
   }
   
   relatedCoursesSlides = {
-    loop: true,
+    loop: false,
     margin: 10,
     nav: false,
-    autoplay: true,
+    autoplay: false,
     autoplayTimeout: 4000,
     responsive: {
       0: {
