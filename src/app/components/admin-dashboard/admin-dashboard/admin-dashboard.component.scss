@@ -1344,3 +1344,10 @@ app-admin-navbar {
     color: white;
   }
 }
+
+.db-card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}

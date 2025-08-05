@@ -1,3 +1,13 @@
+.db-main-content-area {
+    padding: {
+        left: 320px;  // Default collapsed width
+        right: 12px;
+        top: 100px;
+    }
+    // transition: padding-left 0.3s ease; // Smooth transition
+	background-color: rgb(255, 252, 245);
+}
+
 .admin-reportcard {
     display: flex;
     flex-direction: column;

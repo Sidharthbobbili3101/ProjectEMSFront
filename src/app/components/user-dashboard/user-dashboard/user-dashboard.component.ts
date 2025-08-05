@@ -142,6 +142,7 @@ export class UserDashboardComponent implements OnInit {
           address: res.address,
           webMail: res.webMail,
           teamName: res.team?.teamName || 'N/A',
+          teamLeadName : res.team?.teamLeadName || 'N/A',
           jobRole: res.roles?.[0]?.roleName || 'N/A',
         };
       },

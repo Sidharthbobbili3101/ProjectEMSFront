@@ -1,197 +1,50 @@
-<!-- <app-admin-navbar></app-admin-navbar>
-
-<div class="db-main-content-area">
-    <div class="container-fluid">
-
-         <div class="carousel-wrapper">
-            <div class="related-courses-slider">
-                <owl-carousel-o [options]="relatedCoursesSlides">
-                    <ng-template carouselSlide>
-                        <div class="col-xl-3 col-lg-6 col-md-6 col-6" (click)="navigateToCourses()">
-                            <div class="db-single-courses" >
-                                <i  style="color: #4caf50;" class="ri-book-open-line"></i>
-                                <h2>{{totalCourses}}</h2>
-                                <span>Total Courses</span>
-                            </div>
-                        </div>
-                    </ng-template>
-                    <ng-template carouselSlide>
-                        <div class="col-xl-3 col-lg-6 col-md-6 col-6" (click)="navigateToTeamLeads()">
-                            <div class="db-single-courses">
-                                <i class="ri-user-star-fill"></i>
-                                <h2>{{totalTeamLeads}}</h2>
-                                <p>{{totalEmployees}}</p>
-                                <span>Total Instructors</span>
-                            </div>
-                        </div>
-                    </ng-template>
-                    <ng-template carouselSlide>
-                        <div class="col-xl-3 col-lg-6 col-md-6 col-6" (click)="navigateToDevelopers()">
-                            <div class="db-single-courses">
-                                <i class="bi bi-file-code"></i>
-                                <h2>{{totalDevelopers}}</h2>
-                                <span>Total Developers</span>
-                            </div>
-                        </div>
-                    </ng-template>
-                    <ng-template carouselSlide>
-                        <div class="col-xl-3 col-lg-6 col-md-6 col-6" (click)="navigateToTesters()">
-                            <div class="db-single-courses">
-                                <i class="ri-shield-user-line"></i>
-                                <h2>{{totalTesters}}</h2>
-                                <span>Total Testers</span>
-                            </div>
-                        </div>
-                    </ng-template>
-                    <ng-template carouselSlide>
-                        <div class="col-xl-3 col-lg-6 col-md-6 col-6" (click)="navigateToTeams()">
-                            <div class="db-single-courses">
-                                <i class="ri-book-open-line"></i>
-                                <h2>{{totalTeams}}</h2>
-                                <span>Total Teams</span>
-                            </div>
-                        </div>
-                    </ng-template>
-                </owl-carousel-o>
-            </div>
-        </div>
-
-        <div class="users-instructors">
-            <div class="row">
-                <div class="col-xl-6 col-lg-12 col-md-12">
-                    <div class="box">
-                                      
-
-                                          <h3 class="text-center">Recent Users</h3>
-                                           
-                
-                            <div class="scrollable-table">
-                            <table class="table table-bordered">
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Name</th>
-                                        <th scope="col">Email</th>
-                                        <th scope="col">DateOfJoin</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr *ngFor="let emp of employees">
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <button type="button" (click)="switcherToggleClass()">
-                                                    <img [src]="emp.photoUrl" alt="Image">
-                                                </button>
-                                                <span>{{emp.firstName}}{{emp.lastName}}</span>
-                                            </div>
-                                        </td>
-                                        <td>{{emp.employeeEmail}}</td>
-                                        <td>{{emp.dateOfJoin}}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-6 col-lg-12 col-md-12">
-                    <div class="box">
-                        <h3 class="text-center">Recent Instructors</h3>
-                        
-                            <div class="scrollable-table ">
-
-                                <table class="table table-bordered">
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">Name</th>
-                                        <th scope="col">Email</th>
-                                        <th scope="col">DateOfJoin</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr *ngFor="let emp of teamLeads">
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <button type="button" (click)="switcherToggleClass()">
-                                                    <img [src]="emp.photoUrl" alt="Image">
-                                                </button>
-                                                <span>{{emp.firstName}}{{emp.lastName}}</span>
-                                            </div>
-                                        </td>
-                                        <td>{{emp.employeeEmail}}</td>
-                                        <td>{{emp.dateOfJoin}}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</div> -->
-
-
 <app-admin-navbar></app-admin-navbar>
-
+ 
 <div class="db-main-content-area">
     <div class="container-fluid">
-
+ 
         <!-- Carousel Section -->
-        <div class="carousel-wrapper">
-            <div class="related-courses-slider">
-                <owl-carousel-o [options]="relatedCoursesSlides">
-                    <ng-template carouselSlide>
-                        <div class="col-xl-3 col-lg-6 col-md-6 col-6" (click)="navigateToCourses()">
-                            <div class="db-single-courses">
-                                <i class="ri-book-open-line" style="color: #4caf50;"></i>
-                                <h2>{{totalCourses}}</h2>
-                                <span>Total Courses</span>
-                            </div>
-                        </div>
-                    </ng-template>
-                    <ng-template carouselSlide>
-                        <div class="col-xl-3 col-lg-6 col-md-6 col-6" (click)="navigateToTeamLeads()">
-                            <div class="db-single-courses">
-                                <i class="ri-user-star-fill"></i>
-                                <h2>{{totalTeamLeads}}</h2>
-                                <p>{{totalEmployees}}</p>
-                                <span>Total Instructors</span>
-                            </div>
-                        </div>
-                    </ng-template>
-                    <ng-template carouselSlide>
-                        <div class="col-xl-3 col-lg-6 col-md-6 col-6" (click)="navigateToDevelopers()">
-                            <div class="db-single-courses">
-                                <i class="bi bi-file-code"></i>
-                                <h2>{{totalDevelopers}}</h2>
-                                <span>Total Developers</span>
-                            </div>
-                        </div>
-                    </ng-template>
-                    <ng-template carouselSlide>
-                        <div class="col-xl-3 col-lg-6 col-md-6 col-6" (click)="navigateToTesters()">
-                            <div class="db-single-courses">
-                                <i class="ri-shield-user-line"></i>
-                                <h2>{{totalTesters}}</h2>
-                                <span>Total Testers</span>
-                            </div>
-                        </div>
-                    </ng-template>
-                    <ng-template carouselSlide>
-                        <div class="col-xl-3 col-lg-6 col-md-6 col-6" (click)="navigateToTeams()">
-                            <div class="db-single-courses">
-                                <i class="ri-book-open-line"></i>
-                                <h2>{{totalTeams}}</h2>
-                                <span>Total Teams</span>
-                            </div>
-                        </div>
-                    </ng-template>
-                </owl-carousel-o>
-            </div>
+                <div class="carousel-wrapper">
+                <div class="db-card-container">
+                    <div class="db-single-courses" (click)="navigateToCourses()">
+                    <i class="ri-book-open-line"></i>
+                    <h2>{{ totalCourses }}</h2>
+                    <span>Total Courses</span>
+                    </div>
+ 
+                    <div class="db-single-courses" (click)="navigateToTeamLeads()">
+                    <i class="ri-user-star-fill"></i>
+                    <h2>{{ totalTeamLeads }}</h2>
+                    <span>Total Instructors</span>
+                    </div>
+ 
+                    <div class="db-single-courses" (click)=" navigateToEmployees()">
+                    <i class="ri-user-star-fill"></i>
+                    <h2>{{ totalEmployees }}</h2>
+                    <span>Total Employees</span>
+                    </div>
+ 
+                    <div class="db-single-courses" (click)="navigateToDevelopers()">
+                    <i class="bi bi-file-code"></i>
+                    <h2>{{ totalDevelopers }}</h2>
+                    <span>Total Developers</span>
+                    </div>
+ 
+                    <div class="db-single-courses" (click)="navigateToTesters()">
+                    <i class="ri-shield-user-line"></i>
+                    <h2>{{ totalTesters }}</h2>
+                    <span>Total Testers</span>
+                    </div>
+ 
+                    <div class="db-single-courses" (click)="navigateToTeams()">
+                    <i class="ri-book-open-line"></i>
+                    <h2>{{ totalTeams }}</h2>
+                    <span>Total Teams</span>
+                    </div>
+                </div>
+                </div>
         </div>
-
+ 
         <div class="d-flex justify-content-center my-4">
             <button style="font-weight: bold;" class="btn toggle-button mx-2" [class.active]="activeTable === 'users'"
                 (click)="toggleTable('users')">
@@ -202,8 +55,8 @@
                 <i class="ri-team-line me-2"></i> Recent Instructors
             </button>
         </div>
-
-
+ 
+ 
         <!-- Table Section -->
         <div *ngIf="activeTable === 'users'" class="box">
             <!-- <h3 class="text-center">Recent Users</h3> -->
@@ -221,12 +74,12 @@
                         <tr *ngFor="let emp of employees">
                             <!-- <td>
                                 <div class="d-flex align-items-center justify-content-center">
-                                  
+                                 
                                     <span class="ms-2">{{emp.employeeId}}</span>
                                 </div>
                             </td> -->
                             <td class=" text-center">
-                    
+                   
                                 <button
                                     class="btn but-img"
                                     (click)="showEmployeeDetails(emp)"
@@ -244,8 +97,6 @@
                 </table>
             </div>
         </div>
-
->>>>>>> 3d1f88cb41c54647097dfbda905d4c32cf355622
         <div *ngIf="activeTable === 'instructors'" class="box">
             <!-- <h3 class="text-center">Recent Instructors</h3> -->
             <div class="scrollable-table">
@@ -268,18 +119,18 @@
                             </td> -->
                             <!-- <td>
                                 <div class="d-flex align-items-center justify-content-center">
-                              
+                             
                                     <span class="ms-2">{{emp.employeeId}}</span>
                                 </div>
                             </td> -->
                             <td class=" text-center">
-                    
+                   
                                 <button
-                                    class="btn btn-outline-primary btn-xs d-flex justify-content-center align-items-center gap-1 custom-button"
+                                    class="btn btn-img custom-button"
                                     (click)="showEmployeeDetails(emp)"
                                     style="margin: auto; display: block; width: fit-content;">
                                     <img [src]="photoUrl || '/assets/images/user1.jpg'" alt="Employee Image"
-                                        class="img-thumbnail rounded-circle" style="width: 30px; height: 30px; border: 1px solid gray;" />
+                                        class="employee-img" />
                                     <span>{{ emp.employeeId }}</span>
                                 </button>
                             </td>
@@ -291,10 +142,5 @@
                 </table>
             </div>
         </div>
-
-<!-- <<<<<<< HEAD
+ 
     </div>
-======= -->
-    </div>
-</div>
-<!-- >>>>>>> 3d1f88cb41c54647097dfbda905d4c32cf355622 -->
